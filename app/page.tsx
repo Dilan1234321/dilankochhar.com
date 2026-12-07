@@ -15,6 +15,7 @@ const NAV_LINKS = [
   { href: "#services", label: "Services" },
   { href: "#about", label: "About" },
   { href: "#contact", label: "Contact" },
+  { href: "/resume.pdf", label: "Résumé", newTab: true },
 ];
 
 function Arrow() {
@@ -100,7 +101,14 @@ export default function Home() {
         <a href="/" className="font-medium tracking-tight">Dilan Kochhar</a>
         <nav className="hidden sm:flex gap-3 sm:gap-6 text-[13px] sm:text-sm text-soft">
           {NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href} className="hover:text-ink transition-colors">{link.label}</a>
+            <a
+              key={link.href}
+              href={link.href}
+              {...(link.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              className="hover:text-ink transition-colors"
+            >
+              {link.label}
+            </a>
           ))}
         </nav>
         <MobileMenu siteName="Dilan Kochhar" links={NAV_LINKS} />
@@ -123,6 +131,15 @@ export default function Home() {
         <p className="mt-2 text-sm text-muted">Tampa Bay, FL · Miami, FL · New York, NY</p>
         <p className="mt-3 text-sm font-medium text-ink">{SHIPPED_STAT}</p>
         <p className="mt-5 rounded-full bg-[#F4F4F5] px-4 py-1.5 text-sm font-medium text-soft">{AVAILABILITY}</p>
+        <iframe
+          title="Stronger by Kanye West on Spotify"
+          src="https://open.spotify.com/embed/track/4fzsfWzRhPawzqhX8Qt9F3?utm_source=generator&theme=0"
+          width="100%"
+          height="80"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          className="mt-6 w-full max-w-sm rounded-xl border-0"
+        />
         <div className="mt-8 flex flex-wrap justify-center gap-4">
           {BOOKING_URL ? (
             <>

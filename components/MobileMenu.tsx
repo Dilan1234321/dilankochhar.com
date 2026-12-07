@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import EmailLink from "@/components/EmailLink";
 import { BOOKING_URL, EMAIL } from "@/lib/content";
 
-export type MenuLink = { href: string; label: string };
+export type MenuLink = { href: string; label: string; newTab?: boolean };
 
 const MENU_ID = "mobile-menu";
 
@@ -92,6 +92,11 @@ export default function MobileMenu({ siteName, links }: { siteName: string; link
   }, [open, close]);
 
   function onLinkClick(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
+    // Only in-page anchors are handled here; files like the résumé open normally.
+    if (!href.startsWith("#")) {
+      close();
+      return;
+    }
     e.preventDefault();
     pendingHash.current = href;
     close();
@@ -144,6 +149,7 @@ export default function MobileMenu({ siteName, links }: { siteName: string; link
                 <li key={link.href}>
                   <a
                     href={link.href}
+                    {...(link.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                     onClick={(e) => onLinkClick(e, link.href)}
                     className="block text-3xl font-semibold tracking-tight text-ink transition-colors hover:text-accent"
                   >
