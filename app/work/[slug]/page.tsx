@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import EmailLink from "@/components/EmailLink";
-import { BOOKING_URL, EMAIL } from "@/lib/content";
+import { BOOKING_URL } from "@/lib/content";
 import { caseStudies, getCaseStudy } from "@/lib/caseStudies";
 import { SKILLS, glyphs, type SkillKey } from "@/lib/skills";
+import SiteHeader from "@/components/SiteHeader";
+import ContactChoice from "@/components/ContactChoice";
 
 const SITE = "https://www.dilankochhar.com";
 
@@ -166,12 +167,7 @@ export default function CaseStudyPage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
-      <header className="flex items-center justify-between py-8">
-        <a href="/" className="font-medium tracking-tight">Dilan Kochhar</a>
-        <a href="/#software" className="text-sm text-soft hover:text-ink transition-colors">
-          ← All work
-        </a>
-      </header>
+      <SiteHeader />
 
       <article className="pt-10 pb-20 sm:pt-16">
         <p className="text-sm text-muted">
@@ -237,14 +233,10 @@ export default function CaseStudyPage({ params }: Props) {
                 <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn-3d btn-navy">
                   Book a call
                 </a>
-                <EmailLink email={EMAIL} className="btn-3d btn-white">
-                  Email me
-                </EmailLink>
+                <ContactChoice className="btn-3d btn-white">Get in touch</ContactChoice>
               </>
             ) : (
-              <EmailLink email={EMAIL} className="btn-3d btn-navy">
-                Email me
-              </EmailLink>
+              <ContactChoice className="btn-3d btn-navy">Get in touch</ContactChoice>
             )}
           </div>
         </section>

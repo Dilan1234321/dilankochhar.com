@@ -31,8 +31,8 @@ export default function StoryCover({
     <div className="absolute inset-0 flex flex-col items-center justify-center gap-5 bg-[#F3FDE8] transition-transform duration-500 group-hover:scale-[1.03]">
       <Image src="/dilly-logo.png" alt="Dilly" width={360} height={180} className={large ? "h-12 w-auto sm:h-20" : "h-10 w-auto sm:h-12"} />
       <div className="flex items-end gap-1.5 sm:gap-2">
-        {dilly.companions.slice(0, 5).map((c) => (
-          <Image key={c.name} src={c.src} alt="" width={96} height={96} className={large ? "h-12 w-12 object-contain sm:h-20 sm:w-20" : "h-10 w-10 object-contain sm:h-12 sm:w-12"} />
+        {dilly.companions.map((c) => (
+          <Image key={c.name} src={c.src} alt="" width={96} height={96} className={large ? "h-11 w-11 object-contain sm:h-20 sm:w-20" : "h-9 w-9 object-contain sm:h-11 sm:w-11"} />
         ))}
       </div>
     </div>

@@ -4,7 +4,7 @@ import Link from "next/link";
 import DillyLogo from "@/components/DillyLogo";
 import EmailLink from "@/components/EmailLink";
 import StoryCards from "@/components/StoryCards";
-import { BOOKING_URL, DILLY_EMAIL, EMAIL, LINKEDIN, dilly } from "@/lib/content";
+import { BOOKING_URL, DILLY_EMAIL, LINKEDIN, dilly } from "@/lib/content";
 import {
   FOUNDATION_INSTAGRAM,
   HEARST_AWARD,
@@ -18,6 +18,8 @@ import {
   quickFacts,
 } from "@/lib/profile";
 import { articles, sortedArticles } from "@/lib/articles";
+import SiteHeader from "@/components/SiteHeader";
+import ContactChoice from "@/components/ContactChoice";
 
 const TITLE = "About Dilan Kochhar, educational entrepreneur";
 const DESCRIPTION =
@@ -80,10 +82,7 @@ export default function AboutPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
-      <header className="flex items-center justify-between py-8">
-        <a href="/" className="font-medium tracking-tight">Dilan Kochhar</a>
-        <a href="/" className="text-sm text-soft hover:text-ink transition-colors">← Home</a>
-      </header>
+      <SiteHeader />
 
       <article className="pt-10 pb-20 sm:pt-16">
         <div className="flex flex-col gap-8 sm:flex-row sm:items-center">
@@ -240,9 +239,7 @@ export default function AboutPage() {
                 Book a call
               </a>
             )}
-            <EmailLink email={EMAIL} className="btn-3d btn-white">
-              Email me
-            </EmailLink>
+            <ContactChoice className="btn-3d btn-white">Get in touch</ContactChoice>
           </div>
         </section>
       </article>
