@@ -7,6 +7,8 @@ export type Article = {
   title: string;
   description: string;
   date: string; // ISO date
+  /** Card and header image: a photo from /public, or the Dilly cover (logo and companions). */
+  cover: { kind: "photo"; src: string; alt: string } | { kind: "dilly" };
   body: string[];
 };
 
@@ -17,6 +19,7 @@ export const articles: Article[] = [
     description:
       "The story of the Kochhar Foundation: $22,312 raised, matched 1:1 by Hearst Gives Back, 30 laptops, 30 headsets and computer labs for rural schools in Tamil Nadu.",
     date: "2026-12-07",
+    cover: { kind: "photo", src: "/foundation/kunnathur-2023.jpg", alt: "Students at Kunnathur High School in Tamil Nadu, India." },
     body: [
       "I was a 17-year-old high school junior when my dad, Roopak Kochhar, and I started a charity. We called it Shining Stars at first. Today it's the Kochhar Foundation. The idea was simple: raise money, buy computers, and put them in front of kids in rural India who had never used one.",
       "## The first campaign",
@@ -40,6 +43,7 @@ export const articles: Article[] = [
     description:
       "Dilan Kochhar on why he founded Dilly, an iPhone and iPad app for kids ages 5 to 11 that teaches how AI works, after bringing computers to 5,000 kids in rural India.",
     date: "2026-12-07",
+    cover: { kind: "dilly" },
     body: [
       "When my dad and I started the Kochhar Foundation, the goal was access. We raised over $22,000, bought laptops and headsets, and brought computers and computer labs to rural schools in Tamil Nadu, India. Our three computer labs now reach 5,000 kids.",
       "What I learned is that access is only half the job. The other half is teaching kids how to use the technology well. A computer in a classroom changes nothing on its own. What matters is what the kids learn to do with it.",

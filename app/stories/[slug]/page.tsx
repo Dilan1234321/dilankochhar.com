@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import StoryCover from "@/components/StoryCover";
 import { articles, getArticle } from "@/lib/articles";
 import { PERSON_ID, SITE } from "@/lib/profile";
 
@@ -48,7 +49,7 @@ export default function ArticlePage({ params }: Props) {
     datePublished: a.date,
     url,
     mainEntityOfPage: url,
-    image: `${SITE}/headshot.jpg`,
+    image: a.cover.kind === "photo" ? `${SITE}${a.cover.src}` : `${SITE}/dilly-logo.png`,
     author: { "@id": PERSON_ID, "@type": "Person", name: "Dilan Kochhar", url: SITE },
     publisher: { "@id": PERSON_ID },
   };
@@ -70,6 +71,9 @@ export default function ArticlePage({ params }: Props) {
           <Link href="/about" className="hover:text-ink">Dilan Kochhar</Link>
         </p>
         <h1 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-balance">{a.title}</h1>
+        <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-3xl border border-line">
+          <StoryCover cover={a.cover} priority />
+        </div>
         <div className="mt-10 space-y-5 text-[17px] leading-relaxed text-soft">
           {a.body.map((block, i) =>
             block.startsWith("## ") ? (
