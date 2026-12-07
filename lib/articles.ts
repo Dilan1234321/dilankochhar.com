@@ -19,7 +19,7 @@ export const articles: Article[] = [
     description:
       "The story of the Kochhar Foundation: $22,312 raised, matched 1:1 by Hearst Gives Back, 30 laptops, 30 headsets and computer labs for rural schools in Tamil Nadu.",
     date: "2026-12-07",
-    cover: { kind: "photo", src: "/foundation/kunnathur-2023.jpg", alt: "Students at Kunnathur High School in Tamil Nadu, India." },
+    cover: { kind: "photo", src: "/foundation/kunnathur-students-2023.jpg", alt: "Students at Kunnathur High School in Tamil Nadu, India, in front of a Tamil Nadu Foundation banner for the computer distribution." },
     body: [
       "I was a 17-year-old high school junior when my dad, Roopak Kochhar, and I started a charity. We called it Shining Stars at first. Today it's the Kochhar Foundation. The idea was simple: raise money, buy computers, and put them in front of kids in rural India who had never used one.",
       "## The first campaign",
