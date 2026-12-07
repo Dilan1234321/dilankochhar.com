@@ -200,7 +200,7 @@ export const services = [
  * Anything labeled "In development" is left out. Dilly launched in 2026 and counts as one.
  * The home page revalidates daily, so this stays current on its own.
  */
-function shippedPastYear(now = new Date()) {
+export function shippedPastYear(now = new Date()) {
   const year = now.getFullYear();
   const years = new Set([String(year)]);
   if (now.getMonth() < 6) years.add(String(year - 1));

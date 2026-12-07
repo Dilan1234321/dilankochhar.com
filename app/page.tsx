@@ -9,7 +9,7 @@ import { HEARST_AWARD, TNF_NEWSLETTER } from "@/lib/profile";
 import ContactForm from "@/components/ContactForm";
 import EmailLink from "@/components/EmailLink";
 import Skills from "@/components/Skills";
-import { AVAILABILITY, BOOKING_URL, SHIPPED_STAT, EMAIL, DILLY_EMAIL, GITHUB, LINKEDIN, dilly, software, websites, services, type Item } from "@/lib/content";
+import { AVAILABILITY, BOOKING_URL, shippedPastYear, EMAIL, DILLY_EMAIL, GITHUB, LINKEDIN, dilly, software, websites, services, type Item } from "@/lib/content";
 import SiteHeader from "@/components/SiteHeader";
 
 // Rebuild daily so the availability month in the hero stays current.
@@ -90,10 +90,12 @@ export default function Home() {
           <Image src="/headshot.jpg" alt="Dilan Kochhar" fill priority sizes="192px" className="object-cover" />
         </div>
         <h1 className="mt-8 text-4xl sm:text-5xl font-semibold tracking-tight text-balance">Dilan Kochhar</h1>
+        <p className="mt-3 text-lg sm:text-xl font-medium tracking-tight text-ink">
+          Founder. Engineer. Educational entrepreneur.
+        </p>
         <p className="mt-4 text-lg text-soft max-w-xl text-balance leading-relaxed">
-          Educational entrepreneur and founder of{" "}
-          <DillyLogo />. I brought computers to 5,000 kids in rural India, and I build websites, software, and AI systems for
-          businesses.
+          I&apos;m the founder of <DillyLogo />, co-founder of the Kochhar Foundation, and a self-taught engineer building
+          software at the intersection of AI, education and business.
         </p>
         <p className="mt-2 text-sm text-muted">Tampa Bay, FL · Miami, FL · New York, NY</p>
         <p className="mt-3 max-w-md text-sm text-soft text-balance">
@@ -107,7 +109,18 @@ export default function Home() {
           </a>
           .
         </p>
-        <p className="mt-3 text-sm font-medium text-ink">{SHIPPED_STAT}</p>
+        <dl className="mt-8 grid w-full max-w-lg grid-cols-3 divide-x divide-line rounded-3xl border border-line bg-white py-5">
+          {[
+            { value: "5,000", label: "children reached" },
+            { value: "$22K+", label: "raised for computers" },
+            { value: String(shippedPastYear()), label: "projects shipped in the past year" },
+          ].map((s) => (
+            <div key={s.label} className="flex flex-col items-center px-2">
+              <dt className="order-2 mt-1 text-xs sm:text-sm text-muted text-balance">{s.label}</dt>
+              <dd className="order-1 text-2xl sm:text-3xl font-semibold tracking-tight text-ink">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
         <p className="mt-5 rounded-full bg-[#F4F4F5] px-4 py-1.5 text-sm font-medium text-soft">{AVAILABILITY}</p>
         <iframe
           title="Stronger by Kanye West on Spotify"
@@ -211,6 +224,50 @@ export default function Home() {
               Get the app
             </a>
             <a href={dilly.url} target="_blank" rel="noreferrer" className="btn-3d btn-sky">Visit trydilly.com</a>
+          </div>
+        </div>
+      </section>
+
+      {/* Kochhar Foundation */}
+      <section className="pb-20">
+        <div id="foundation" className="scroll-mt-24 overflow-hidden rounded-3xl border border-line">
+          <div className="relative aspect-[16/9] border-b border-line">
+            <Image
+              src="/foundation/kunnathur-students-2023.jpg"
+              alt="Students at Kunnathur High School in Tamil Nadu, India, in front of a Tamil Nadu Foundation banner for the computer distribution."
+              fill
+              sizes="(min-width: 768px) 720px, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="p-6 sm:p-10">
+            <p className="text-sm font-medium text-accent">Co-founded with my dad in 2022</p>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-balance">The Kochhar Foundation</h2>
+            <p className="mt-4 text-[17px] leading-relaxed text-soft max-w-2xl">
+              At 17, my dad and I started a charity to put computers in front of kids who had never used one. With the
+              Tamil Nadu Foundation, we built digital classrooms in rural India, and we keep building free learning tools for
+              the students who use them.
+            </p>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+              {[
+                ["3 computer labs", "in rural Tamil Nadu, reaching 5,000 children"],
+                ["$22,312 raised", "with donations matched 1:1 by Hearst Gives Back"],
+                ["A free Learning Hub", "for a K–12 computer classroom in Delhi"],
+              ].map(([k, v]) => (
+                <li key={k} className="rounded-2xl bg-[#FAFAFA] p-4">
+                  <p className="font-semibold text-ink">{k}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-soft">{v}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8 flex flex-wrap gap-4">
+              <Link href="/stories/kochhar-foundation-computers-rural-india" className="btn-3d btn-white">
+                Read the story
+              </Link>
+              <a href={HEARST_AWARD} target="_blank" rel="noreferrer" className="group self-center text-sm text-ink hover:text-accent transition-colors">
+                Hearst&apos;s award write-up <Arrow />
+              </a>
+            </div>
           </div>
         </div>
       </section>
