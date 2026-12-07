@@ -20,13 +20,16 @@ export const ONE_LINER =
   "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur and the founder of Dilly, an app that teaches kids how to be smart with AI instead of depending on it.";
 
 export const SHORT_BIO =
-  "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur. At 17, he and his father co-founded the Kochhar Foundation, which has raised over $22,000, with donations matched 1:1 by Hearst Gives Back, to bring computers and computer labs to rural schools in India, reaching more than 1,000 children. In 2026 he founded Dilly, an app that teaches kids how to be smart with AI instead of depending on it.";
+  "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur. At 17, he and his father co-founded the Kochhar Foundation, which has raised over $22,000, with donations matched 1:1 by Hearst Gives Back, to build three computer labs in rural India that reach 5,000 children. The work earned his father a 2024 Hearst Gives Back Service Award. In 2026 he founded Dilly, an app that teaches kids how to be smart with AI instead of depending on it.";
 
 /** Timeline of the Kochhar Foundation. Add `photo` (a file in /public and its pixel size) to show a picture. */
+/** Hearst's public write-up of the 2024 Hearst Gives Back Service Awards, which honored Roopak (Tony) Kochhar for the foundation's work. */
+export const HEARST_AWARD = "https://www.hearst.com/-/meet-the-hearst-gives-back-service-awards-2024-honorees";
+
 export const foundationTimeline: { date: string; text: string; photo?: { src: string; alt: string; width: number; height: number } }[] = [
   {
     date: "December 2022",
-    text: "Co-founded the Kochhar Foundation, first called Shining Stars, with his father, Roopak Kochhar, as a 17-year-old high school junior.",
+    text: "Co-founded the Kochhar Foundation, first called Shining Stars, with his father, Roopak (Tony) Kochhar, as a 17-year-old high school junior.",
   },
   {
     date: "Summer 2023",
@@ -35,8 +38,12 @@ export const foundationTimeline: { date: string; text: string; photo?: { src: st
   },
   {
     date: "August 2023",
-    text: "Delivered them by hand to rural schools around Vellore, Tamil Nadu, including Kunnathur High School, reaching more than 1,000 children. Some had been taking classes on the floor with only textbooks and a chalkboard.",
+    text: "Delivered them by hand to rural schools around Vellore, Tamil Nadu, including Kunnathur High School. Some had been taking classes on the floor with only textbooks and a chalkboard.",
     photo: { src: "/foundation/kunnathur-2023.jpg", alt: "Celebrating with students at Kunnathur High School in Tamil Nadu, India.", width: 728, height: 532 },
+  },
+  {
+    date: "March 2024",
+    text: "Hearst named Roopak (Tony) Kochhar a Community Champion in the 2024 Hearst Gives Back Service Awards, chosen from nearly 500 nominations, for the computer labs he and Dilan built with the Tamil Nadu Foundation. Hearst's CEO announced the honorees to the whole company.",
   },
   {
     date: "May 2024",
@@ -63,7 +70,8 @@ export const quickFacts: { label: string; value: string }[] = [
   { label: "Founder of", value: "Dilly (founded March 2026)" },
   { label: "Co-founder of", value: "The Kochhar Foundation (founded December 2022, with Roopak Kochhar)" },
   { label: "Raised for charity", value: "$22,312, matched 1:1 by Hearst Gives Back" },
-  { label: "Children reached", value: "More than 1,000, in rural schools in Tamil Nadu, India" },
+  { label: "Children reached", value: "5,000, through three computer labs in rural Tamil Nadu, India" },
+  { label: "Recognition", value: "2024 Hearst Gives Back Service Award (Community Champion), for the Kochhar Foundation's work" },
   { label: "Education", value: "University of Tampa; self-taught as an engineer" },
   { label: "Based in", value: "Tampa Bay, Florida (born in New York)" },
   { label: "Also does", value: "Websites, apps, AI systems and CRM management for businesses in Tampa Bay, Miami and New York" },
@@ -80,7 +88,7 @@ export const aboutFaqs = [
   },
   {
     q: "What is the Kochhar Foundation?",
-    a: "The Kochhar Foundation is a charity Dilan Kochhar co-founded with his father, Roopak Kochhar, in December 2022, when Dilan was 17. It has raised $22,312, with donations matched 1:1 by Hearst Gives Back, and used it to bring 30 laptops, 30 headsets and computer labs to rural schools around Vellore, Tamil Nadu, reaching more than 1,000 children.",
+    a: "The Kochhar Foundation is a charity Dilan Kochhar co-founded with his father, Roopak Kochhar, in December 2022, when Dilan was 17. It has raised $22,312, with donations matched 1:1 by Hearst Gives Back, and used it, in partnership with the Tamil Nadu Foundation, to bring 30 laptops, 30 headsets and three computer labs to rural schools in Tamil Nadu, reaching 5,000 children. In 2024 Hearst honored the work with a Hearst Gives Back Service Award.",
   },
   {
     q: "Where is Dilan Kochhar based?",
@@ -111,6 +119,7 @@ export function personGraph() {
         alumniOf: { "@type": "CollegeOrUniversity", name: "University of Tampa", url: "https://www.ut.edu" },
         founder: [{ "@id": DILLY_ID }, { "@id": FOUNDATION_ID }],
         sameAs: [LINKEDIN, INSTAGRAM, PRODUCT_HUNT, GITHUB],
+        subjectOf: { "@type": "WebPage", url: HEARST_AWARD, name: "Meet the Hearst Gives Back Service Awards 2024 honorees" },
         knowsAbout: [
           "Educational technology",
           "AI literacy for kids",
@@ -138,10 +147,24 @@ export function personGraph() {
         name: "The Kochhar Foundation",
         alternateName: "Shining Stars",
         foundingDate: "2022-12",
-        founder: [{ "@id": PERSON_ID }, { "@type": "Person", name: "Roopak Kochhar" }],
+        founder: [
+          { "@id": PERSON_ID },
+          {
+            "@type": "Person",
+            name: "Roopak Kochhar",
+            alternateName: "Tony Kochhar",
+            award: "2024 Hearst Gives Back Service Award, Community Champion",
+          },
+        ],
         description:
-          "A charity that has raised $22,312, matched 1:1 by Hearst Gives Back, to bring computers and computer labs to rural schools in Tamil Nadu, India.",
+          "A charity that has raised $22,312, matched 1:1 by Hearst Gives Back, and built three computer labs in rural Tamil Nadu, India, with the Tamil Nadu Foundation, reaching 5,000 children.",
         sameAs: [FOUNDATION_INSTAGRAM],
+        subjectOf: {
+          "@type": "WebPage",
+          url: HEARST_AWARD,
+          name: "Meet the Hearst Gives Back Service Awards 2024 honorees",
+          publisher: { "@type": "Organization", name: "Hearst", url: "https://www.hearst.com" },
+        },
       },
     ],
   };

@@ -6,6 +6,7 @@ import EmailLink from "@/components/EmailLink";
 import { BOOKING_URL, DILLY_EMAIL, EMAIL, LINKEDIN, dilly } from "@/lib/content";
 import {
   FOUNDATION_INSTAGRAM,
+  HEARST_AWARD,
   INSTAGRAM,
   PERSON_ID,
   PRODUCT_HUNT,
@@ -19,7 +20,7 @@ import { articles } from "@/lib/articles";
 
 const TITLE = "About Dilan Kochhar, educational entrepreneur";
 const DESCRIPTION =
-  "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur. He co-founded the Kochhar Foundation, which brought computers to 1,000+ kids in rural India, and founded Dilly, an app that teaches kids to be smart with AI.";
+  "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur. He co-founded the Kochhar Foundation, which built three computer labs reaching 5,000 kids in rural India, and founded Dilly, an app that teaches kids to be smart with AI.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -132,7 +133,11 @@ export default function AboutPage() {
             ))}
           </ol>
           <p className="mt-6 text-sm text-muted">
-            Follow the foundation on{" "}
+            Read{" "}
+            <a href={HEARST_AWARD} target="_blank" rel="noreferrer" className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
+              Hearst&apos;s write-up of the award
+            </a>
+            , or follow the foundation on{" "}
             <a href={FOUNDATION_INSTAGRAM} target="_blank" rel="noreferrer" className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
               Instagram
             </a>

@@ -112,7 +112,7 @@ export default function Home() {
         <h1 className="mt-8 text-4xl sm:text-5xl font-semibold tracking-tight text-balance">Dilan Kochhar</h1>
         <p className="mt-4 text-lg text-soft max-w-xl text-balance leading-relaxed">
           Educational entrepreneur and founder of{" "}
-          <DillyLogo />. I brought computers to 1,000+ kids in rural India, and I build websites, software, and AI systems for
+          <DillyLogo />. I brought computers to 5,000 kids in rural India, and I build websites, software, and AI systems for
           businesses.
         </p>
         <p className="mt-2 text-sm text-muted">Tampa Bay, FL · Miami, FL · New York, NY</p>
@@ -261,7 +261,7 @@ export default function Home() {
           <p>
             At 17, my dad and I co-founded the{" "}
             <span className="text-ink">Kochhar Foundation</span>. We raised over $22,000, matched 1:1 by Hearst Gives Back,
-            and used it to bring computers and computer labs to rural schools in India, reaching more than 1,000 children. Today I&apos;m
+            and used it to build three computer labs in rural India that reach 5,000 children. Hearst honored my dad for it with a 2024 Hearst Gives Back Service Award. Today I&apos;m
             building <DillyLogo />, which teaches kids how to be smart with AI instead of depending on it.
           </p>
           <p className="pt-2">
