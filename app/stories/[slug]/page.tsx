@@ -15,7 +15,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: Props): Metadata {
   const a = getArticle(params.slug);
   if (!a) return {};
-  const path = `/writing/${a.slug}`;
+  const path = `/stories/${a.slug}`;
   return {
     title: { absolute: a.title },
     description: a.description,
@@ -37,7 +37,7 @@ export function generateMetadata({ params }: Props): Metadata {
 export default function ArticlePage({ params }: Props) {
   const a = getArticle(params.slug);
   if (!a) notFound();
-  const url = `${SITE}/writing/${a.slug}`;
+  const url = `${SITE}/stories/${a.slug}`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -61,7 +61,7 @@ export default function ArticlePage({ params }: Props) {
       />
       <header className="flex items-center justify-between py-8">
         <a href="/" className="font-medium tracking-tight">Dilan Kochhar</a>
-        <Link href="/writing" className="text-sm text-soft hover:text-ink transition-colors">← Writing</Link>
+        <Link href="/stories" className="text-sm text-soft hover:text-ink transition-colors">← Stories</Link>
       </header>
       <article className="pt-10 pb-20 sm:pt-16">
         <p className="text-sm text-muted">

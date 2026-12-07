@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import DillyLogo from "@/components/DillyLogo";
 import EmailLink from "@/components/EmailLink";
 import { DILLY_EMAIL, EMAIL } from "@/lib/content";
 
@@ -56,7 +57,9 @@ export default function ContactChoice({ className, children }: { className?: str
                 <span className="mt-2 block text-sm text-muted">{EMAIL}</span>
               </EmailLink>
               <EmailLink email={DILLY_EMAIL} className={option}>
-                <span className="block font-medium text-ink transition-colors group-hover:text-accent">Dilly inquiries</span>
+                <span className="block font-medium text-ink transition-colors group-hover:text-accent">
+                  <DillyLogo link={false} /> inquiries
+                </span>
                 <span className="mt-0.5 block text-sm text-soft">Press, schools, partnerships and app support</span>
                 <span className="mt-2 block text-sm text-muted">{DILLY_EMAIL}</span>
               </EmailLink>

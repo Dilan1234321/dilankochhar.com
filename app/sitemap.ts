@@ -10,9 +10,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: SITE, lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE}/about`, lastModified: now, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE}/writing`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
+    { url: `${SITE}/stories`, lastModified: now, changeFrequency: "weekly", priority: 0.6 },
     ...articles.map((a) => ({
-      url: `${SITE}/writing/${a.slug}`,
+      url: `${SITE}/stories/${a.slug}`,
       lastModified: new Date(a.date),
       changeFrequency: "yearly" as const,
       priority: 0.7,
