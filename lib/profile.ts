@@ -22,8 +22,8 @@ export const ONE_LINER =
 export const SHORT_BIO =
   "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur. At 17, he and his father co-founded the Kochhar Foundation, which has raised over $22,000, with donations matched 1:1 by Hearst Gives Back, to bring computers and computer labs to rural schools in India, reaching more than 1,000 children. In 2026 he founded Dilly, an app that teaches kids how to be smart with AI instead of depending on it.";
 
-/** Timeline of the Kochhar Foundation. Add `photo` (a path in /public) and `photoAlt` to show a picture. */
-export const foundationTimeline: { date: string; text: string; photo?: string; photoAlt?: string }[] = [
+/** Timeline of the Kochhar Foundation. Add `photo` (a file in /public and its pixel size) to show a picture. */
+export const foundationTimeline: { date: string; text: string; photo?: { src: string; alt: string; width: number; height: number } }[] = [
   {
     date: "December 2022",
     text: "Co-founded the Kochhar Foundation, first called Shining Stars, with his father, Roopak Kochhar, as a 17-year-old high school junior.",
@@ -31,10 +31,12 @@ export const foundationTimeline: { date: string; text: string; photo?: string; p
   {
     date: "Summer 2023",
     text: "Raised $5,113 in the first campaign and bought 30 laptops and 30 headsets from local sellers in India.",
+    photo: { src: "/foundation/buying-laptops-2023.jpg", alt: "At a computer shop in India, buying laptops for rural schools.", width: 574, height: 416 },
   },
   {
     date: "August 2023",
     text: "Delivered them by hand to rural schools around Vellore, Tamil Nadu, including Kunnathur High School, reaching more than 1,000 children. Some had been taking classes on the floor with only textbooks and a chalkboard.",
+    photo: { src: "/foundation/kunnathur-2023.jpg", alt: "Celebrating with students at Kunnathur High School in Tamil Nadu, India.", width: 728, height: 532 },
   },
   {
     date: "May 2024",
@@ -43,6 +45,7 @@ export const foundationTimeline: { date: string; text: string; photo?: string; p
   {
     date: "July 2024",
     text: "Raised $6,583 in a second campaign and set up computer labs in the schools.",
+    photo: { src: "/foundation/computer-labs-2024.jpg", alt: "Dilan Kochhar with students in a classroom in Tamil Nadu, India, in July 2024.", width: 572, height: 709 },
   },
   {
     date: "Matched",

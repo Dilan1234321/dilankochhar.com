@@ -120,12 +120,12 @@ export default function AboutPage() {
                 <p className="mt-1 text-[15px] leading-relaxed text-soft">{t.text}</p>
                 {t.photo && (
                   <Image
-                    src={t.photo}
-                    alt={t.photoAlt ?? t.text}
-                    width={1200}
-                    height={900}
-                    sizes="(min-width: 768px) 640px, 100vw"
-                    className="mt-3 w-full max-w-xl rounded-2xl border border-line object-cover"
+                    src={t.photo.src}
+                    alt={t.photo.alt}
+                    width={t.photo.width}
+                    height={t.photo.height}
+                    sizes="(min-width: 640px) 448px, 100vw"
+                    className="mt-3 h-auto w-full max-w-md rounded-2xl border border-line"
                   />
                 )}
               </li>
