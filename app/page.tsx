@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { caseStudies } from "@/lib/caseStudies";
+import ContactChoice from "@/components/ContactChoice";
 import ContactForm from "@/components/ContactForm";
 import EmailLink from "@/components/EmailLink";
 import MobileMenu from "@/components/MobileMenu";
@@ -121,12 +122,12 @@ export default function Home() {
         </div>
         <h1 className="mt-8 text-4xl sm:text-5xl font-semibold tracking-tight text-balance">Dilan Kochhar</h1>
         <p className="mt-4 text-lg text-soft max-w-xl text-balance leading-relaxed">
-          Founder of{" "}
+          Educational entrepreneur and founder of{" "}
           <a href={dilly.url} target="_blank" rel="noreferrer" className="inline-block transition-opacity hover:opacity-80">
             <DillyLogo />
           </a>
-          .
-          I build websites, software, and AI systems, and manage CRMs that turn leads into customers.
+          . I brought computers to 1,000+ kids in rural India, and I build websites, software, and AI systems for
+          businesses.
         </p>
         <p className="mt-2 text-sm text-muted">Tampa Bay, FL · Miami, FL · New York, NY</p>
         <p className="mt-3 text-sm font-medium text-ink">{SHIPPED_STAT}</p>
@@ -147,15 +148,15 @@ export default function Home() {
               <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn-3d btn-navy">
                 Book a call
               </a>
-              <EmailLink email={EMAIL} className="btn-3d btn-white">
+              <ContactChoice className="btn-3d btn-white">
                 Get in touch
-              </EmailLink>
+              </ContactChoice>
             </>
           ) : (
             <>
-              <EmailLink email={EMAIL} className="btn-3d btn-navy">
+              <ContactChoice className="btn-3d btn-navy">
                 Get in touch
-              </EmailLink>
+              </ContactChoice>
               <a href="#software" className="btn-3d btn-white">
                 See my work
               </a>
