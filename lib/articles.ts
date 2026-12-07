@@ -20,7 +20,7 @@ export const articles: Article[] = [
     title: "How my dad and I brought computers to 5,000 kids in rural India when I was 17",
     description:
       "The story of the Kochhar Foundation: $22,312 raised, matched 1:1 by Hearst Gives Back, 30 laptops, 30 headsets and computer labs for rural schools in Tamil Nadu.",
-    date: "2026-11-30",
+    date: "2026-11-23",
     tag: "Kochhar Foundation",
     cover: { kind: "photo", src: "/foundation/kunnathur-students-2023.jpg", alt: "Students at Kunnathur High School in Tamil Nadu, India, in front of a Tamil Nadu Foundation banner for the computer distribution." },
     body: [
@@ -67,7 +67,7 @@ export const articles: Article[] = [
     title: "Building the Kochhar Foundation Learning Hub: free learning for a classroom in Delhi",
     description:
       "Why Dilan Kochhar built a free K–12 learning site for a computer classroom in Delhi, India: 15 subjects, 36 hand-checked resources, English and Hindi, and no accounts, payments or tracking.",
-    date: "2026-12-07",
+    date: "2026-11-30",
     tag: "Kochhar Foundation",
     cover: { kind: "photo", src: "/foundation/learning-hub-2026.jpg", alt: "The home page of the Kochhar Foundation Learning Hub: Learn anything. For free.", topLeft: true },
     body: [
@@ -88,7 +88,7 @@ export const articles: Article[] = [
     title: "How we partnered with the Tamil Nadu Foundation to build digital classrooms in Vellore",
     description:
       "How Dilan Kochhar and his father worked with the Tamil Nadu Foundation's New York chapter to bring Chromebooks, headphones and speakers to three ABC schools in Vellore district, India.",
-    date: "2026-12-07",
+    date: "2026-11-16",
     tag: "Kochhar Foundation",
     cover: { kind: "photo", src: "/foundation/computer-labs-2024.jpg", alt: "Dilan Kochhar with students in a classroom in Tamil Nadu, India, in July 2024." },
     body: [
