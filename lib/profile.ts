@@ -39,7 +39,7 @@ export const foundationTimeline: { date: string; text: string; photo?: { src: st
   {
     date: "August 2023",
     text: "Delivered them by hand to rural schools around Vellore, Tamil Nadu, including Kunnathur High School. Some had been taking classes on the floor with only textbooks and a chalkboard.",
-    photo: { src: "/foundation/kunnathur-2023.jpg", alt: "Celebrating with students at Kunnathur High School in Tamil Nadu, India.", width: 728, height: 532 },
+    photo: { src: "/foundation/kunnathur-students-2023.jpg", alt: "Students at Kunnathur High School in Tamil Nadu, India, in front of a Tamil Nadu Foundation banner for the computer distribution.", width: 680, height: 543 },
   },
   {
     date: "March 2024",
@@ -105,6 +105,15 @@ export function personGraph() {
   return {
     "@context": "https://schema.org",
     "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": `${SITE}/#website`,
+        url: SITE,
+        name: "Dilan Kochhar",
+        alternateName: ["dilankochhar.com", "Dilan Kochhar's website"],
+        publisher: { "@id": PERSON_ID },
+        about: { "@id": PERSON_ID },
+      },
       {
         "@type": "Person",
         "@id": PERSON_ID,

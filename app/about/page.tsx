@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import DillyLogo from "@/components/DillyLogo";
 import EmailLink from "@/components/EmailLink";
+import StoryCards from "@/components/StoryCards";
 import { BOOKING_URL, DILLY_EMAIL, EMAIL, LINKEDIN, dilly } from "@/lib/content";
 import {
   FOUNDATION_INSTAGRAM,
@@ -190,15 +191,7 @@ export default function AboutPage() {
 
         {articles.length > 0 && (
           <Section title="Stories">
-            <ul className="space-y-3">
-              {articles.map((a) => (
-                <li key={a.slug}>
-                  <Link href={`/stories/${a.slug}`} className="text-[15px] text-ink hover:text-accent transition-colors">
-                    {a.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <StoryCards stories={articles} />
           </Section>
         )}
 

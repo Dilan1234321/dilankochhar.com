@@ -3,6 +3,8 @@ import Link from "next/link";
 import { caseStudies } from "@/lib/caseStudies";
 import ContactChoice from "@/components/ContactChoice";
 import DillyLogo from "@/components/DillyLogo";
+import StoryCards from "@/components/StoryCards";
+import { articles } from "@/lib/articles";
 import ContactForm from "@/components/ContactForm";
 import EmailLink from "@/components/EmailLink";
 import MobileMenu from "@/components/MobileMenu";
@@ -152,6 +154,17 @@ export default function Home() {
             Résumé
           </a>
         </div>
+      </section>
+
+      {/* Stories */}
+      <section className="pb-20">
+        <div id="stories" className="scroll-mt-24 mb-6 flex items-center justify-between gap-6 border-b border-line pb-4">
+          <h2 className="text-sm font-medium text-ink">Stories</h2>
+          <Link href="/stories" className="btn-3d btn-white">
+            See all
+          </Link>
+        </div>
+        <StoryCards stories={[...articles].sort((a, b) => b.date.localeCompare(a.date))} row />
       </section>
 
       {/* Dilly */}

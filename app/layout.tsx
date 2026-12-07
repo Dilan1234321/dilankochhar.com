@@ -35,18 +35,18 @@ export const metadata: Metadata = {
     "Kochhar Foundation",
   ],
   openGraph: {
-    title: "Dilan Kochhar | Web, AI & CRM",
+    title: "Dilan Kochhar | Educational entrepreneur, founder of Dilly",
     description:
-      "Websites, apps, and AI agents built solo, plus hands-on CRM management that turns leads into customers.",
+      "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur. He founded Dilly and co-founded the Kochhar Foundation, which built computer labs reaching 5,000 kids in rural India.",
     url: "https://www.dilankochhar.com",
     siteName: "Dilan Kochhar",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Dilan Kochhar | Web, AI & CRM",
+    title: "Dilan Kochhar | Educational entrepreneur, founder of Dilly",
     description:
-      "Websites, apps, and AI agents built solo, plus hands-on CRM management that turns leads into customers.",
+      "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur. He founded Dilly and co-founded the Kochhar Foundation, which built computer labs reaching 5,000 kids in rural India.",
   },
   robots: { index: true, follow: true },
 };
