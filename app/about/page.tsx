@@ -20,6 +20,7 @@ import {
 } from "@/lib/profile";
 import { articles, sortedArticles } from "@/lib/articles";
 import SiteHeader from "@/components/SiteHeader";
+import { STRESS_RESEARCH } from "@/lib/research";
 import ContactChoice from "@/components/ContactChoice";
 
 const TITLE = "About Dilan Kochhar, educational entrepreneur";
@@ -168,6 +169,21 @@ export default function AboutPage() {
             <EmailLink email={DILLY_EMAIL} className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
               {DILLY_EMAIL}
             </EmailLink>
+          </p>
+        </Section>
+
+        <Section title="Research">
+          <p className="text-[15px] leading-relaxed text-soft">
+            In Fall 2026, Cian McLaughlin and I did undergraduate machine learning research at the University of Tampa,
+            advised by Dr. Binod Rimal: &ldquo;Decoding Stress: Predicting Mental States from Wearable Sensor Data Using
+            Machine Learning.&rdquo; Using Empatica E4 wristband data from 18 people, we trained Logistic Regression,
+            Random Forest and XGBoost models and tested each one on a person it had never seen. We presented the poster
+            at UTampa&apos;s Fall 2026 Undergraduate Research Forum.
+          </p>
+          <p className="mt-4">
+            <Link href={STRESS_RESEARCH.path} className="btn-3d btn-white">
+              Read the research
+            </Link>
           </p>
         </Section>
 

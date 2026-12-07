@@ -15,6 +15,7 @@ export default function SiteHeader({ home = false, className = "" }: { home?: bo
   const links: MenuLink[] = [
     ...SECTIONS.map((s) => ({ href: `${prefix}${s.hash}`, label: s.label })),
     { href: "/stories", label: "Stories" },
+    { href: "/research/stress-detection", label: "Research" },
     { href: `${prefix}contact`, label: "Contact" },
     { href: "/resume.pdf", label: "Résumé", newTab: true },
   ];

@@ -26,6 +26,9 @@ export const SHORT_BIO =
 /** Hearst's public write-up of the 2024 Hearst Gives Back Service Awards, which honored Roopak (Tony) Kochhar for the foundation's work. */
 export const HEARST_AWARD = "https://www.hearst.com/-/meet-the-hearst-gives-back-service-awards-2024-honorees";
 
+/** The Tamil Nadu Foundation's website. */
+export const TNF_URL = "https://tnfusa.org";
+
 /** The Tamil Nadu Foundation's August 2023 Eegai newsletter, with the feature "NY brings digital learning to Vellore ABC schools". */
 export const TNF_NEWSLETTER = "https://mailchi.mp/tnfusa.org/eegai-aug2023";
 
@@ -79,6 +82,7 @@ export const quickFacts: { label: string; value: string }[] = [
   { label: "Raised for charity", value: "$22,312, matched 1:1 by Hearst Gives Back" },
   { label: "Children reached", value: "5,000, through three computer labs in rural Tamil Nadu, India" },
   { label: "Recognition", value: "2024 Hearst Gives Back Service Award (Community Champion), for the Kochhar Foundation's work" },
+  { label: "Research", value: "Decoding Stress: Predicting Mental States from Wearable Sensor Data Using Machine Learning (University of Tampa, Fall 2026 Undergraduate Research Forum)" },
   { label: "Education", value: "University of Tampa; self-taught as an engineer" },
   { label: "Based in", value: "Tampa Bay, Florida (born in New York)" },
   { label: "Also does", value: "Websites, apps, AI systems and CRM management for businesses in Tampa Bay, Miami and New York" },
@@ -147,6 +151,8 @@ export function personGraph() {
           "App development",
           "AI agents",
           "CRM management",
+          "Machine learning",
+          "Stress detection from wearable sensor data",
         ],
       },
       {
@@ -189,7 +195,7 @@ export function personGraph() {
             "@type": "WebPage",
             url: TNF_NEWSLETTER,
             name: "NY brings digital learning to Vellore ABC schools",
-            publisher: { "@type": "Organization", name: "Tamil Nadu Foundation", url: "https://tnfusa.org" },
+            publisher: { "@type": "Organization", name: "Tamil Nadu Foundation", url: TNF_URL },
           },
         ],
       },
