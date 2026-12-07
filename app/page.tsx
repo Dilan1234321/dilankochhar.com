@@ -28,8 +28,8 @@ function Arrow() {
 function SectionHead({ id, title, note }: { id: string; title: string; note?: string }) {
   return (
     <div id={id} className="scroll-mt-24 flex items-baseline justify-between gap-6 border-b border-line pb-4 mb-2">
-      <h2 className="text-sm font-medium text-ink">{title}</h2>
-      {note && <p className="text-sm text-muted">{note}</p>}
+      <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">{title}</h2>
+      {note && <p className="text-base sm:text-lg text-muted text-right">{note}</p>}
     </div>
   );
 }
@@ -147,10 +147,45 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Kochhar Foundation */}
+      <section className="pb-20">
+        <div id="foundation" className="scroll-mt-24 grid overflow-hidden rounded-3xl border border-line sm:grid-cols-[2fr_3fr]">
+          <div className="relative aspect-[16/9] border-b border-line sm:aspect-auto sm:border-b-0 sm:border-r">
+            <Image
+              src="/foundation/kunnathur-students-2023.jpg"
+              alt="Students at Kunnathur High School in Tamil Nadu, India, in front of a Tamil Nadu Foundation banner for the computer distribution."
+              fill
+              sizes="(min-width: 640px) 290px, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="p-6 sm:p-8">
+            <p className="text-sm font-medium text-accent">Co-founded with my dad in 2022</p>
+            <h2 className="mt-1.5 text-2xl sm:text-3xl font-semibold tracking-tight text-balance">The Kochhar Foundation</h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-soft">
+              At 17, my dad and I started a charity to put computers in front of kids who had never used one. With the{" "}
+              <a href={TNF_URL} target="_blank" rel="noreferrer" className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
+                Tamil Nadu Foundation
+              </a>
+              , we built three computer labs in rural India reaching 5,000 children, with $22,312 raised and matched 1:1
+              by Hearst Gives Back.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <Link href="/stories/kochhar-foundation-computers-rural-india" className="btn-3d btn-white">
+                Read the story
+              </Link>
+              <a href={HEARST_AWARD} target="_blank" rel="noreferrer" className="group text-sm text-ink hover:text-accent transition-colors">
+                Hearst&apos;s award write-up <Arrow />
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Stories */}
       <section className="pb-20">
         <div id="stories" className="scroll-mt-24 mb-6 flex items-center justify-between gap-6 border-b border-line pb-4">
-          <h2 className="text-sm font-medium text-ink">Stories</h2>
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-ink">Stories</h2>
           <Link href="/stories" className="btn-3d btn-white">
             See all
           </Link>
@@ -213,53 +248,6 @@ export default function Home() {
               Get the app
             </a>
             <a href={dilly.url} target="_blank" rel="noreferrer" className="btn-3d btn-sky">Visit trydilly.com</a>
-          </div>
-        </div>
-      </section>
-
-      {/* Kochhar Foundation */}
-      <section className="pb-20">
-        <div id="foundation" className="scroll-mt-24 overflow-hidden rounded-3xl border border-line">
-          <div className="relative aspect-[16/9] border-b border-line">
-            <Image
-              src="/foundation/kunnathur-students-2023.jpg"
-              alt="Students at Kunnathur High School in Tamil Nadu, India, in front of a Tamil Nadu Foundation banner for the computer distribution."
-              fill
-              sizes="(min-width: 768px) 720px, 100vw"
-              className="object-cover"
-            />
-          </div>
-          <div className="p-6 sm:p-10">
-            <p className="text-sm font-medium text-accent">Co-founded with my dad in 2022</p>
-            <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-balance">The Kochhar Foundation</h2>
-            <p className="mt-4 text-[17px] leading-relaxed text-soft max-w-2xl">
-              At 17, my dad and I started a charity to put computers in front of kids who had never used one. With the{" "}
-              <a href={TNF_URL} target="_blank" rel="noreferrer" className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
-                Tamil Nadu Foundation
-              </a>
-              , we built digital classrooms in rural India, and we keep building free learning tools for
-              the students who use them.
-            </p>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-3">
-              {[
-                ["3 computer labs", "in rural Tamil Nadu, reaching 5,000 children"],
-                ["$22,312 raised", "with donations matched 1:1 by Hearst Gives Back"],
-                ["A free Learning Hub", "for a K–12 computer classroom in Delhi"],
-              ].map(([k, v]) => (
-                <li key={k} className="rounded-2xl bg-[#FAFAFA] p-4">
-                  <p className="font-semibold text-ink">{k}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-soft">{v}</p>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link href="/stories/kochhar-foundation-computers-rural-india" className="btn-3d btn-white">
-                Read the story
-              </Link>
-              <a href={HEARST_AWARD} target="_blank" rel="noreferrer" className="group self-center text-sm text-ink hover:text-accent transition-colors">
-                Hearst&apos;s award write-up <Arrow />
-              </a>
-            </div>
           </div>
         </div>
       </section>
