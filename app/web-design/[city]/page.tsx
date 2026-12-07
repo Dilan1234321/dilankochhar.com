@@ -5,6 +5,7 @@ import EmailLink from "@/components/EmailLink";
 import { BOOKING_URL, EMAIL, services } from "@/lib/content";
 import { getCaseStudy, type CaseStudy } from "@/lib/caseStudies";
 import { getLocation, locations } from "@/lib/locations";
+import { PERSON_ID } from "@/lib/profile";
 
 const SITE = "https://www.dilankochhar.com";
 
@@ -76,7 +77,7 @@ export default function LocationPage({ params }: Props) {
           { "@type": "Place", name: l.region },
           ...l.areas.map((a) => ({ "@type": "Place", name: a })),
         ],
-        founder: { "@type": "Person", name: "Dilan Kochhar", url: SITE },
+        founder: { "@id": PERSON_ID, "@type": "Person", name: "Dilan Kochhar", url: SITE },
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "Services",

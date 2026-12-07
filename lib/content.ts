@@ -1,6 +1,8 @@
 import type { SkillKey } from "./skills";
 
-export const EMAIL = "dilan@hellodilly.com";
+export const EMAIL = "kochhardilan05@gmail.com";
+/** For Dilly questions only: press, partnerships, schools and app support. */
+export const DILLY_EMAIL = "dilan@hellodilly.com";
 export const GITHUB = "https://github.com/dilan1234321";
 export const LINKEDIN = "https://www.linkedin.com/in/dilan-k";
 

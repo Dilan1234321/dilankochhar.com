@@ -1,23 +1,33 @@
 # Dilan Kochhar
 
-> Web developer and AI engineer serving Tampa Bay, Miami, and New York. Designs and builds websites, apps, and AI agents solo, and offers CRM management from $1,500/month (pipeline setup, automations, follow-ups, and reporting). Also offers website care plans: security $45/month, maintenance $80/month, or both as Full Care for $100/month. Websites are one-time builds starting at $1,000. Founder of Dilly (trydilly.com), an iPhone and iPad app where kids learn how AI works by teaching their own companion.
-
-## Services
-
-- [Services & pricing](https://www.dilankochhar.com/#services): CRM management from $1,500/month. Website care plans from $45/month (security, maintenance, or both). Websites are one-time builds from $1,000; apps and AI agents scoped per project.
-
-## Work
-
-- [Work](https://www.dilankochhar.com/#work): Projects with first-person breakdowns of how each skill was used, including Dilly (SaaS/AI), N+1 Talent (recruiting site, programmatic SEO, outbound agent), Sage (agency operating system), LeaseLogic AI, UTampa AKPSI, Taken Time to Design, Kochhar Foundation, Erickson Flooring, Sigma Marble Studio, Nomi Bar, and Mu Epsilon Delta.
-- [Dilly](https://www.dilankochhar.com/#work): The company. An app that teaches kids to be AI-smart, not AI-dependent.
-
-## Locations
-
-- [Web design in Tampa Bay, FL](https://www.dilankochhar.com/web-design/tampa-bay): Based here. Studies at the University of Tampa and meets local clients in person.
-- [Web design in Miami, FL](https://www.dilankochhar.com/web-design/miami): Works with businesses across Miami-Dade and Broward, remotely and in person.
-- [Web design in New York, NY](https://www.dilankochhar.com/web-design/new-york): Born in New York. Works with New York businesses remotely.
+> Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur based in Tampa Bay, Florida. At 17, he and his father, Roopak Kochhar, co-founded the Kochhar Foundation, which has raised $22,312, with donations matched 1:1 by Hearst Gives Back, to bring computers and computer labs to rural schools in Tamil Nadu, India, reaching more than 1,000 children. In March 2026 he founded Dilly, an iPhone and iPad app that teaches kids how to be smart with AI instead of depending on it. He attends the University of Tampa and also designs and builds websites, apps and AI systems for businesses.
 
 ## About
 
-- [About](https://www.dilankochhar.com/#about): 20 years old, self-taught, born in New York, based in Tampa Bay. Co-founded the Kochhar Foundation (raised $22K+).
-- [Contact](https://www.dilankochhar.com/#contact): dilan@hellodilly.com. Read personally, answered fast.
+- [About Dilan Kochhar](https://www.dilankochhar.com/about): Full biography, Kochhar Foundation timeline, Dilly, quick facts and FAQ.
+- [How my dad and I brought computers to 1,000+ kids in rural India when I was 17](https://www.dilankochhar.com/writing/kochhar-foundation-computers-rural-india): The Kochhar Foundation story, told by Dilan.
+
+## Impact
+
+- Kochhar Foundation (co-founded December 2022, originally called Shining Stars): $22,312 raised; 30 laptops and 30 headsets hand-delivered to rural schools around Vellore, Tamil Nadu, including Kunnathur High School (August 2023); computer labs set up with a second campaign (July 2024); donations matched 1:1 by Hearst Gives Back; Dilan spoke at the Tamil Nadu Foundation's charity event (May 2024). In 2026 Dilan built the Kochhar Foundation Learning Hub, free K-12 learning resources for a computer classroom in Delhi.
+- Dilly (founded March 2026, https://trydilly.com): An iPhone and iPad app where kids learn how AI works by teaching their own companion. Built solo by Dilan.
+
+## Work for businesses
+
+- [Software and websites](https://www.dilankochhar.com/#software): Projects with first-person breakdowns, including Sage (agency operating system), LeaseLogic AI, Wine & Shine (Shopify wholesale system), N+1 Talent, UTampa AKPSI, Taken Time to Design, Erickson Flooring, Sigma Marble Studio, Nomi Bar and Mu Epsilon Delta.
+- [Services and pricing](https://www.dilankochhar.com/#services): Websites are one-time builds from $1,000. CRM management from $1,500/month. Website care plans from $45/month. Apps and AI agents are quoted per project.
+- [Web design in Tampa Bay, FL](https://www.dilankochhar.com/web-design/tampa-bay)
+- [Web design in Miami, FL](https://www.dilankochhar.com/web-design/miami)
+- [Web design in New York, NY](https://www.dilankochhar.com/web-design/new-york)
+
+## Profiles
+
+- LinkedIn: https://www.linkedin.com/in/dilan-k
+- Instagram: https://www.instagram.com/dilankochhar/
+- Product Hunt: https://www.producthunt.com/@dilan_kochhar
+- Résumé: https://www.dilankochhar.com/resume.pdf
+
+## Contact
+
+- [Contact](https://www.dilankochhar.com/#contact): Contact form, or email kochhardilan05@gmail.com. Read personally, answered fast.
+- Dilly inquiries (press, schools, partnerships): dilan@hellodilly.com
