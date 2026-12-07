@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { caseStudies } from "@/lib/caseStudies";
 import ContactChoice from "@/components/ContactChoice";
+import DillyLogo from "@/components/DillyLogo";
 import ContactForm from "@/components/ContactForm";
 import EmailLink from "@/components/EmailLink";
 import MobileMenu from "@/components/MobileMenu";
@@ -15,6 +16,7 @@ const NAV_LINKS = [
   { href: "#software", label: "Work" },
   { href: "#services", label: "Services" },
   { href: "#about", label: "About" },
+  { href: "/stories", label: "Stories" },
   { href: "#contact", label: "Contact" },
   { href: "/resume.pdf", label: "Résumé", newTab: true },
 ];
@@ -24,19 +26,6 @@ function Arrow() {
     <span aria-hidden className="inline-block transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
       ↗
     </span>
-  );
-}
-
-/** The Dilly logo, sized to sit inline with surrounding text. */
-function DillyLogo({ className = "" }: { className?: string }) {
-  return (
-    <Image
-      src="/dilly-logo.png"
-      alt="Dilly"
-      width={360}
-      height={180}
-      className={`inline-block h-[1.15em] w-auto align-[-0.3em] ${className}`}
-    />
   );
 }
 
@@ -123,10 +112,7 @@ export default function Home() {
         <h1 className="mt-8 text-4xl sm:text-5xl font-semibold tracking-tight text-balance">Dilan Kochhar</h1>
         <p className="mt-4 text-lg text-soft max-w-xl text-balance leading-relaxed">
           Educational entrepreneur and founder of{" "}
-          <a href={dilly.url} target="_blank" rel="noreferrer" className="inline-block transition-opacity hover:opacity-80">
-            <DillyLogo />
-          </a>
-          . I brought computers to 1,000+ kids in rural India, and I build websites, software, and AI systems for
+          <DillyLogo />. I brought computers to 1,000+ kids in rural India, and I build websites, software, and AI systems for
           businesses.
         </p>
         <p className="mt-2 text-sm text-muted">Tampa Bay, FL · Miami, FL · New York, NY</p>
@@ -278,8 +264,8 @@ export default function Home() {
             and used it to bring computers and computer labs to rural schools in India, reaching more than 1,000 children. Today I&apos;m
             building <DillyLogo />, which teaches kids how to be smart with AI instead of depending on it.
           </p>
-          <p>
-            <Link href="/about" className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
+          <p className="pt-2">
+            <Link href="/about" className="btn-3d btn-white">
               More about me
             </Link>
           </p>
@@ -302,7 +288,7 @@ export default function Home() {
             </EmailLink>
           </p>
           <p className="text-[15px] text-soft">
-            For Dilly inquiries:{" "}
+            For <DillyLogo /> inquiries:{" "}
             <EmailLink email={DILLY_EMAIL} className="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
               {DILLY_EMAIL}
             </EmailLink>
@@ -325,11 +311,11 @@ export default function Home() {
               <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
             </svg>
           </a>
-          <a href={dilly.url} target="_blank" rel="noreferrer" className="transition-opacity hover:opacity-80"><DillyLogo /></a>
+          <DillyLogo />
         </div>
         <p className="mt-10 text-xs text-muted">
           <Link href="/about" className="hover:text-ink underline-offset-4 hover:underline">About Dilan</Link> ·{" "}
-          <Link href="/writing" className="hover:text-ink underline-offset-4 hover:underline">Writing</Link>
+          <Link href="/stories" className="hover:text-ink underline-offset-4 hover:underline">Stories</Link>
         </p>
         <p className="mt-2 text-xs text-muted">
           Web design in{" "}

@@ -8,6 +8,9 @@ const nextConfig = {
       { source: "/dilly", destination: "/#dilly", permanent: true },
       { source: "/services", destination: "/#services", permanent: true },
       { source: "/contact", destination: "/#contact", permanent: true },
+      // "Writing" was renamed to "Stories".
+      { source: "/writing", destination: "/stories", permanent: true },
+      { source: "/writing/:slug", destination: "/stories/:slug", permanent: true },
     ];
   },
 };

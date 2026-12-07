@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import DillyLogo from "@/components/DillyLogo";
 import EmailLink from "@/components/EmailLink";
 import { BOOKING_URL, DILLY_EMAIL, EMAIL, LINKEDIN, dilly } from "@/lib/content";
 import {
@@ -28,10 +29,18 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
 };
 
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
+function Section({ title, big, children }: { title: React.ReactNode; big?: boolean; children: React.ReactNode }) {
   return (
-    <section className="mt-14">
-      <h2 className="border-b border-line pb-4 mb-5 text-sm font-medium text-ink">{title}</h2>
+    <section className={big ? "mt-20" : "mt-14"}>
+      <h2
+        className={
+          big
+            ? "border-b border-line pb-5 mb-6 text-3xl sm:text-4xl font-semibold tracking-tight text-ink"
+            : "border-b border-line pb-4 mb-5 text-sm font-medium text-ink"
+        }
+      >
+        {title}
+      </h2>
       {children}
     </section>
   );
@@ -87,13 +96,15 @@ export default function AboutPage() {
           <div>
             <p className="text-sm text-muted">About</p>
             <h1 className="mt-2 text-4xl sm:text-5xl font-semibold tracking-tight text-balance">Dilan Kochhar</h1>
-            <p className="mt-3 text-lg text-soft">Educational entrepreneur. Founder of Dilly. Co-founder of the Kochhar Foundation.</p>
+            <p className="mt-3 text-lg text-soft">
+              Educational entrepreneur. Founder of <DillyLogo />. Co-founder of the Kochhar Foundation.
+            </p>
           </div>
         </div>
 
         <p className="mt-10 text-lg leading-relaxed text-ink">{SHORT_BIO}</p>
 
-        <Section title="The Kochhar Foundation">
+        <Section title="The Kochhar Foundation" big>
           <p className="text-[15px] leading-relaxed text-soft">
             When I was 17, my dad and I started a charity with one goal: put computers in front of kids who had never
             used one. We raised the money, flew to India, bought the laptops ourselves, and carried them into rural
@@ -107,6 +118,16 @@ export default function AboutPage() {
                 <span aria-hidden className="absolute -left-[29px] top-[0.45em] h-2 w-2 rounded-full bg-accent" />
                 <p className="text-sm font-medium text-ink">{t.date}</p>
                 <p className="mt-1 text-[15px] leading-relaxed text-soft">{t.text}</p>
+                {t.photo && (
+                  <Image
+                    src={t.photo}
+                    alt={t.photoAlt ?? t.text}
+                    width={1200}
+                    height={900}
+                    sizes="(min-width: 768px) 640px, 100vw"
+                    className="mt-3 w-full max-w-xl rounded-2xl border border-line object-cover"
+                  />
+                )}
               </li>
             ))}
           </ol>
@@ -119,15 +140,12 @@ export default function AboutPage() {
           </p>
         </Section>
 
-        <Section title="Dilly">
+        <Section title={<DillyLogo className="h-[1.3em] align-[-0.25em]" />} big>
           <p className="text-[15px] leading-relaxed text-soft">
             The foundation taught me that access to technology is only half the job. The other half is teaching kids
             how to use it well. AI is now the technology every kid has access to, and most of them are learning to
             depend on it instead of understand it. So in March 2026 I founded{" "}
-            <a href={dilly.url} target="_blank" rel="noreferrer" className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
-              Dilly
-            </a>
-            , an iPhone and iPad app that teaches kids how to be smart with AI instead of depending on it. Kids learn
+            <DillyLogo />, an iPhone and iPad app that teaches kids how to be smart with AI instead of depending on it. Kids learn
             how AI works by teaching their own companion. I designed and built it myself.
           </p>
           <p className="mt-4">
@@ -166,11 +184,11 @@ export default function AboutPage() {
         </Section>
 
         {articles.length > 0 && (
-          <Section title="Writing">
+          <Section title="Stories">
             <ul className="space-y-3">
               {articles.map((a) => (
                 <li key={a.slug}>
-                  <Link href={`/writing/${a.slug}`} className="text-[15px] text-ink hover:text-accent transition-colors">
+                  <Link href={`/stories/${a.slug}`} className="text-[15px] text-ink hover:text-accent transition-colors">
                     {a.title}
                   </Link>
                 </li>

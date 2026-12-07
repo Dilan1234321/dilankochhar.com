@@ -22,7 +22,8 @@ export const ONE_LINER =
 export const SHORT_BIO =
   "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur. At 17, he and his father co-founded the Kochhar Foundation, which has raised over $22,000, with donations matched 1:1 by Hearst Gives Back, to bring computers and computer labs to rural schools in India, reaching more than 1,000 children. In 2026 he founded Dilly, an app that teaches kids how to be smart with AI instead of depending on it.";
 
-export const foundationTimeline = [
+/** Timeline of the Kochhar Foundation. Add `photo` (a path in /public) and `photoAlt` to show a picture. */
+export const foundationTimeline: { date: string; text: string; photo?: string; photoAlt?: string }[] = [
   {
     date: "December 2022",
     text: "Co-founded the Kochhar Foundation, first called Shining Stars, with his father, Roopak Kochhar, as a 17-year-old high school junior.",

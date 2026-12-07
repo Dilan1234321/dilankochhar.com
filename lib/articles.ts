@@ -1,5 +1,5 @@
 /**
- * Articles under /writing. Body blocks are plain paragraphs, or headings when
+ * Articles under /stories. Body blocks are plain paragraphs, or headings when
  * they start with "## ". Only publish facts Dilan has confirmed.
  */
 export type Article = {
