@@ -33,6 +33,26 @@ export const articles: Article[] = [
       "Starting the foundation showed me a side of the world my own life had kept me from seeing. It also taught me that getting technology into kids' hands is only the first step. What matters next is teaching them to use it well, which is a big part of why I now build Dilly, an app that teaches kids how to be smart with AI instead of depending on it.",
     ],
   },
+  {
+    slug: "why-i-built-dilly",
+    title: "Why I built Dilly: teaching kids to be smart with AI, not dependent on it",
+    description:
+      "Dilan Kochhar on why he founded Dilly, an iPhone and iPad app for kids ages 5 to 11 that teaches how AI works, after bringing computers to 1,000+ kids in rural India.",
+    date: "2026-12-07",
+    body: [
+      "When my dad and I started the Kochhar Foundation, the goal was access. We raised over $22,000, bought laptops and headsets, and brought computers and computer labs to rural schools in Tamil Nadu, India. More than 1,000 kids got their hands on a computer.",
+      "What I learned is that access is only half the job. The other half is teaching kids how to use the technology well. A computer in a classroom changes nothing on its own. What matters is what the kids learn to do with it.",
+      "## The technology every kid has now",
+      "Today the technology every kid has access to is AI. It's on their parents' phones, in their schools and inside the apps they already use. And most of them are learning to depend on it instead of understanding it. They ask, it answers, and they never find out how it works or when it's wrong.",
+      "I don't think the answer is keeping kids away from AI. I think the answer is teaching them how it works early, so they grow up using it as a tool and not as a crutch.",
+      "## What Dilly does",
+      "So in March 2026 I founded Dilly, an iPhone and iPad app for kids ages 5 to 11. Instead of talking to a chatbot, each child teaches their own companion. They train it, then build things with what it learned, and along the way they find out how AI actually works: it learns from examples, it can be wrong, and it's only as good as what it's taught.",
+      "There's no chatbot and no AI inside the app. That's on purpose. Kids learn the ideas by doing the teaching themselves.",
+      "## Why me",
+      "I'm self-taught as an engineer, and I designed and built Dilly myself. I'm 20, which means I'm close enough to remember being a kid figuring out technology on my own, and old enough to see where it's heading. The foundation showed me what happens when kids get the right tools. Dilly is my attempt to give them the right understanding too.",
+      "If you're a parent, teacher or school that wants to bring Dilly to your kids, I'd love to hear from you at dilan@hellodilly.com.",
+    ],
+  },
 ];
 
 export function getArticle(slug: string) {
