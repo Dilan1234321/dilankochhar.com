@@ -1,8 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import Image from "next/image";
+import StoryByline, { StoryTag } from "@/components/StoryByline";
+import StoryCards from "@/components/StoryCards";
 import StoryCover from "@/components/StoryCover";
-import { articles, getArticle } from "@/lib/articles";
+import { articles, getArticle, sortedArticles } from "@/lib/articles";
 import { PERSON_ID, SITE } from "@/lib/profile";
 
 type Props = { params: { slug: string } };
@@ -54,48 +57,79 @@ export default function ArticlePage({ params }: Props) {
     publisher: { "@id": PERSON_ID },
   };
 
+  const more = sortedArticles().filter((o) => o.slug !== a.slug);
+  const [lede, ...rest] = a.body;
+
   return (
-    <div className="mx-auto max-w-2xl px-6">
+    <div className="px-6">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <header className="flex items-center justify-between py-8">
+      <header className="mx-auto flex max-w-5xl items-center justify-between py-8">
         <a href="/" className="font-medium tracking-tight">Dilan Kochhar</a>
-        <Link href="/stories" className="text-sm text-soft hover:text-ink transition-colors">← Stories</Link>
+        <Link href="/stories" className="text-sm text-soft hover:text-ink transition-colors">← All stories</Link>
       </header>
-      <article className="pt-10 pb-20 sm:pt-16">
-        <p className="text-sm text-muted">
-          {new Date(a.date + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" })}
-          {" · "}
-          <Link href="/about" className="hover:text-ink">Dilan Kochhar</Link>
-        </p>
-        <h1 className="mt-3 text-3xl sm:text-4xl font-semibold tracking-tight text-balance">{a.title}</h1>
-        <div className="relative mt-8 aspect-[16/9] overflow-hidden rounded-3xl border border-line">
-          <StoryCover cover={a.cover} priority />
+
+      <article className="pt-8 pb-16 sm:pt-14">
+        <div className="mx-auto max-w-3xl">
+          <StoryTag tag={a.tag} />
+          <h1 className="mt-5 text-4xl sm:text-5xl font-semibold leading-[1.08] tracking-tight text-balance">{a.title}</h1>
+          <p className="mt-5 text-lg sm:text-xl leading-relaxed text-soft text-pretty">{a.description}</p>
+          <div className="mt-8 border-y border-line py-5">
+            <StoryByline story={a} />
+          </div>
         </div>
-        <div className="mt-10 space-y-5 text-[17px] leading-relaxed text-soft">
-          {a.body.map((block, i) =>
-            block.startsWith("## ") ? (
-              <h2 key={i} className="pt-6 text-xl font-semibold tracking-tight text-ink">
-                {block.slice(3)}
-              </h2>
-            ) : (
-              <p key={i}>{block}</p>
-            ),
+
+        <figure className="mx-auto mt-10 max-w-3xl">
+          <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-line">
+            <StoryCover cover={a.cover} priority large sizes="(min-width: 768px) 768px, 100vw" />
+          </div>
+          {a.cover.kind === "photo" && (
+            <figcaption className="mt-3 text-sm text-muted">{a.cover.alt}</figcaption>
           )}
+        </figure>
+
+        <div className="mx-auto mt-12 max-w-2xl">
+          {lede && <p className="text-xl sm:text-[22px] leading-relaxed text-ink text-pretty">{lede}</p>}
+          <div className="mt-6 space-y-6 text-[18px] leading-[1.75] text-soft">
+            {rest.map((block, i) =>
+              block.startsWith("## ") ? (
+                <h2 key={i} className="pt-6 text-2xl font-semibold tracking-tight text-ink">
+                  {block.slice(3)}
+                </h2>
+              ) : (
+                <p key={i} className="text-pretty">{block}</p>
+              ),
+            )}
+          </div>
+
+          <aside className="mt-16 flex flex-col gap-5 rounded-3xl border border-line bg-[#FAFAFA] p-6 sm:flex-row sm:items-center sm:p-8">
+            <Image src="/headshot.jpg" alt="Dilan Kochhar" width={128} height={128} className="h-16 w-16 shrink-0 rounded-full object-cover" />
+            <div className="flex-1">
+              <p className="font-medium text-ink">Written by Dilan Kochhar</p>
+              <p className="mt-1 text-[15px] leading-relaxed text-soft">
+                Self-taught educational entrepreneur. Founder of Dilly and co-founder of the Kochhar Foundation.
+              </p>
+            </div>
+            <Link href="/about" className="btn-3d btn-white self-start sm:self-center">
+              About me
+            </Link>
+          </aside>
         </div>
-        <p className="mt-14 border-t border-line pt-6 text-[15px] text-soft">
-          <Link href="/about" className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
-            More about me
-          </Link>{" "}
-          or{" "}
-          <Link href="/#contact" className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
-            get in touch
-          </Link>
-          .
-        </p>
       </article>
+
+      {more.length > 0 && (
+        <section className="mx-auto max-w-5xl border-t border-line pt-12 pb-24">
+          <div className="mb-6 flex items-center justify-between gap-6">
+            <h2 className="text-2xl font-semibold tracking-tight">More stories</h2>
+            <Link href="/stories" className="btn-3d btn-white">
+              See all
+            </Link>
+          </div>
+          <StoryCards stories={more.slice(0, 2)} />
+        </section>
+      )}
     </div>
   );
 }

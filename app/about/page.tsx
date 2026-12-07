@@ -17,7 +17,7 @@ import {
   foundationTimeline,
   quickFacts,
 } from "@/lib/profile";
-import { articles } from "@/lib/articles";
+import { articles, sortedArticles } from "@/lib/articles";
 
 const TITLE = "About Dilan Kochhar, educational entrepreneur";
 const DESCRIPTION =
@@ -191,7 +191,7 @@ export default function AboutPage() {
 
         {articles.length > 0 && (
           <Section title="Stories">
-            <StoryCards stories={articles} />
+            <StoryCards stories={sortedArticles()} />
           </Section>
         )}
 
