@@ -94,7 +94,7 @@ export const articles: Article[] = [
     body: [
       "When my dad and I started raising money for computers, we didn't want to just drop off laptops and leave. We wanted them to end up in schools that could use them every day. That's why we worked with the Tamil Nadu Foundation.",
       "## Who the Tamil Nadu Foundation is",
-      "The Tamil Nadu Foundation is a nonprofit that supports government schools in Tamil Nadu, India. Its ABC project adopts schools and helps them improve. As of August 2023, ABC was serving students in 95 schools across 29 districts. We worked through its New York chapter, which supports three ABC schools in Vellore district.",
+      "[The Tamil Nadu Foundation](https://tnfusa.org) is a nonprofit that supports government schools in Tamil Nadu, India. Its ABC project adopts schools and helps them improve. As of August 2023, ABC was serving students in 95 schools across 29 districts. We worked through its New York chapter, which supports three ABC schools in Vellore district.",
       "## What we did together",
       "Each of those three schools received 10 Chromebooks, along with headphones and speakers, to set up a digital classroom. My dad and I raised the money, bought the equipment and set the computers up ourselves. Getting it all done took coordination between our donors, the New York chapter, the foundation's US board and its team in Chennai.",
       "## Being featured",

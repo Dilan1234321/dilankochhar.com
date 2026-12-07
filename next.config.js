@@ -5,6 +5,7 @@ const nextConfig = {
     // Old multi-page routes now live as sections on the home page.
     return [
       { source: "/work", destination: "/#software", permanent: true },
+      { source: "/research", destination: "/research/stress-detection", permanent: false },
       { source: "/dilly", destination: "/#dilly", permanent: true },
       { source: "/services", destination: "/#services", permanent: true },
       { source: "/contact", destination: "/#contact", permanent: true },

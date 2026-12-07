@@ -14,6 +14,10 @@
 - [Building the Kochhar Foundation Learning Hub](https://www.dilankochhar.com/stories/kochhar-foundation-learning-hub): A free K-12 learning site Dilan built for a computer classroom in Delhi: 15 subjects, 36 hand-checked free resources, English and Hindi, no accounts, payments or tracking.
 - [How we partnered with the Tamil Nadu Foundation](https://www.dilankochhar.com/stories/tamil-nadu-foundation-digital-classrooms): Digital classrooms in three Tamil Nadu Foundation ABC schools in Vellore district, each with 10 Chromebooks, headphones and speakers.
 
+## Research
+
+- [Decoding Stress: Predicting Mental States from Wearable Sensor Data Using Machine Learning](https://www.dilankochhar.com/research/stress-detection): Undergraduate machine learning research at the University of Tampa by Cian McLaughlin and Dilan Kochhar, advised by Dr. Binod Rimal, presented at the Fall 2026 Undergraduate Research Forum. Using Cian's dataset, a public PhysioNet dataset of 18 Empatica E4 wristband wearers, they trained Logistic Regression, Random Forest and XGBoost on heart rate, EDA, BVP, motion and skin temperature, and evaluated them with leave-one-subject-out validation (30 replicates per participant). Experimental stress labels worked better than self-reported ones, heart rate was the top predictor for experimental labels, and results varied widely across individuals. Undergraduate research, not peer-reviewed.
+
 ## Impact
 
 - Kochhar Foundation (co-founded December 2022, originally called Shining Stars): $22,312 raised; 30 laptops and 30 headsets hand-delivered to rural schools around Vellore, Tamil Nadu, including Kunnathur High School (August 2023); computer labs set up with a second campaign (July 2024); donations matched 1:1 by Hearst Gives Back; Dilan spoke at the Tamil Nadu Foundation's charity event (May 2024). In 2026 Dilan built the Kochhar Foundation Learning Hub, free K-12 learning resources for a computer classroom in Delhi.
@@ -21,7 +25,7 @@
 
 ## Recognition and press
 
-- Hearst, 2024 Hearst Gives Back Service Awards: Roopak "Tony" Kochhar named a Community Champion, chosen from nearly 500 nominations, for the computer labs he and Dilan built with the Tamil Nadu Foundation. https://www.hearst.com/-/meet-the-hearst-gives-back-service-awards-2024-honorees
+- Hearst, 2024 Hearst Gives Back Service Awards: Roopak "Tony" Kochhar named a Community Champion, chosen from nearly 500 nominations, for the computer labs he and Dilan built with the Tamil Nadu Foundation (https://tnfusa.org). https://www.hearst.com/-/meet-the-hearst-gives-back-service-awards-2024-honorees
 - Tamil Nadu Foundation, Eegai newsletter, August 2023: "NY brings digital learning to Vellore ABC schools", featuring Roopak and Dilan Kochhar and calling the project the first of its kind. https://mailchi.mp/tnfusa.org/eegai-aug2023
 
 ## Work for businesses

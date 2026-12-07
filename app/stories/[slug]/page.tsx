@@ -90,7 +90,7 @@ export default function ArticlePage({ params }: Props) {
         </figure>
 
         <div className="mx-auto mt-12 max-w-2xl">
-          {lede && <p className="text-xl sm:text-[22px] leading-relaxed text-ink text-pretty">{lede}</p>}
+          {lede && <p className="text-xl sm:text-[22px] leading-relaxed text-ink text-pretty">{inline(lede)}</p>}
           <div className="mt-6 space-y-6 text-[18px] leading-[1.75] text-soft">
             {rest.map((block, i) =>
               block.startsWith("## ") ? (
@@ -98,7 +98,7 @@ export default function ArticlePage({ params }: Props) {
                   {block.slice(3)}
                 </h2>
               ) : (
-                <p key={i} className="text-pretty">{block}</p>
+                <p key={i} className="text-pretty">{inline(block)}</p>
               ),
             )}
           </div>
@@ -136,4 +136,18 @@ export default function ArticlePage({ params }: Props) {
       )}
     </div>
   );
+}
+
+/** Turns [text](https://…) in a story paragraph into an outside link. */
+function inline(text: string) {
+  return text.split(/(\[[^\]]+\]\(https?:\/\/[^)]+\))/g).map((part, i) => {
+    const m = part.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);
+    return m ? (
+      <a key={i} href={m[2]} target="_blank" rel="noreferrer" className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
+        {m[1]}
+      </a>
+    ) : (
+      part
+    );
+  });
 }

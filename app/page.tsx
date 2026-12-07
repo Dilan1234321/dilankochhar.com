@@ -5,11 +5,12 @@ import ContactChoice from "@/components/ContactChoice";
 import DillyLogo from "@/components/DillyLogo";
 import StoryCards from "@/components/StoryCards";
 import { sortedArticles } from "@/lib/articles";
-import { HEARST_AWARD, TNF_NEWSLETTER } from "@/lib/profile";
+import { HEARST_AWARD, TNF_NEWSLETTER, TNF_URL } from "@/lib/profile";
+import { STRESS_RESEARCH } from "@/lib/research";
 import ContactForm from "@/components/ContactForm";
 import EmailLink from "@/components/EmailLink";
 import Skills from "@/components/Skills";
-import { AVAILABILITY, BOOKING_URL, shippedPastYear, EMAIL, DILLY_EMAIL, GITHUB, LINKEDIN, dilly, software, websites, services, type Item } from "@/lib/content";
+import { AVAILABILITY, BOOKING_URL, EMAIL, DILLY_EMAIL, GITHUB, LINKEDIN, dilly, software, websites, services, type Item } from "@/lib/content";
 import SiteHeader from "@/components/SiteHeader";
 
 // Rebuild daily so the availability month in the hero stays current.
@@ -109,19 +110,7 @@ export default function Home() {
           </a>
           .
         </p>
-        <dl className="mt-8 grid w-full max-w-lg grid-cols-3 divide-x divide-line rounded-3xl border border-line bg-white py-5">
-          {[
-            { value: "5,000", label: "children reached" },
-            { value: "$22K+", label: "raised for computers" },
-            { value: String(shippedPastYear()), label: "projects shipped in the past year" },
-          ].map((s) => (
-            <div key={s.label} className="flex flex-col items-center px-2">
-              <dt className="order-2 mt-1 text-xs sm:text-sm text-muted text-balance">{s.label}</dt>
-              <dd className="order-1 text-2xl sm:text-3xl font-semibold tracking-tight text-ink">{s.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <p className="mt-5 rounded-full bg-[#F4F4F5] px-4 py-1.5 text-sm font-medium text-soft">{AVAILABILITY}</p>
+        <p className="mt-6 rounded-full bg-[#F4F4F5] px-4 py-1.5 text-sm font-medium text-soft">{AVAILABILITY}</p>
         <iframe
           title="Stronger by Kanye West on Spotify"
           src="https://open.spotify.com/embed/track/4fzsfWzRhPawzqhX8Qt9F3?utm_source=generator&theme=0"
@@ -244,8 +233,11 @@ export default function Home() {
             <p className="text-sm font-medium text-accent">Co-founded with my dad in 2022</p>
             <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-balance">The Kochhar Foundation</h2>
             <p className="mt-4 text-[17px] leading-relaxed text-soft max-w-2xl">
-              At 17, my dad and I started a charity to put computers in front of kids who had never used one. With the
-              Tamil Nadu Foundation, we built digital classrooms in rural India, and we keep building free learning tools for
+              At 17, my dad and I started a charity to put computers in front of kids who had never used one. With the{" "}
+              <a href={TNF_URL} target="_blank" rel="noreferrer" className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
+                Tamil Nadu Foundation
+              </a>
+              , we built digital classrooms in rural India, and we keep building free learning tools for
               the students who use them.
             </p>
             <ul className="mt-8 grid gap-4 sm:grid-cols-3">
@@ -267,6 +259,41 @@ export default function Home() {
               <a href={HEARST_AWARD} target="_blank" rel="noreferrer" className="group self-center text-sm text-ink hover:text-accent transition-colors">
                 Hearst&apos;s award write-up <Arrow />
               </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Research */}
+      <section className="pb-20">
+        <div id="research" className="scroll-mt-24 overflow-hidden rounded-3xl border border-line">
+          <div className="relative aspect-[16/9] border-b border-line">
+            <Image src={STRESS_RESEARCH.photo.src} alt={STRESS_RESEARCH.photo.alt} fill sizes="(min-width: 768px) 720px, 100vw" className="object-cover" />
+          </div>
+          <div className="p-6 sm:p-10">
+            <p className="text-sm font-medium text-accent">Undergraduate research · University of Tampa</p>
+            <h2 className="mt-2 text-3xl sm:text-4xl font-semibold tracking-tight text-balance">{STRESS_RESEARCH.shortTitle}</h2>
+            <p className="mt-4 text-[17px] leading-relaxed text-soft max-w-2xl">
+              Can machine learning tell stress apart from rest using the signals a wristband already records, for a
+              person it has never seen? Cian McLaughlin and I tested three models on Empatica E4 data from 18 people and
+              presented the results at UTampa&apos;s Fall 2026 Undergraduate Research Forum.
+            </p>
+            <ul className="mt-8 grid gap-4 sm:grid-cols-3">
+              {[
+                ["Three models", "Logistic Regression, Random Forest and XGBoost on heart rate, EDA, pulse, motion and temperature"],
+                ["Tested on new people", "leave-one-subject-out validation, 540 runs per model and label set"],
+                ["Advised by Dr. Binod Rimal", "co-authored with Cian McLaughlin at the University of Tampa"],
+              ].map(([k, v]) => (
+                <li key={k} className="rounded-2xl bg-[#FAFAFA] p-4">
+                  <p className="font-semibold text-ink">{k}</p>
+                  <p className="mt-1 text-sm leading-relaxed text-soft">{v}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-8">
+              <Link href={STRESS_RESEARCH.path} className="btn-3d btn-white">
+                Read the research
+              </Link>
             </div>
           </div>
         </div>
