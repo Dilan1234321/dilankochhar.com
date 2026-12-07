@@ -267,7 +267,7 @@ export function usedSkills(): SkillKey[] {
   return (Object.keys(SKILLS) as SkillKey[]).filter((k) => usesOfSkill(k).length > 0);
 }
 
-// ---------- Collections and series ----------
+// ---------- Collections ----------
 
 export type Collection = { slug: string; title: string; intro: string; items: string[] };
 
@@ -328,31 +328,6 @@ export function collectionEntries(c: Collection) {
   return c.items.map((i) => byId.get(i)).filter((e): e is Entry => !!e);
 }
 
-export type Series = { slug: string; title: string; intro: string; stories: string[] };
-
-export const series: Series[] = [
-  {
-    slug: "from-the-foundation-to-dilly",
-    title: "From the Kochhar Foundation to Dilly",
-    intro: "How bringing computers to rural schools led to building an app that teaches kids to use AI well.",
-    // In reading order. Every slug must be a published story.
-    stories: [
-      "tamil-nadu-foundation-digital-classrooms",
-      "kochhar-foundation-computers-rural-india",
-      "kochhar-foundation-learning-hub",
-      "why-i-built-dilly",
-    ],
-  },
-];
-
-export function seriesOf(storySlug: string) {
-  const s = series.find((x) => x.stories.includes(storySlug));
-  if (!s) return null;
-  const i = s.stories.indexOf(storySlug);
-  const at = (j: number) => (j >= 0 && j < s.stories.length ? byId.get(`story:${s.stories[j]}`) ?? null : null);
-  return { series: s, index: i, total: s.stories.length, prev: at(i - 1), next: at(i + 1), parts: s.stories.map((_, j) => at(j)!) };
-}
-
 // ---------- Validation ----------
 
 /** Routes that exist outside the graph, for checking inline links. */
@@ -378,7 +353,6 @@ export function validateGraph() {
     else for (const k of Object.keys(uses) as SkillKey[]) if (!e.skills.includes(k)) errors.push(`${id} explains ${k} but doesn't list it`);
   }
   for (const c of collections) for (const i of c.items) if (!ids.has(i)) errors.push(`Collection ${c.slug} has missing ${i}`);
-  for (const s of series) for (const st of s.stories) if (!ids.has(`story:${st}`)) errors.push(`Series ${s.slug} has missing story ${st}`);
   for (const h of honors) if (!ids.has(h.related)) errors.push(`Honor "${h.title}" points to missing ${h.related}`);
   if (errors.length) throw new Error(`Content graph is broken:\n- ${errors.join("\n- ")}`);
   return true;
