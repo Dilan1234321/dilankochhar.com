@@ -41,7 +41,7 @@ export const dilly = {
   appStore: "https://apps.apple.com/us/app/id6817830445",
   headline: "AI-smart, not AI-dependent.",
   lead:
-    "is a learning app for kids ages 7 to 11. Each child trains their own companion, then builds things with what it learned, and finds out how AI works by making it. I founded it, designed it, and built it end to end.",
+    "is a learning app for kids ages 5 to 11. Each child trains their own companion, then builds things with what it learned, and finds out how AI works by making it. I founded it, designed it, and built it end to end.",
   // Companion art is self-hosted so it never depends on another site being up.
   companions: [
     { name: "Pip", src: "/companions/pip-happy.webp" },
@@ -70,7 +70,7 @@ export const dilly = {
     "fastapi", "python", "postgres", "jwt", "railway", "appStore",
   ] as SkillKey[],
   facts: [
-    { k: "Ages", v: "7 to 11" },
+    { k: "Ages", v: "5 to 11" },
     { k: "Platform", v: "iPhone & iPad" },
   ],
 };
