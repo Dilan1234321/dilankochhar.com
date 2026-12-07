@@ -6,14 +6,15 @@ import { readingMinutes } from "@/lib/articles";
 
 /**
  * Clickable story cards, each with a cover image. `row` lays them out as a horizontal,
- * swipeable list; the default is a two-column grid.
+ * swipeable list; the default is a two-column grid. The row is padded (and pulled back with
+ * negative margins) so the hover shadow is not clipped by the scroll container.
  */
 export default function StoryCards({ stories, row = false }: { stories: Article[]; row?: boolean }) {
   return (
     <ul
       className={
         row
-          ? "-mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-6 px-6 pb-4 [scrollbar-width:thin]"
+          ? "-mx-6 -mt-6 -mb-12 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-6 px-6 pt-6 pb-16 [scrollbar-width:thin]"
           : "grid gap-6 sm:grid-cols-2"
       }
     >
