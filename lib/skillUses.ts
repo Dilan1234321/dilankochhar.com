@@ -1,0 +1,122 @@
+import type { SkillKey } from "./skills";
+
+/**
+ * How each skill was used in each piece of work: one record per project–skill pair, shown
+ * on both the project page and the skill page. Every line restates something already
+ * documented in that project's case study, story or poster. Don't add a line without a source.
+ * Keys are content IDs from lib/graph.ts.
+ */
+export const SKILL_USES: Record<string, Partial<Record<SkillKey, string>>> = {
+  "project:dilly": {
+    productDesign: "Designed the whole app around kids teaching a companion instead of asking it for answers.",
+    learningDesign: "Turned how AI works into missions: spot what went wrong, pick the rule that fixes it, test again.",
+    expo: "Built the iPhone and iPad app with Expo.",
+    reactNative: "Wrote the app's screens and interactions in React Native.",
+    ts: "Wrote the app in TypeScript.",
+    swift: "Used Swift in the iPhone and iPad app.",
+    fastapi: "Built the app's backend API with FastAPI.",
+    python: "Wrote the backend in Python.",
+    postgres: "Used PostgreSQL for the backend's data.",
+    jwt: "Used JWT auth in the backend.",
+    railway: "Hosted the backend on Railway.",
+    appStore: "Shipped the app to the App Store.",
+  },
+  "project:sage": {
+    next: "Built the app on the Next.js App Router.",
+    ts: "Wrote the app end to end in TypeScript.",
+    postgres: "Stored every agency's data in PostgreSQL, with one access layer deciding which clients each user can see.",
+    drizzle: "Modeled the database with Drizzle ORM.",
+    claude: "Built an AI weekly planner on the Claude API, fed structured client data and never allowed to publish on its own.",
+    aiSdk: "Used the Vercel AI SDK for the AI features.",
+    zod: "Validated the AI planner's output with Zod before checking it against real client records.",
+    stripe: "Integrated Stripe.",
+    sentry: "Added Sentry error monitoring.",
+    tailwind: "Styled the app with Tailwind CSS.",
+    vercel: "Deployed on Vercel.",
+    productDesign: "Designed three experiences in one app: agency admins, account managers and a client approval portal.",
+  },
+  "project:leaselogic-ai": {
+    python: "Wrote the data generator, model training and API in Python.",
+    machineLearning: "Built a lead-scoring model that predicts how likely a prospective tenant is to sign a lease.",
+    xgboost: "Trained an XGBoost classifier on five inputs: credit score, income, target rent, years at employer and prior evictions.",
+    sklearn: "Used scikit-learn in the modeling pipeline alongside XGBoost.",
+    pandas: "Used pandas in the data and training pipeline.",
+    numpy: "Used NumPy in the synthetic data generator and training pipeline.",
+    fastapi: "Served the model as a FastAPI predict endpoint that validates each lead and returns a signing probability.",
+  },
+  "project:wine-and-shine": {
+    shopify: "Built the wholesale program inside the store's existing Shopify setup, with approval by customer tag.",
+    liquid: "Wrote the wholesale page, application form and partner pricing in Liquid.",
+    wholesale: "Gave approved retailers their own prices, case-based ordering and passwordless sign-in.",
+    klaviyo: "Sent the approval email with login steps through Klaviyo.",
+    ecommerce: "Set ordering by the case of 6 boxes, up to 24 online, with larger orders routed to the wholesale inbox.",
+  },
+  "project:learning-hub": {
+    next: "Built the site with Next.js.",
+    ts: "Wrote it in TypeScript.",
+    tailwind: "Styled it with Tailwind CSS.",
+    lucide: "Used Lucide icons in the interface.",
+    vercel: "Deployed it on Vercel.",
+    learningDesign: "Organized free K–12 resources by grade and subject for a classroom in Delhi, with no accounts or tracking.",
+  },
+  "project:n-plus-1-talent": {
+    html: "Built a zero-build static site in plain HTML.",
+    css: "Styled the site in plain CSS.",
+    js: "Wrote the interactive calculators and site behavior in plain JavaScript.",
+    three: "Built a WebGL data-hall flythrough for the homepage with Three.js.",
+    programmaticSeo: "Generated 51 state pages plus the role pages from shared templates.",
+    aeo: "Added an llms.txt summary and robots rules that allow AI crawlers, so assistants can find the firm.",
+    structuredData: "Mirrored role-page FAQs in FAQPage structured data and added Organization JSON-LD.",
+    web3forms: "Ran the contact form on Web3Forms with a prefilled-email fallback.",
+    vercel: "Deployed the site on Vercel.",
+    python: "Wrote the page generators and the weekly prospector in Python.",
+    githubActions: "Scheduled the prospector to run every Monday with GitHub Actions.",
+    greenhouse: "Checked about 180 companies against the public Greenhouse, Lever and Ashby job boards.",
+    automation: "Scored companies by open senior roles and wrote a ranked call list with drafted outreach emails.",
+  },
+  "project:erickson-flooring": {
+    html: "Built the six-page site in HTML.",
+    css: "Styled it in CSS.",
+    js: "Built the before-and-after slider in JavaScript.",
+    formsubmit: "Sent quote requests straight to the owner's inbox through FormSubmit.",
+    leadGen: "Kept a quote button one click away on every page, with an availability bar across the top.",
+    seo: "Wrote page titles and descriptions for local search around luxury vinyl installation in Tampa.",
+    vercel: "Deployed the site on Vercel.",
+  },
+  "project:nomi-bar": {
+    html: "Built the core pages in HTML.",
+    css: "Styled the site in CSS to feel like the room.",
+    js: "Wrote a live hours line in JavaScript that says whether Nomi is open right now, covered by automated tests.",
+    brandDesign: "Designed the site around the izakaya's look so it feels like the room on a phone.",
+    vercel: "Deployed the site on Vercel.",
+  },
+  "project:mu-epsilon-delta": {
+    next: "Built the site in Next.js, with an admin panel officers use to edit it themselves.",
+    ts: "Wrote it in TypeScript.",
+    tailwind: "Styled it with Tailwind CSS.",
+    vercel: "Deployed on Vercel, with headshot uploads stored on Vercel Blob.",
+  },
+  "project:taken-time-to-design": {
+    html: "Built the five-page site in HTML.",
+    css: "Styled the gallery-like layout in CSS.",
+    js: "Built the gallery filter by type in JavaScript.",
+    brandDesign: "Designed brand-first around the studio's name, so the work does the talking.",
+    vercel: "Deployed the site on Vercel.",
+  },
+  "project:utampa-akpsi": {
+    html: "Built the nine-page chapter site in HTML.",
+    css: "Styled it in CSS, with a dark mode toggle.",
+    js: "Built the talent network search and filters in JavaScript.",
+    formspree: "Ran the contact form through Formspree.",
+    vercel: "Deployed the site on Vercel.",
+  },
+  "project:kochhar-foundation-site": {
+    wordpress: "Built the foundation's public site on WordPress.",
+    fundraising: "Used the site to support fundraising that raised $22,312, matched 1:1 by Hearst Gives Back.",
+    brandDesign: "Designed the foundation's public look.",
+  },
+  "research:stress-detection": {
+    machineLearning: "Trained and compared three classifiers to tell stress from rest in people the models had never seen.",
+    xgboost: "XGBoost was one of the three models, alongside Logistic Regression and Random Forest.",
+  },
+};

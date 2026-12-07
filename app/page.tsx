@@ -141,7 +141,7 @@ export default function Home() {
               </a>
             </>
           )}
-          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-3d btn-white">
+          <a href="/resume" className="btn-3d btn-white">
             Résumé
           </a>
         </div>
@@ -297,6 +297,15 @@ export default function Home() {
       <section className="pb-20">
         <SectionHead id="websites" title="Websites" note="Designed & built for clients" />
         <ul>{websites.map((w) => <Row key={w.name} item={w} />)}</ul>
+        <p className="mt-6">
+          <a href="/projects" className="group text-sm font-medium text-ink hover:text-accent transition-colors">
+            All projects, filterable by kind of work <Arrow />
+          </a>
+          <span className="mx-3 text-line">|</span>
+          <a href="/skills" className="group text-sm font-medium text-ink hover:text-accent transition-colors">
+            Browse by skill <Arrow />
+          </a>
+        </p>
       </section>
 
       {/* Services */}

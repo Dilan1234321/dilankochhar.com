@@ -121,3 +121,40 @@ export const SKILLS = {
 } satisfies Record<string, Skill>;
 
 export type SkillKey = keyof typeof SKILLS;
+
+/** Tools vs. capabilities: Python is a tool; machine learning is a capability. */
+export type ToolCategory = "Languages & frontend" | "Backend & data" | "Data science & AI" | "Infrastructure" | "Business systems";
+export type SkillKind = { kind: "tool"; category: ToolCategory } | { kind: "capability" };
+
+const tool = (category: ToolCategory): SkillKind => ({ kind: "tool", category });
+const capability: SkillKind = { kind: "capability" };
+
+export const SKILL_KIND: Record<SkillKey, SkillKind> = {
+  html: tool("Languages & frontend"), css: tool("Languages & frontend"), js: tool("Languages & frontend"),
+  ts: tool("Languages & frontend"), python: tool("Data science & AI"), swift: tool("Languages & frontend"),
+  next: tool("Languages & frontend"), react: tool("Languages & frontend"), reactNative: tool("Languages & frontend"),
+  expo: tool("Languages & frontend"), tailwind: tool("Languages & frontend"), framerMotion: tool("Languages & frontend"),
+  radix: tool("Languages & frontend"), lucide: tool("Languages & frontend"), three: tool("Languages & frontend"),
+  maplibre: tool("Languages & frontend"), wordpress: tool("Business systems"), shopify: tool("Business systems"),
+  liquid: tool("Business systems"),
+  fastapi: tool("Backend & data"), postgres: tool("Backend & data"), drizzle: tool("Backend & data"), zod: tool("Backend & data"),
+  jwt: tool("Backend & data"), claude: tool("Data science & AI"), aiSdk: tool("Data science & AI"),
+  pandas: tool("Data science & AI"), numpy: tool("Data science & AI"), sklearn: tool("Data science & AI"), xgboost: tool("Data science & AI"),
+  vercel: tool("Infrastructure"), railway: tool("Infrastructure"), githubActions: tool("Infrastructure"),
+  stripe: tool("Business systems"), sentry: tool("Infrastructure"), formspree: tool("Business systems"),
+  web3forms: tool("Business systems"), formsubmit: tool("Business systems"), klaviyo: tool("Business systems"),
+  greenhouse: tool("Business systems"), appStore: tool("Infrastructure"),
+  productDesign: capability, learningDesign: capability, brandDesign: capability, motionDesign: capability, seo: capability,
+  programmaticSeo: capability, aeo: capability, structuredData: capability, leadGen: capability, wholesale: capability,
+  ecommerce: capability, automation: capability, machineLearning: capability, fundraising: capability,
+};
+
+export const TOOL_CATEGORIES: ToolCategory[] = ["Languages & frontend", "Backend & data", "Data science & AI", "Infrastructure", "Business systems"];
+
+/** URL slug for a skill page: /skills/<slug>. */
+export function skillSlug(k: SkillKey) {
+  return k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`);
+}
+export function skillFromSlug(slug: string): SkillKey | undefined {
+  return (Object.keys(SKILLS) as SkillKey[]).find((k) => skillSlug(k) === slug);
+}

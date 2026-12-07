@@ -4,14 +4,12 @@ import Link from "next/link";
 import DillyLogo from "@/components/DillyLogo";
 import EmailLink from "@/components/EmailLink";
 import StoryCards from "@/components/StoryCards";
-import { BOOKING_URL, DILLY_EMAIL, LINKEDIN, dilly } from "@/lib/content";
+import { BOOKING_URL, DILLY_EMAIL, dilly } from "@/lib/content";
 import {
   FOUNDATION_INSTAGRAM,
   HEARST_AWARD,
   TNF_NEWSLETTER,
-  INSTAGRAM,
   PERSON_ID,
-  PRODUCT_HUNT,
   SHORT_BIO,
   SITE,
   aboutFaqs,
@@ -22,6 +20,7 @@ import { articles, sortedArticles } from "@/lib/articles";
 import SiteHeader from "@/components/SiteHeader";
 import { STRESS_RESEARCH } from "@/lib/research";
 import ContactChoice from "@/components/ContactChoice";
+import ExternalLinks from "@/components/ExternalLinks";
 
 const TITLE = "About Dilan Kochhar, educational entrepreneur";
 const DESCRIPTION =
@@ -226,27 +225,28 @@ export default function AboutPage() {
           </div>
         </Section>
 
-        <Section title="Elsewhere">
-          <ul className="flex flex-wrap gap-2 text-[13px]">
+        <Section title="Explore my work">
+          <ul className="grid gap-3 sm:grid-cols-2">
             {[
-              ["LinkedIn", LINKEDIN],
-              ["Instagram", INSTAGRAM],
-              ["Product Hunt", PRODUCT_HUNT],
-              ["Dilly", dilly.url],
-              ["Résumé", "/resume.pdf"],
-            ].map(([label, href]) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center rounded-full border border-line bg-[#FAFAFA] px-3 py-1.5 text-ink hover:border-accent transition-colors"
-                >
-                  {label}
-                </a>
+              ["Projects", "/projects", "Everything I've built, filterable by kind of work"],
+              ["Skills", "/skills", "Every tool and capability, linked to where I used it"],
+              ["Experience", "/experience", "Each role and what I did in it"],
+              ["Presentations", "/presentations", "Research posters, talks and workshops"],
+              ["Collections", "/collections", "Work grouped by theme"],
+              ["Résumé", "/resume", "The one-page version, printable"],
+            ].map(([label, href, note]) => (
+              <li key={href}>
+                <Link href={href} className="block h-full rounded-2xl border border-line p-4 transition-colors hover:border-accent">
+                  <span className="font-medium text-ink">{label}</span>
+                  <span className="mt-0.5 block text-sm text-soft">{note}</span>
+                </Link>
               </li>
             ))}
           </ul>
+        </Section>
+
+        <Section title="Elsewhere">
+          <ExternalLinks />
         </Section>
 
         <section className="mt-16 rounded-3xl border border-line p-6 sm:p-10 text-center">

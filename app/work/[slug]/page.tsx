@@ -3,9 +3,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BOOKING_URL } from "@/lib/content";
 import { caseStudies, getCaseStudy } from "@/lib/caseStudies";
-import { SKILLS, glyphs, type SkillKey } from "@/lib/skills";
+import { SKILLS } from "@/lib/skills";
 import SiteHeader from "@/components/SiteHeader";
 import ContactChoice from "@/components/ContactChoice";
+import ContinueReading from "@/components/ContinueReading";
+import DetailLevels from "@/components/DetailLevels";
+import ReferencedIn from "@/components/ReferencedIn";
+import SkillUses from "@/components/SkillUses";
+import { anchorId, revisionOf } from "@/lib/graph";
 
 const SITE = "https://www.dilankochhar.com";
 
@@ -72,61 +77,18 @@ function Rich({ text }: { text: string }) {
   );
 }
 
-/** Brand colors that are too light to read on a pale chip fall back to ink. Mirrors components/Skills. */
-function readable(hex: string) {
-  const n = parseInt(hex, 16);
-  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
-  return luminance > 0.72 ? "#0A0A0B" : `#${hex}`;
-}
-
-function Logo({ k }: { k: SkillKey }) {
-  const s = SKILLS[k];
-  if ("brand" in s) {
-    return (
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill={readable(s.brand.hex)}>
-        <path d={s.brand.path} />
-      </svg>
-    );
-  }
+function Section({
+  title,
+  level,
+  children,
+}: {
+  title: string;
+  level: "overview" | "professional" | "technical";
+  children: React.ReactNode;
+}) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      width="16"
-      height="16"
-      aria-hidden="true"
-      fill="none"
-      stroke="#52525B"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d={glyphs[s.glyph]} />
-    </svg>
-  );
-}
-
-/** The same chips as the Skills component, always shown instead of tucked in a <details>. */
-function StackChips({ skills }: { skills: SkillKey[] }) {
-  return (
-    <ul className="flex flex-wrap gap-2">
-      {skills.map((k) => (
-        <li
-          key={k}
-          className="inline-flex items-center gap-2 rounded-full border border-line bg-[#FAFAFA] py-1.5 pl-2.5 pr-3 text-[13px] text-ink"
-        >
-          <Logo k={k} />
-          {SKILLS[k].label}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section className="mt-14">
-      <h2 className="border-b border-line pb-4 mb-5 text-sm font-medium text-ink">{title}</h2>
+    <section data-level={level} className="mt-14">
+      <h2 id={anchorId(title)} className="scroll-mt-24 border-b border-line pb-4 mb-5 text-xl font-semibold tracking-tight text-ink">{title}</h2>
       {children}
     </section>
   );
@@ -168,6 +130,7 @@ export default function CaseStudyPage({ params }: Props) {
       />
 
       <SiteHeader />
+      <ContinueReading id={`project:${c.slug}`} revision={revisionOf(JSON.stringify([c.summary, c.challenge, c.built, c.outcome]))} />
 
       <article className="pt-10 pb-20 sm:pt-16">
         <p className="text-sm text-muted">
@@ -189,7 +152,8 @@ export default function CaseStudyPage({ params }: Props) {
         )}
         <p className="mt-6 text-lg leading-relaxed text-soft text-balance"><Rich text={c.summary} /></p>
 
-        <Section title="The challenge">
+        <DetailLevels initial="professional">
+        <Section title="The challenge" level="professional">
           <div className="space-y-4 text-[15px] leading-relaxed text-soft">
             {c.challenge.map((p) => (
               <p key={p}><Rich text={p} /></p>
@@ -197,7 +161,7 @@ export default function CaseStudyPage({ params }: Props) {
           </div>
         </Section>
 
-        <Section title="What I built">
+        <Section title="What I built" level="professional">
           <ul className="space-y-3 text-[15px] leading-relaxed text-soft">
             {c.built.map((b) => (
               <li key={b} className="relative pl-5">
@@ -208,12 +172,12 @@ export default function CaseStudyPage({ params }: Props) {
           </ul>
         </Section>
 
-        <Section title="Stack">
-          <StackChips skills={c.stack} />
+        <Section title="Skills, and how I used them" level="technical">
+          <SkillUses id={`project:${c.slug}`} skills={c.stack} />
         </Section>
 
         {c.outcome && c.outcome.length > 0 && (
-          <Section title="Outcome">
+          <Section title="Outcome" level="overview">
             <div className="space-y-4 text-[15px] leading-relaxed text-soft">
               {c.outcome.map((p) => (
                 <p key={p}><Rich text={p} /></p>
@@ -221,6 +185,10 @@ export default function CaseStudyPage({ params }: Props) {
             </div>
           </Section>
         )}
+
+        </DetailLevels>
+
+        <ReferencedIn id={`project:${c.slug}`} className="mt-16" />
 
         <section className="mt-16 rounded-3xl border border-line p-6 sm:p-10 text-center">
           <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-balance">Want something like this?</h2>
@@ -233,10 +201,14 @@ export default function CaseStudyPage({ params }: Props) {
                 <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn-3d btn-navy">
                   Book a call
                 </a>
-                <ContactChoice className="btn-3d btn-white">Get in touch</ContactChoice>
+                <ContactChoice className="btn-3d btn-white" context={{ title: c.name, url: pageUrl, intent: "client" }}>
+                  Ask about a similar project
+                </ContactChoice>
               </>
             ) : (
-              <ContactChoice className="btn-3d btn-navy">Get in touch</ContactChoice>
+              <ContactChoice className="btn-3d btn-navy" context={{ title: c.name, url: pageUrl, intent: "client" }}>
+                Ask about a similar project
+              </ContactChoice>
             )}
           </div>
         </section>
@@ -261,8 +233,8 @@ export default function CaseStudyPage({ params }: Props) {
         </nav>
 
         <p className="mt-10 text-center">
-          <a href="/#software" className="text-sm text-soft hover:text-ink transition-colors">
-            ← All work
+          <a href="/projects" className="text-sm text-soft hover:text-ink transition-colors">
+            ← All projects
           </a>
         </p>
       </article>

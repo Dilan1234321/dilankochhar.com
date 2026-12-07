@@ -16,18 +16,25 @@ export default function EmailLink({
   email,
   className,
   children,
+  subject: subjectText = SUBJECT,
+  body,
 }: {
   email: string;
   className?: string;
   children: React.ReactNode;
+  /** Prefilled subject line; defaults to mentioning the website. */
+  subject?: string;
+  /** Prefilled message body, e.g. the page the visitor is writing about. */
+  body?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const cleanup = useRef<() => void>();
 
-  const subject = encodeURIComponent(SUBJECT);
-  const mailto = `mailto:${email}?subject=${subject}`;
-  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}`;
+  const subject = encodeURIComponent(subjectText);
+  const bodyParam = body ? `&body=${encodeURIComponent(body)}` : "";
+  const mailto = `mailto:${email}?subject=${subject}${bodyParam}`;
+  const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}${bodyParam}`;
 
   useEffect(() => () => cleanup.current?.(), []);
 
