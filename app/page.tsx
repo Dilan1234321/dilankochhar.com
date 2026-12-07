@@ -5,7 +5,7 @@ import ContactForm from "@/components/ContactForm";
 import EmailLink from "@/components/EmailLink";
 import MobileMenu from "@/components/MobileMenu";
 import Skills from "@/components/Skills";
-import { AVAILABILITY, BOOKING_URL, SHIPPED_STAT, EMAIL, GITHUB, LINKEDIN, dilly, software, websites, services, type Item } from "@/lib/content";
+import { AVAILABILITY, BOOKING_URL, SHIPPED_STAT, EMAIL, DILLY_EMAIL, GITHUB, LINKEDIN, dilly, software, websites, services, type Item } from "@/lib/content";
 
 // Rebuild daily so the availability month in the hero stays current.
 export const revalidate = 86400;
@@ -272,9 +272,15 @@ export default function Home() {
             I design and code everything I ship, from the first sketch to the production deploy.
           </p>
           <p>
-            Before software, I co-founded the{" "}
-            <span className="text-ink">Kochhar Foundation</span>, a charity that has raised over $22,000 to bring technology education to students. Today I&apos;m
-            building <DillyLogo />, which teaches kids how AI works instead of just chatting with it.
+            At 17, my dad and I co-founded the{" "}
+            <span className="text-ink">Kochhar Foundation</span>. We raised over $22,000, matched 1:1 by Hearst Gives Back,
+            and used it to bring computers and computer labs to rural schools in India, reaching more than 1,000 children. Today I&apos;m
+            building <DillyLogo />, which teaches kids how to be smart with AI instead of depending on it.
+          </p>
+          <p>
+            <Link href="/about" className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
+              More about me
+            </Link>
           </p>
         </div>
       </section>
@@ -287,12 +293,20 @@ export default function Home() {
           <ContactForm />
         </div>
         <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row sm:gap-8">
+          <div className="space-y-1">
           <p className="text-[15px] text-soft">
             Or email me at{" "}
             <EmailLink email={EMAIL} className="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
               {EMAIL}
             </EmailLink>
           </p>
+          <p className="text-[15px] text-soft">
+            For Dilly inquiries:{" "}
+            <EmailLink email={DILLY_EMAIL} className="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
+              {DILLY_EMAIL}
+            </EmailLink>
+          </p>
+          </div>
           {BOOKING_URL && (
             <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn-3d btn-white">
               Book a call
@@ -313,6 +327,10 @@ export default function Home() {
           <a href={dilly.url} target="_blank" rel="noreferrer" className="transition-opacity hover:opacity-80"><DillyLogo /></a>
         </div>
         <p className="mt-10 text-xs text-muted">
+          <Link href="/about" className="hover:text-ink underline-offset-4 hover:underline">About Dilan</Link> ·{" "}
+          <Link href="/writing" className="hover:text-ink underline-offset-4 hover:underline">Writing</Link>
+        </p>
+        <p className="mt-2 text-xs text-muted">
           Web design in{" "}
           <Link href="/web-design/tampa-bay" className="hover:text-ink underline-offset-4 hover:underline">Tampa Bay</Link> ·{" "}
           <Link href="/web-design/miami" className="hover:text-ink underline-offset-4 hover:underline">Miami</Link> ·{" "}

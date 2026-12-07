@@ -1,0 +1,235 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import EmailLink from "@/components/EmailLink";
+import { BOOKING_URL, DILLY_EMAIL, EMAIL, LINKEDIN, dilly } from "@/lib/content";
+import {
+  FOUNDATION_INSTAGRAM,
+  INSTAGRAM,
+  PERSON_ID,
+  PRODUCT_HUNT,
+  SHORT_BIO,
+  SITE,
+  aboutFaqs,
+  foundationTimeline,
+  quickFacts,
+} from "@/lib/profile";
+import { articles } from "@/lib/articles";
+
+const TITLE = "About Dilan Kochhar, educational entrepreneur";
+const DESCRIPTION =
+  "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur. He co-founded the Kochhar Foundation, which brought computers to 1,000+ kids in rural India, and founded Dilly, an app that teaches kids to be smart with AI.";
+
+export const metadata: Metadata = {
+  title: { absolute: TITLE },
+  description: DESCRIPTION,
+  alternates: { canonical: "/about" },
+  openGraph: { title: TITLE, description: DESCRIPTION, url: `${SITE}/about`, siteName: "Dilan Kochhar", type: "profile" },
+  twitter: { card: "summary_large_image", title: TITLE, description: DESCRIPTION },
+};
+
+function Section({ title, children }: { title: string; children: React.ReactNode }) {
+  return (
+    <section className="mt-14">
+      <h2 className="border-b border-line pb-4 mb-5 text-sm font-medium text-ink">{title}</h2>
+      {children}
+    </section>
+  );
+}
+
+export default function AboutPage() {
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": `${SITE}/about#page`,
+        url: `${SITE}/about`,
+        name: TITLE,
+        description: DESCRIPTION,
+        mainEntity: { "@id": PERSON_ID },
+      },
+      {
+        "@type": "FAQPage",
+        "@id": `${SITE}/about#faq`,
+        url: `${SITE}/about`,
+        mainEntity: aboutFaqs.map((f) => ({
+          "@type": "Question",
+          name: f.q,
+          acceptedAnswer: { "@type": "Answer", text: f.a },
+        })),
+      },
+    ],
+  };
+
+  return (
+    <div className="mx-auto max-w-3xl px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+      />
+
+      <header className="flex items-center justify-between py-8">
+        <a href="/" className="font-medium tracking-tight">Dilan Kochhar</a>
+        <a href="/" className="text-sm text-soft hover:text-ink transition-colors">← Home</a>
+      </header>
+
+      <article className="pt-10 pb-20 sm:pt-16">
+        <div className="flex flex-col gap-8 sm:flex-row sm:items-center">
+          <Image
+            src="/headshot.jpg"
+            alt="Dilan Kochhar"
+            width={160}
+            height={160}
+            priority
+            className="h-28 w-28 shrink-0 rounded-full object-cover sm:h-36 sm:w-36"
+          />
+          <div>
+            <p className="text-sm text-muted">About</p>
+            <h1 className="mt-2 text-4xl sm:text-5xl font-semibold tracking-tight text-balance">Dilan Kochhar</h1>
+            <p className="mt-3 text-lg text-soft">Educational entrepreneur. Founder of Dilly. Co-founder of the Kochhar Foundation.</p>
+          </div>
+        </div>
+
+        <p className="mt-10 text-lg leading-relaxed text-ink">{SHORT_BIO}</p>
+
+        <Section title="The Kochhar Foundation">
+          <p className="text-[15px] leading-relaxed text-soft">
+            When I was 17, my dad and I started a charity with one goal: put computers in front of kids who had never
+            used one. We raised the money, flew to India, bought the laptops ourselves, and carried them into rural
+            schools around Vellore, Tamil Nadu. Some of those kids had been learning on the floor with a chalkboard and
+            a textbook. Within minutes they were drawing in Paint and navigating the computers like they had owned them
+            for a year.
+          </p>
+          <ol className="mt-8 space-y-5 border-l border-line pl-6">
+            {foundationTimeline.map((t) => (
+              <li key={t.date + t.text} className="relative">
+                <span aria-hidden className="absolute -left-[29px] top-[0.45em] h-2 w-2 rounded-full bg-accent" />
+                <p className="text-sm font-medium text-ink">{t.date}</p>
+                <p className="mt-1 text-[15px] leading-relaxed text-soft">{t.text}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="mt-6 text-sm text-muted">
+            Follow the foundation on{" "}
+            <a href={FOUNDATION_INSTAGRAM} target="_blank" rel="noreferrer" className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
+              Instagram
+            </a>
+            .
+          </p>
+        </Section>
+
+        <Section title="Dilly">
+          <p className="text-[15px] leading-relaxed text-soft">
+            The foundation taught me that access to technology is only half the job. The other half is teaching kids
+            how to use it well. AI is now the technology every kid has access to, and most of them are learning to
+            depend on it instead of understand it. So in March 2026 I founded{" "}
+            <a href={dilly.url} target="_blank" rel="noreferrer" className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
+              Dilly
+            </a>
+            , an iPhone and iPad app that teaches kids how to be smart with AI instead of depending on it. Kids learn
+            how AI works by teaching their own companion. I designed and built it myself.
+          </p>
+          <p className="mt-4">
+            <a href={dilly.appStore} target="_blank" rel="noreferrer" className="btn-3d btn-white">
+              Get Dilly on the App Store
+            </a>
+          </p>
+          <p className="mt-4 text-sm text-muted">
+            Press, schools and partnerships for Dilly:{" "}
+            <EmailLink email={DILLY_EMAIL} className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
+              {DILLY_EMAIL}
+            </EmailLink>
+          </p>
+        </Section>
+
+        <Section title="Building for businesses">
+          <p className="text-[15px] leading-relaxed text-soft">
+            I&apos;m self-taught as an engineer, and I design and code everything I ship. I build websites, apps and
+            AI systems, and manage CRMs, for businesses in Tampa Bay, Miami and New York.{" "}
+            <Link href="/#software" className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
+              See my work
+            </Link>
+            .
+          </p>
+        </Section>
+
+        <Section title="Quick facts">
+          <dl className="divide-y divide-line">
+            {quickFacts.map((f) => (
+              <div key={f.label} className="grid gap-1 py-3 sm:grid-cols-[180px_1fr] sm:gap-6">
+                <dt className="text-sm text-muted">{f.label}</dt>
+                <dd className="text-[15px] text-ink">{f.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </Section>
+
+        {articles.length > 0 && (
+          <Section title="Writing">
+            <ul className="space-y-3">
+              {articles.map((a) => (
+                <li key={a.slug}>
+                  <Link href={`/writing/${a.slug}`} className="text-[15px] text-ink hover:text-accent transition-colors">
+                    {a.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Section>
+        )}
+
+        <Section title="FAQ">
+          <div className="space-y-6">
+            {aboutFaqs.map((f) => (
+              <div key={f.q}>
+                <h3 className="text-[15px] font-medium text-ink">{f.q}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-soft">{f.a}</p>
+              </div>
+            ))}
+          </div>
+        </Section>
+
+        <Section title="Elsewhere">
+          <ul className="flex flex-wrap gap-2 text-[13px]">
+            {[
+              ["LinkedIn", LINKEDIN],
+              ["Instagram", INSTAGRAM],
+              ["Product Hunt", PRODUCT_HUNT],
+              ["Dilly", dilly.url],
+              ["Résumé", "/resume.pdf"],
+            ].map(([label, href]) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center rounded-full border border-line bg-[#FAFAFA] px-3 py-1.5 text-ink hover:border-accent transition-colors"
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <section className="mt-16 rounded-3xl border border-line p-6 sm:p-10 text-center">
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-balance">Want to work together?</h2>
+          <p className="mt-3 text-[15px] leading-relaxed text-soft max-w-lg mx-auto">
+            Whether it&apos;s a project, a partnership or a press question, I read every message myself.
+          </p>
+          <div className="mt-8 flex flex-wrap justify-center gap-4">
+            {BOOKING_URL && (
+              <a href={BOOKING_URL} target="_blank" rel="noopener noreferrer" className="btn-3d btn-navy">
+                Book a call
+              </a>
+            )}
+            <EmailLink email={EMAIL} className="btn-3d btn-white">
+              Email me
+            </EmailLink>
+          </div>
+        </section>
+      </article>
+    </div>
+  );
+}

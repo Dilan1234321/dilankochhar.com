@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-export const alt = "Dilan Kochhar, Founder of Dilly. Websites, apps & CRM.";
+export const alt = "Dilan Kochhar, educational entrepreneur and founder of Dilly.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -52,7 +52,7 @@ export default async function Image() {
           Dilan Kochhar
         </div>
         <div style={{ marginTop: 22, fontSize: 36, color: "#3F3F46" }}>
-          Founder of Dilly · Websites, apps & CRM
+          Educational entrepreneur · Founder of Dilly
         </div>
         <div
           style={{
