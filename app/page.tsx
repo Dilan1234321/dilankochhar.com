@@ -7,21 +7,13 @@ import StoryCards from "@/components/StoryCards";
 import { sortedArticles } from "@/lib/articles";
 import ContactForm from "@/components/ContactForm";
 import EmailLink from "@/components/EmailLink";
-import MobileMenu from "@/components/MobileMenu";
 import Skills from "@/components/Skills";
 import { AVAILABILITY, BOOKING_URL, SHIPPED_STAT, EMAIL, DILLY_EMAIL, GITHUB, LINKEDIN, dilly, software, websites, services, type Item } from "@/lib/content";
+import SiteHeader from "@/components/SiteHeader";
 
 // Rebuild daily so the availability month in the hero stays current.
 export const revalidate = 86400;
 
-const NAV_LINKS = [
-  { href: "#software", label: "Work" },
-  { href: "#services", label: "Services" },
-  { href: "#about", label: "About" },
-  { href: "/stories", label: "Stories" },
-  { href: "#contact", label: "Contact" },
-  { href: "/resume.pdf", label: "Résumé", newTab: true },
-];
 
 function Arrow() {
   return (
@@ -89,22 +81,7 @@ export default function Home() {
   return (
     <div className="mx-auto max-w-3xl px-6">
       {/* Nav */}
-      <header className="flex items-center justify-between gap-4 py-8">
-        <a href="/" className="font-medium tracking-tight">Dilan Kochhar</a>
-        <nav className="hidden sm:flex gap-3 sm:gap-6 text-[13px] sm:text-sm text-soft">
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              {...(link.newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-              className="hover:text-ink transition-colors"
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-        <MobileMenu siteName="Dilan Kochhar" links={NAV_LINKS} />
-      </header>
+      <SiteHeader home />
 
       {/* Hero */}
       <section className="pt-12 pb-20 sm:pt-20 sm:pb-28 flex flex-col items-center text-center">

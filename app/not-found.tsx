@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { caseStudies } from "@/lib/caseStudies";
+import SiteHeader from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -12,12 +13,7 @@ export default function NotFound() {
 
   return (
     <div className="mx-auto max-w-3xl px-6">
-      <header className="flex items-center justify-between py-8">
-        <a href="/" className="font-medium tracking-tight">Dilan Kochhar</a>
-        <a href="/#software" className="text-sm text-soft hover:text-ink transition-colors">
-          ← All work
-        </a>
-      </header>
+      <SiteHeader />
 
       <div className="pt-16 pb-24 sm:pt-24 text-center">
         <p className="text-sm text-muted">404</p>

@@ -7,6 +7,8 @@ import StoryCards from "@/components/StoryCards";
 import StoryCover from "@/components/StoryCover";
 import { articles, getArticle, sortedArticles } from "@/lib/articles";
 import { PERSON_ID, SITE } from "@/lib/profile";
+import SiteHeader from "@/components/SiteHeader";
+import ContactChoice from "@/components/ContactChoice";
 
 type Props = { params: { slug: string } };
 
@@ -66,10 +68,7 @@ export default function ArticlePage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <header className="mx-auto flex max-w-5xl items-center justify-between py-8">
-        <a href="/" className="font-medium tracking-tight">Dilan Kochhar</a>
-        <Link href="/stories" className="text-sm text-soft hover:text-ink transition-colors">← All stories</Link>
-      </header>
+      <SiteHeader className="mx-auto max-w-5xl" />
 
       <article className="pt-8 pb-16 sm:pt-14">
         <div className="mx-auto max-w-3xl">
@@ -104,17 +103,22 @@ export default function ArticlePage({ params }: Props) {
             )}
           </div>
 
-          <aside className="mt-16 flex flex-col gap-5 rounded-3xl border border-line bg-[#FAFAFA] p-6 sm:flex-row sm:items-center sm:p-8">
-            <Image src="/headshot.jpg" alt="Dilan Kochhar" width={128} height={128} className="h-16 w-16 shrink-0 rounded-full object-cover" />
-            <div className="flex-1">
-              <p className="font-medium text-ink">Written by Dilan Kochhar</p>
-              <p className="mt-1 text-[15px] leading-relaxed text-soft">
-                Self-taught educational entrepreneur. Founder of Dilly and co-founder of the Kochhar Foundation.
-              </p>
+          <aside className="mt-16 rounded-3xl border border-line bg-[#FAFAFA] p-6 sm:p-8">
+            <div className="flex items-center gap-4">
+              <Image src="/headshot.jpg" alt="Dilan Kochhar" width={128} height={128} className="h-16 w-16 shrink-0 rounded-full object-cover" />
+              <div>
+                <p className="font-medium text-ink">Written by Dilan Kochhar</p>
+                <p className="mt-1 text-[15px] leading-relaxed text-soft">
+                  Self-taught educational entrepreneur. Founder of Dilly and co-founder of the Kochhar Foundation.
+                </p>
+              </div>
             </div>
-            <Link href="/about" className="btn-3d btn-white self-start sm:self-center">
-              About me
-            </Link>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/about" className="btn-3d btn-white">
+                More about me
+              </Link>
+              <ContactChoice className="btn-3d btn-white">Get in touch</ContactChoice>
+            </div>
           </aside>
         </div>
       </article>

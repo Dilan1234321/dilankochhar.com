@@ -5,6 +5,7 @@ import StoryCards from "@/components/StoryCards";
 import StoryCover from "@/components/StoryCover";
 import { sortedArticles } from "@/lib/articles";
 import { SITE } from "@/lib/profile";
+import SiteHeader from "@/components/SiteHeader";
 
 const TITLE = "Stories by Dilan Kochhar";
 const DESCRIPTION = "Stories from Dilan Kochhar on education, the Kochhar Foundation, Dilly, and building software.";
@@ -20,13 +21,7 @@ export default function StoriesIndex() {
   const [featured, ...rest] = sortedArticles();
   return (
     <div className="mx-auto max-w-5xl px-6">
-      <header className="flex items-center justify-between py-8">
-        <a href="/" className="font-medium tracking-tight">Dilan Kochhar</a>
-        <nav className="flex items-center gap-6 text-sm text-soft">
-          <Link href="/about" className="hover:text-ink transition-colors">About</Link>
-          <Link href="/#contact" className="hover:text-ink transition-colors">Contact</Link>
-        </nav>
-      </header>
+      <SiteHeader />
 
       <section className="pt-10 pb-24 sm:pt-16">
         <p className="text-sm font-medium text-accent">Stories</p>
