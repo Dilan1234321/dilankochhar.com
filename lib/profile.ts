@@ -26,6 +26,9 @@ export const SHORT_BIO =
 /** Hearst's public write-up of the 2024 Hearst Gives Back Service Awards, which honored Roopak (Tony) Kochhar for the foundation's work. */
 export const HEARST_AWARD = "https://www.hearst.com/-/meet-the-hearst-gives-back-service-awards-2024-honorees";
 
+/** The Tamil Nadu Foundation's August 2023 Eegai newsletter, with the feature "NY brings digital learning to Vellore ABC schools". */
+export const TNF_NEWSLETTER = "https://mailchi.mp/tnfusa.org/eegai-aug2023";
+
 export const foundationTimeline: { date: string; text: string; photo?: { src: string; alt: string; width: number; height: number } }[] = [
   {
     date: "December 2022",
@@ -40,6 +43,10 @@ export const foundationTimeline: { date: string; text: string; photo?: { src: st
     date: "August 2023",
     text: "Delivered them by hand to rural schools around Vellore, Tamil Nadu, including Kunnathur High School. Some had been taking classes on the floor with only textbooks and a chalkboard.",
     photo: { src: "/foundation/kunnathur-students-2023.jpg", alt: "Students at Kunnathur High School in Tamil Nadu, India, in front of a Tamil Nadu Foundation banner for the computer distribution.", width: 680, height: 543 },
+  },
+  {
+    date: "August 2023",
+    text: "The Tamil Nadu Foundation featured the project in its Eegai newsletter, calling it a first-of-its-kind effort that set up digital classrooms in three of its ABC schools in Vellore district, each with 10 Chromebooks, headphones and speakers.",
   },
   {
     date: "March 2024",
@@ -128,7 +135,10 @@ export function personGraph() {
         alumniOf: { "@type": "CollegeOrUniversity", name: "University of Tampa", url: "https://www.ut.edu" },
         founder: [{ "@id": DILLY_ID }, { "@id": FOUNDATION_ID }],
         sameAs: [LINKEDIN, INSTAGRAM, PRODUCT_HUNT, GITHUB],
-        subjectOf: { "@type": "WebPage", url: HEARST_AWARD, name: "Meet the Hearst Gives Back Service Awards 2024 honorees" },
+        subjectOf: [
+          { "@type": "WebPage", url: HEARST_AWARD, name: "Meet the Hearst Gives Back Service Awards 2024 honorees" },
+          { "@type": "WebPage", url: TNF_NEWSLETTER, name: "NY brings digital learning to Vellore ABC schools (Tamil Nadu Foundation, Eegai, August 2023)" },
+        ],
         knowsAbout: [
           "Educational technology",
           "AI literacy for kids",
@@ -168,12 +178,20 @@ export function personGraph() {
         description:
           "A charity that has raised $22,312, matched 1:1 by Hearst Gives Back, and built three computer labs in rural Tamil Nadu, India, with the Tamil Nadu Foundation, reaching 5,000 children.",
         sameAs: [FOUNDATION_INSTAGRAM],
-        subjectOf: {
-          "@type": "WebPage",
-          url: HEARST_AWARD,
-          name: "Meet the Hearst Gives Back Service Awards 2024 honorees",
-          publisher: { "@type": "Organization", name: "Hearst", url: "https://www.hearst.com" },
-        },
+        subjectOf: [
+          {
+            "@type": "WebPage",
+            url: HEARST_AWARD,
+            name: "Meet the Hearst Gives Back Service Awards 2024 honorees",
+            publisher: { "@type": "Organization", name: "Hearst", url: "https://www.hearst.com" },
+          },
+          {
+            "@type": "WebPage",
+            url: TNF_NEWSLETTER,
+            name: "NY brings digital learning to Vellore ABC schools",
+            publisher: { "@type": "Organization", name: "Tamil Nadu Foundation", url: "https://tnfusa.org" },
+          },
+        ],
       },
     ],
   };

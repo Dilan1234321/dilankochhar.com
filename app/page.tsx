@@ -5,6 +5,7 @@ import ContactChoice from "@/components/ContactChoice";
 import DillyLogo from "@/components/DillyLogo";
 import StoryCards from "@/components/StoryCards";
 import { sortedArticles } from "@/lib/articles";
+import { HEARST_AWARD, TNF_NEWSLETTER } from "@/lib/profile";
 import ContactForm from "@/components/ContactForm";
 import EmailLink from "@/components/EmailLink";
 import Skills from "@/components/Skills";
@@ -95,6 +96,17 @@ export default function Home() {
           businesses.
         </p>
         <p className="mt-2 text-sm text-muted">Tampa Bay, FL · Miami, FL · New York, NY</p>
+        <p className="mt-3 max-w-md text-sm text-soft text-balance">
+          Our work in India was recognized by{" "}
+          <a href={HEARST_AWARD} target="_blank" rel="noreferrer" className="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
+            Hearst
+          </a>{" "}
+          and featured by the{" "}
+          <a href={TNF_NEWSLETTER} target="_blank" rel="noreferrer" className="font-medium text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
+            Tamil Nadu Foundation
+          </a>
+          .
+        </p>
         <p className="mt-3 text-sm font-medium text-ink">{SHIPPED_STAT}</p>
         <p className="mt-5 rounded-full bg-[#F4F4F5] px-4 py-1.5 text-sm font-medium text-soft">{AVAILABILITY}</p>
         <iframe

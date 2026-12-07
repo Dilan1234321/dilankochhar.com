@@ -5,12 +5,24 @@
 ## About
 
 - [About Dilan Kochhar](https://www.dilankochhar.com/about): Full biography, Kochhar Foundation timeline, Dilly, quick facts and FAQ.
+
+## Stories
+
+- [All stories](https://www.dilankochhar.com/stories): Stories by Dilan Kochhar about the Kochhar Foundation, Dilly and teaching kids to use technology well.
 - [How my dad and I brought computers to 5,000 kids in rural India when I was 17](https://www.dilankochhar.com/stories/kochhar-foundation-computers-rural-india): The Kochhar Foundation story, told by Dilan.
+- [Why I built Dilly](https://www.dilankochhar.com/stories/why-i-built-dilly): Why Dilan founded Dilly after the Kochhar Foundation: access is only half the job; the other half is teaching kids to use technology well.
+- [Building the Kochhar Foundation Learning Hub](https://www.dilankochhar.com/stories/kochhar-foundation-learning-hub): A free K-12 learning site Dilan built for a computer classroom in Delhi: 15 subjects, 36 hand-checked free resources, English and Hindi, no accounts, payments or tracking.
+- [How we partnered with the Tamil Nadu Foundation](https://www.dilankochhar.com/stories/tamil-nadu-foundation-digital-classrooms): Digital classrooms in three Tamil Nadu Foundation ABC schools in Vellore district, each with 10 Chromebooks, headphones and speakers.
 
 ## Impact
 
 - Kochhar Foundation (co-founded December 2022, originally called Shining Stars): $22,312 raised; 30 laptops and 30 headsets hand-delivered to rural schools around Vellore, Tamil Nadu, including Kunnathur High School (August 2023); computer labs set up with a second campaign (July 2024); donations matched 1:1 by Hearst Gives Back; Dilan spoke at the Tamil Nadu Foundation's charity event (May 2024). In 2026 Dilan built the Kochhar Foundation Learning Hub, free K-12 learning resources for a computer classroom in Delhi.
 - Dilly (founded March 2026, https://trydilly.com): An iPhone and iPad app where kids learn how AI works by teaching their own companion. Built solo by Dilan.
+
+## Recognition and press
+
+- Hearst, 2024 Hearst Gives Back Service Awards: Roopak "Tony" Kochhar named a Community Champion, chosen from nearly 500 nominations, for the computer labs he and Dilan built with the Tamil Nadu Foundation. https://www.hearst.com/-/meet-the-hearst-gives-back-service-awards-2024-honorees
+- Tamil Nadu Foundation, Eegai newsletter, August 2023: "NY brings digital learning to Vellore ABC schools", featuring Roopak and Dilan Kochhar and calling the project the first of its kind. https://mailchi.mp/tnfusa.org/eegai-aug2023
 
 ## Work for businesses
 

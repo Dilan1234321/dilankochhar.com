@@ -8,6 +8,7 @@ import { BOOKING_URL, DILLY_EMAIL, LINKEDIN, dilly } from "@/lib/content";
 import {
   FOUNDATION_INSTAGRAM,
   HEARST_AWARD,
+  TNF_NEWSLETTER,
   INSTAGRAM,
   PERSON_ID,
   PRODUCT_HUNT,
@@ -136,6 +137,10 @@ export default function AboutPage() {
             Read{" "}
             <a href={HEARST_AWARD} target="_blank" rel="noreferrer" className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
               Hearst&apos;s write-up of the award
+            </a>
+            , the{" "}
+            <a href={TNF_NEWSLETTER} target="_blank" rel="noreferrer" className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
+              Tamil Nadu Foundation&apos;s feature
             </a>
             , or follow the foundation on{" "}
             <a href={FOUNDATION_INSTAGRAM} target="_blank" rel="noreferrer" className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
