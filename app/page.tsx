@@ -161,6 +161,9 @@ export default function Home() {
               </a>
             </>
           )}
+          <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-3d btn-white">
+            Résumé
+          </a>
         </div>
       </section>
 
