@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s | Dilan Kochhar",
   },
   description:
-    "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur. He founded Dilly, an app that teaches kids to be smart with AI, and co-founded the Kochhar Foundation, which brought computers to 1,000+ kids in rural India. He also builds websites, apps and AI systems.",
+    "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur. He founded Dilly, an app that teaches kids to be smart with AI, and co-founded the Kochhar Foundation, which built computer labs reaching 5,000 kids in rural India. He also builds websites, apps and AI systems.",
   keywords: [
     "web developer Tampa Bay",
     "web developer Miami",

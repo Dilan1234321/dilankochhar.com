@@ -13,7 +13,7 @@ export type Article = {
 export const articles: Article[] = [
   {
     slug: "kochhar-foundation-computers-rural-india",
-    title: "How my dad and I brought computers to 1,000+ kids in rural India when I was 17",
+    title: "How my dad and I brought computers to 5,000 kids in rural India when I was 17",
     description:
       "The story of the Kochhar Foundation: $22,312 raised, matched 1:1 by Hearst Gives Back, 30 laptops, 30 headsets and computer labs for rural schools in Tamil Nadu.",
     date: "2026-12-07",
@@ -25,8 +25,9 @@ export const articles: Article[] = [
       "We made the roughly 6,000-mile trip to India and bought the equipment ourselves from local sellers: first 9 laptops and 9 headsets, then 21 more of each a few days later. Thirty laptops and thirty headsets in total.",
       "## Delivering them",
       "Then we took them to rural schools around Vellore, in Tamil Nadu, including Kunnathur High School. Some of these schools had stray dogs outside and bugs in every corner. In one classroom, the students were learning on the floor with the essentials: textbooks, a chalkboard and paper.",
-      "The kids didn't need much convincing. At one school they got on the computers immediately and started playing with Paint 3D and Solitaire. At another, they were navigating the laptops like they had owned them for a year. More than 1,000 children now have access to that equipment.",
+      "The kids didn't need much convincing. At one school they got on the computers immediately and started playing with Paint 3D and Solitaire. At another, they were navigating the laptops like they had owned them for a year. Today our laptops and three computer labs reach 5,000 children.",
       "## Going bigger",
+      "In March 2024, Hearst named my dad a Community Champion in its 2024 Hearst Gives Back Service Awards, picked from nearly 500 nominations, for the computer labs we built with the Tamil Nadu Foundation. Hearst's CEO announced it to the whole company, and you can read the write-up on Hearst's website.",
       "After the first trip, I spoke at the Tamil Nadu Foundation's charity event in May 2024. That July we ran a second campaign, raised $6,583, and used it to set up computer labs. Hearst Gives Back, from Hearst, matched donations 1:1, which brought the total raised to $22,312.",
       "In 2026 I built the Kochhar Foundation Learning Hub, a free site of K–12 learning resources organized by grade and subject, for a computer classroom in Delhi. It has no accounts, no payments and no tracking, because the point is that any kid can open it and start learning.",
       "## What it taught me",
@@ -37,10 +38,10 @@ export const articles: Article[] = [
     slug: "why-i-built-dilly",
     title: "Why I built Dilly: teaching kids to be smart with AI, not dependent on it",
     description:
-      "Dilan Kochhar on why he founded Dilly, an iPhone and iPad app for kids ages 5 to 11 that teaches how AI works, after bringing computers to 1,000+ kids in rural India.",
+      "Dilan Kochhar on why he founded Dilly, an iPhone and iPad app for kids ages 5 to 11 that teaches how AI works, after bringing computers to 5,000 kids in rural India.",
     date: "2026-12-07",
     body: [
-      "When my dad and I started the Kochhar Foundation, the goal was access. We raised over $22,000, bought laptops and headsets, and brought computers and computer labs to rural schools in Tamil Nadu, India. More than 1,000 kids got their hands on a computer.",
+      "When my dad and I started the Kochhar Foundation, the goal was access. We raised over $22,000, bought laptops and headsets, and brought computers and computer labs to rural schools in Tamil Nadu, India. Our three computer labs now reach 5,000 kids.",
       "What I learned is that access is only half the job. The other half is teaching kids how to use the technology well. A computer in a classroom changes nothing on its own. What matters is what the kids learn to do with it.",
       "## The technology every kid has now",
       "Today the technology every kid has access to is AI. It's on their parents' phones, in their schools and inside the apps they already use. And most of them are learning to depend on it instead of understanding it. They ask, it answers, and they never find out how it works or when it's wrong.",
