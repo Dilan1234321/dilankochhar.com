@@ -7,6 +7,8 @@ export type Article = {
   title: string;
   description: string;
   date: string; // ISO date
+  /** Short label shown above the title, like "Dilly". */
+  tag: string;
   /** Card and header image: a photo from /public, or the Dilly cover (logo and companions). */
   cover: { kind: "photo"; src: string; alt: string } | { kind: "dilly" };
   body: string[];
@@ -18,7 +20,8 @@ export const articles: Article[] = [
     title: "How my dad and I brought computers to 5,000 kids in rural India when I was 17",
     description:
       "The story of the Kochhar Foundation: $22,312 raised, matched 1:1 by Hearst Gives Back, 30 laptops, 30 headsets and computer labs for rural schools in Tamil Nadu.",
-    date: "2026-12-07",
+    date: "2026-11-30",
+    tag: "Kochhar Foundation",
     cover: { kind: "photo", src: "/foundation/kunnathur-students-2023.jpg", alt: "Students at Kunnathur High School in Tamil Nadu, India, in front of a Tamil Nadu Foundation banner for the computer distribution." },
     body: [
       "I was a 17-year-old high school junior when my dad, Roopak Kochhar, and I started a charity. We called it Shining Stars at first. Today it's the Kochhar Foundation. The idea was simple: raise money, buy computers, and put them in front of kids in rural India who had never used one.",
@@ -43,6 +46,7 @@ export const articles: Article[] = [
     description:
       "Dilan Kochhar on why he founded Dilly, an iPhone and iPad app for kids ages 5 to 11 that teaches how AI works, after bringing computers to 5,000 kids in rural India.",
     date: "2026-12-07",
+    tag: "Dilly",
     cover: { kind: "dilly" },
     body: [
       "When my dad and I started the Kochhar Foundation, the goal was access. We raised over $22,000, bought laptops and headsets, and brought computers and computer labs to rural schools in Tamil Nadu, India. Our three computer labs now reach 5,000 kids.",
@@ -59,6 +63,17 @@ export const articles: Article[] = [
     ],
   },
 ];
+
+/** Newest first. */
+export function sortedArticles() {
+  return [...articles].sort((a, b) => b.date.localeCompare(a.date));
+}
+
+/** Estimated reading time in minutes, at about 220 words a minute. */
+export function readingMinutes(a: Article) {
+  const words = a.body.join(" ").split(/\s+/).length;
+  return Math.max(1, Math.round(words / 220));
+}
 
 export function getArticle(slug: string) {
   return articles.find((a) => a.slug === slug);

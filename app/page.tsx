@@ -4,7 +4,7 @@ import { caseStudies } from "@/lib/caseStudies";
 import ContactChoice from "@/components/ContactChoice";
 import DillyLogo from "@/components/DillyLogo";
 import StoryCards from "@/components/StoryCards";
-import { articles } from "@/lib/articles";
+import { sortedArticles } from "@/lib/articles";
 import ContactForm from "@/components/ContactForm";
 import EmailLink from "@/components/EmailLink";
 import MobileMenu from "@/components/MobileMenu";
@@ -164,7 +164,7 @@ export default function Home() {
             See all
           </Link>
         </div>
-        <StoryCards stories={[...articles].sort((a, b) => b.date.localeCompare(a.date))} row />
+        <StoryCards stories={sortedArticles()} row />
       </section>
 
       {/* Dilly */}
