@@ -4,7 +4,7 @@ const nextConfig = {
   async redirects() {
     // Old multi-page routes now live as sections on the home page.
     return [
-      { source: "/work", destination: "/#software", permanent: true },
+      { source: "/work", destination: "/projects", permanent: false },
       { source: "/research", destination: "/research/stress-detection", permanent: false },
       { source: "/dilly", destination: "/#dilly", permanent: true },
       { source: "/services", destination: "/#services", permanent: true },

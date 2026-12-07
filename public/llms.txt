@@ -14,6 +14,16 @@
 - [Building the Kochhar Foundation Learning Hub](https://www.dilankochhar.com/stories/kochhar-foundation-learning-hub): A free K-12 learning site Dilan built for a computer classroom in Delhi: 15 subjects, 36 hand-checked free resources, English and Hindi, no accounts, payments or tracking.
 - [How we partnered with the Tamil Nadu Foundation](https://www.dilankochhar.com/stories/tamil-nadu-foundation-digital-classrooms): Digital classrooms in three Tamil Nadu Foundation ABC schools in Vellore district, each with 10 Chromebooks, headphones and speakers.
 
+## Experience and evidence
+
+- [Résumé](https://www.dilankochhar.com/resume): Web résumé where every line links to the work behind it. Education: University of Tampa, B.S. in Data Science, minors in Mathematics and Marketing, Honors College, expected May 2028.
+- [Experience](https://www.dilankochhar.com/experience): Founder, CEO & Engineer of Dilly (March 2026 to present); Artificial Intelligence Engineering Intern at KVR Properties, Fort Lauderdale (June to August 2025), the firm's first intern and sole AI engineer, where he built a predictive engine that forecast lease signings across 10,000+ applicants at 88% accuracy; Co-Founder of the Kochhar Education Foundation (December 2022 to present); President of the University of Tampa Data Science/AI Club; Vice President of the UTampa Mathematics Club; Chairman of Technology for Alpha Kappa Psi, Phi Upsilon chapter; Founding Student Government Representative for Mu Epsilon Delta.
+- Honors: Top-6 Finalist, The Harrington Foundation Summer Entrepreneurship Program (July 2026), pitching Dilly to Kevin Harrington and investors.
+- [Projects](https://www.dilankochhar.com/projects): All projects and research, filterable by engineering, data science, product, design, leadership, education and growth.
+- [Skills](https://www.dilankochhar.com/skills): Every tool and capability, each linked to the work that used it, with no self-rated scores.
+- [Presentations and workshops](https://www.dilankochhar.com/presentations): Research poster, a talk at the Tamil Nadu Foundation's charity event, and weekly Calculus and Linear Algebra workshops.
+- [Collections](https://www.dilankochhar.com/collections): Machine learning, education, leadership and client work.
+
 ## Research
 
 - [Decoding Stress: Predicting Mental States from Wearable Sensor Data Using Machine Learning](https://www.dilankochhar.com/research/stress-detection): Undergraduate machine learning research at the University of Tampa by Cian McLaughlin and Dilan Kochhar, advised by Dr. Binod Rimal, presented at the Fall 2026 Undergraduate Research Forum. Using Cian's dataset, a public PhysioNet dataset of 18 Empatica E4 wristband wearers, they trained Logistic Regression, Random Forest and XGBoost on heart rate, EDA, BVP, motion and skin temperature, and evaluated them with leave-one-subject-out validation (30 replicates per participant). Experimental stress labels worked better than self-reported ones, heart rate was the top predictor for experimental labels, and results varied widely across individuals. Undergraduate research, not peer-reviewed.

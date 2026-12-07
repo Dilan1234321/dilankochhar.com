@@ -1,0 +1,49 @@
+{
+  "checked": "2026-12-07",
+  "groups": [
+    {
+      "title": "Profiles",
+      "links": [
+        { "label": "LinkedIn", "url": "https://www.linkedin.com/in/dilan-k", "about": "Dilan Kochhar" },
+        { "label": "GitHub", "url": "https://github.com/dilan1234321", "about": "Dilan Kochhar" },
+        { "label": "Instagram", "url": "https://www.instagram.com/dilankochhar/", "about": "Dilan Kochhar" },
+        { "label": "Product Hunt", "url": "https://www.producthunt.com/@dilan_kochhar", "about": "Dilan Kochhar" }
+      ]
+    },
+    {
+      "title": "Dilly",
+      "links": [
+        { "label": "Dilly website", "url": "https://trydilly.com", "about": "Dilly", "entity": "project:dilly" },
+        { "label": "Dilly on the App Store", "url": "https://apps.apple.com/us/app/id6817830445", "about": "Dilly", "entity": "project:dilly" }
+      ]
+    },
+    {
+      "title": "Kochhar Foundation",
+      "links": [
+        { "label": "Kochhar Foundation on Instagram", "url": "https://www.instagram.com/thekochharfoundation/", "about": "The Kochhar Foundation", "entity": "experience:kochhar-foundation" },
+        { "label": "Tamil Nadu Foundation", "url": "https://tnfusa.org", "about": "Partner nonprofit", "entity": "story:tamil-nadu-foundation-digital-classrooms" }
+      ]
+    },
+    {
+      "title": "Press and recognition",
+      "links": [
+        { "label": "Hearst Gives Back Service Awards 2024 honorees", "url": "https://www.hearst.com/-/meet-the-hearst-gives-back-service-awards-2024-honorees", "about": "Hearst", "entity": "experience:kochhar-foundation" },
+        { "label": "Tamil Nadu Foundation Eegai newsletter, August 2023", "url": "https://mailchi.mp/tnfusa.org/eegai-aug2023", "about": "Tamil Nadu Foundation", "entity": "story:tamil-nadu-foundation-digital-classrooms" }
+      ]
+    },
+    {
+      "title": "Organizations",
+      "links": [
+        { "label": "University of Tampa", "url": "https://www.ut.edu", "about": "Education" },
+        { "label": "UTampa Alpha Kappa Psi", "url": "https://utampaakpsi.com", "about": "Chapter site I built", "entity": "experience:alpha-kappa-psi" },
+        { "label": "UTampa Mu Epsilon Delta", "url": "https://utampamed.com", "about": "Chapter site I built", "entity": "experience:mu-epsilon-delta" }
+      ]
+    },
+    {
+      "title": "Research",
+      "links": [
+        { "label": "Wearable Device Dataset (PhysioNet)", "url": "https://physionet.org/content/wearable-device-dataset/1.0.1/", "about": "Dataset behind the stress research poster", "entity": "research:stress-detection" }
+      ]
+    }
+  ]
+}

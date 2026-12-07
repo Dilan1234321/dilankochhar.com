@@ -3,6 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import SiteHeader from "@/components/SiteHeader";
 import ContactChoice from "@/components/ContactChoice";
+import ContinueReading from "@/components/ContinueReading";
+import DetailLevels from "@/components/DetailLevels";
+import ReferencedIn from "@/components/ReferencedIn";
+import SkillUses from "@/components/SkillUses";
+import { anchorId, revisionOf } from "@/lib/graph";
 import { PERSON_ID, SITE } from "@/lib/profile";
 import { STRESS_RESEARCH as R } from "@/lib/research";
 
@@ -27,9 +32,20 @@ export const metadata: Metadata = {
 
 const link = "text-ink underline decoration-line underline-offset-4 hover:decoration-accent";
 
-function H2({ children }: { children: React.ReactNode }) {
-  return <h2 className="pt-6 text-2xl font-semibold tracking-tight text-ink">{children}</h2>;
+function H2({ children }: { children: string }) {
+  return <h2 id={anchorId(children)} className="scroll-mt-24 pt-6 text-2xl font-semibold tracking-tight text-ink">{children}</h2>;
 }
+
+const LEVEL: Record<string, "overview" | "professional" | "technical"> = {
+  "Why it matters": "professional",
+  "The data": "technical",
+  "How we prepared it": "technical",
+  "How we tested it": "technical",
+  "What we found": "overview",
+  "What's next": "professional",
+  "Skills used": "technical",
+  "Acknowledgements and references": "professional",
+};
 
 const SIGNALS = [
   ["Heart rate (HR)", "Beats per minute, derived by the wristband."],
@@ -95,6 +111,7 @@ export default function StressResearchPage() {
     <div className="px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <SiteHeader className="mx-auto max-w-5xl" />
+      <ContinueReading id="research:stress-detection" revision={revisionOf(JSON.stringify([R.description, FINDINGS, SIGNALS]))} />
 
       <article className="pt-8 pb-24 sm:pt-14">
         <div className="mx-auto max-w-3xl">
@@ -134,7 +151,9 @@ export default function StressResearchPage() {
             seen.
           </p>
 
+          <DetailLevels initial="professional">
           <div className="mt-6 space-y-6 text-[18px] leading-[1.75] text-soft">
+            <section data-level={LEVEL["Why it matters"]} className="space-y-6">
             <H2>Why it matters</H2>
             <p className="text-pretty">
               Long-term stress hurts mental well-being, physical health and quality of life. Wearables make it possible
@@ -143,6 +162,8 @@ export default function StressResearchPage() {
               to build one model that works for everybody. That&apos;s the problem we set out to measure.
             </p>
 
+            </section>
+            <section data-level={LEVEL["The data"]} className="space-y-6">
             <H2>The data</H2>
             <p className="text-pretty">
               The poster is built on Cian&apos;s dataset: a public{" "}
@@ -162,6 +183,8 @@ export default function StressResearchPage() {
               ))}
             </div>
 
+            </section>
+            <section data-level={LEVEL["How we prepared it"]} className="space-y-6">
             <H2>How we prepared it</H2>
             <p className="text-pretty">
               We cleaned the raw signals and aligned them to one-second intervals, the finest resolution the sampling
@@ -180,6 +203,8 @@ export default function StressResearchPage() {
               </li>
             </ul>
 
+            </section>
+            <section data-level={LEVEL["How we tested it"]} className="space-y-6">
             <H2>How we tested it</H2>
             <p className="text-pretty">
               We trained Logistic Regression, Random Forest and XGBoost separately on each label set. To test them we used
@@ -194,6 +219,8 @@ export default function StressResearchPage() {
               for some people but not others.
             </p>
 
+            </section>
+            <section data-level={LEVEL["What we found"]} className="space-y-6">
             <H2>What we found</H2>
             <ul className="space-y-3">
               {FINDINGS.map(([k, v]) => (
@@ -207,13 +234,21 @@ export default function StressResearchPage() {
               they show how far it still has to go.
             </p>
 
-            <H2>What&apos;s next</H2>
+            </section>
+            <section data-level={LEVEL["What's next"]} className="space-y-6">
+            <H2>{"What's next"}</H2>
             <p className="text-pretty">
               The next step is approaches that account for each participant, such as personalized models, and
               time-series deep learning such as Gated Recurrent Units (GRUs), which can capture how physiological signals
               change over time and may cope better with individual differences.
             </p>
 
+            </section>
+            <section data-level={LEVEL["Skills used"]} className="space-y-6">
+            <H2>Skills used</H2>
+            <SkillUses id="research:stress-detection" skills={["machineLearning", "xgboost"]} />
+            </section>
+            <section data-level={LEVEL["Acknowledgements and references"]} className="space-y-6">
             <H2>Acknowledgements and references</H2>
             <p className="text-pretty">
               Thanks to the University of Tampa&apos;s Office of Undergraduate Research and Inquiry for supporting this
@@ -232,7 +267,11 @@ export default function StressResearchPage() {
             <p className="text-sm text-muted">
               Undergraduate research presented at the {R.school.name}, not a peer-reviewed publication.
             </p>
+            </section>
           </div>
+          </DetailLevels>
+
+          <ReferencedIn id="research:stress-detection" className="mt-16" />
 
           <aside className="mt-16 rounded-3xl border border-line bg-[#FAFAFA] p-6 sm:p-8">
             <div className="flex items-center gap-4">
@@ -248,7 +287,9 @@ export default function StressResearchPage() {
               <Link href="/about" className="btn-3d btn-white">
                 More about me
               </Link>
-              <ContactChoice className="btn-3d btn-white">Get in touch</ContactChoice>
+              <ContactChoice className="btn-3d btn-white" context={{ title: R.title, url: URL, intent: "research" }}>
+                Discuss this research
+              </ContactChoice>
             </div>
           </aside>
         </div>

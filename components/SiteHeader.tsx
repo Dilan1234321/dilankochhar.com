@@ -1,7 +1,6 @@
 import MobileMenu, { type MenuLink } from "@/components/MobileMenu";
 
 const SECTIONS = [
-  { hash: "software", label: "Work" },
   { hash: "services", label: "Services" },
   { hash: "about", label: "About" },
 ];
@@ -13,11 +12,12 @@ const SECTIONS = [
 export default function SiteHeader({ home = false, className = "" }: { home?: boolean; className?: string }) {
   const prefix = home ? "#" : "/#";
   const links: MenuLink[] = [
+    { href: "/projects", label: "Work" },
     ...SECTIONS.map((s) => ({ href: `${prefix}${s.hash}`, label: s.label })),
     { href: "/stories", label: "Stories" },
     { href: "/research/stress-detection", label: "Research" },
     { href: `${prefix}contact`, label: "Contact" },
-    { href: "/resume.pdf", label: "Résumé", newTab: true },
+    { href: "/resume", label: "Résumé" },
   ];
   return (
     <header className={`flex items-center justify-between gap-4 py-8 ${className}`}>
