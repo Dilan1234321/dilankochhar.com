@@ -6,12 +6,21 @@ function formatDate(iso: string) {
   return new Date(iso + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" });
 }
 
-/** A grid of clickable story cards, each with a cover image. */
-export default function StoryCards({ stories }: { stories: Article[] }) {
+/**
+ * Clickable story cards, each with a cover image. `row` lays them out as a horizontal,
+ * swipeable list; the default is a two-column grid.
+ */
+export default function StoryCards({ stories, row = false }: { stories: Article[]; row?: boolean }) {
   return (
-    <ul className="grid gap-6 sm:grid-cols-2">
+    <ul
+      className={
+        row
+          ? "-mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-6 px-6 pb-4 [scrollbar-width:thin]"
+          : "grid gap-6 sm:grid-cols-2"
+      }
+    >
       {stories.map((a) => (
-        <li key={a.slug}>
+        <li key={a.slug} className={row ? "w-[280px] shrink-0 snap-start sm:w-[320px]" : undefined}>
           <Link
             href={`/stories/${a.slug}`}
             className="group flex h-full flex-col overflow-hidden rounded-3xl border border-line bg-white transition-shadow hover:shadow-[0_12px_40px_rgba(10,10,11,0.10)]"
