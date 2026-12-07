@@ -106,6 +106,15 @@ export function personGraph() {
     "@context": "https://schema.org",
     "@graph": [
       {
+        "@type": "WebSite",
+        "@id": `${SITE}/#website`,
+        url: SITE,
+        name: "Dilan Kochhar",
+        alternateName: ["dilankochhar.com", "Dilan Kochhar's website"],
+        publisher: { "@id": PERSON_ID },
+        about: { "@id": PERSON_ID },
+      },
+      {
         "@type": "Person",
         "@id": PERSON_ID,
         name: "Dilan Kochhar",

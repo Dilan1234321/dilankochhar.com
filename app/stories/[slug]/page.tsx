@@ -18,7 +18,7 @@ export function generateMetadata({ params }: Props): Metadata {
   if (!a) return {};
   const path = `/stories/${a.slug}`;
   return {
-    title: { absolute: a.title },
+    title: { absolute: `${a.title} | Dilan Kochhar` },
     description: a.description,
     alternates: { canonical: path },
     authors: [{ name: "Dilan Kochhar", url: SITE }],
