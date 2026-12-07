@@ -23,7 +23,7 @@ export default function StoryCover({
         fill
         priority={priority}
         sizes={sizes}
-        className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+        className={`object-cover ${cover.topLeft ? "object-left-top" : ""} transition-transform duration-500 group-hover:scale-[1.03]`}
       />
     );
   }

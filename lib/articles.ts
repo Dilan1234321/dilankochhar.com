@@ -10,7 +10,7 @@ export type Article = {
   /** Short label shown above the title, like "Dilly". */
   tag: string;
   /** Card and header image: a photo from /public, or the Dilly cover (logo and companions). */
-  cover: { kind: "photo"; src: string; alt: string } | { kind: "dilly" };
+  cover: { kind: "photo"; src: string; alt: string; /** Anchor the crop at the top left, for screenshots. */ topLeft?: boolean } | { kind: "dilly" };
   body: string[];
 };
 
@@ -20,7 +20,7 @@ export const articles: Article[] = [
     title: "How my dad and I brought computers to 5,000 kids in rural India when I was 17",
     description:
       "The story of the Kochhar Foundation: $22,312 raised, matched 1:1 by Hearst Gives Back, 30 laptops, 30 headsets and computer labs for rural schools in Tamil Nadu.",
-    date: "2026-11-30",
+    date: "2026-11-23",
     tag: "Kochhar Foundation",
     cover: { kind: "photo", src: "/foundation/kunnathur-students-2023.jpg", alt: "Students at Kunnathur High School in Tamil Nadu, India, in front of a Tamil Nadu Foundation banner for the computer distribution." },
     body: [
@@ -60,6 +60,48 @@ export const articles: Article[] = [
       "## Why me",
       "I'm self-taught as an engineer, and I designed and built Dilly myself. I'm 20, which means I'm close enough to remember being a kid figuring out technology on my own, and old enough to see where it's heading. The foundation showed me what happens when kids get the right tools. Dilly is my attempt to give them the right understanding too.",
       "If you're a parent, teacher or school that wants to bring Dilly to your kids, I'd love to hear from you at dilan@hellodilly.com.",
+    ],
+  },
+  {
+    slug: "kochhar-foundation-learning-hub",
+    title: "Building the Kochhar Foundation Learning Hub: free learning for a classroom in Delhi",
+    description:
+      "Why Dilan Kochhar built a free K–12 learning site for a computer classroom in Delhi, India: 15 subjects, 36 hand-checked resources, English and Hindi, and no accounts, payments or tracking.",
+    date: "2026-11-30",
+    tag: "Kochhar Foundation",
+    cover: { kind: "photo", src: "/foundation/learning-hub-2026.jpg", alt: "The home page of the Kochhar Foundation Learning Hub: Learn anything. For free.", topLeft: true },
+    body: [
+      "The first thing the Kochhar Foundation taught me is that a computer on its own doesn't teach anyone anything. Once kids have the machine, the next question is what they open on it. In 2026 we were supporting a computer classroom in Delhi with students from Kindergarten all the way to Grade 12, and I wanted every one of them to have a good answer to that question.",
+      "## The problem",
+      "The internet is full of excellent free learning. Khan Academy, NASA, Code.org, the Smithsonian, NCERT and the Government of India all give away world-class material. But it's scattered, a lot of \"free\" sites turn out to be free trials, and a student shouldn't need to know where to look before they can start learning.",
+      "## What I built",
+      "So I built the Kochhar Foundation Learning Hub, a free website where a student picks their grade, picks a subject, and gets a short list of resources that actually work for them. It covers Kindergarten through Grade 12 and 15 subjects, from math and science to coding, history, economics and art. There's a section just for computer skills, and another for India's own learning platforms, like NCERT.",
+      "There are no accounts, no payments and no sign-up. There's no tracking either: the site doesn't collect analytics on the kids who use it. It's built to work well on a phone, and some resources are in Hindi as well as English.",
+      "## Every resource is checked by hand",
+      "The hub only works if students can trust it, so every resource follows the same rules before it goes in. I visit the link myself and make sure it loads. I confirm it's genuinely free, not a paywall or a trial. I check that it's right for the grades it's listed under. And I link to the most useful page I can find, not just a home page. Right now there are 36 resources that passed.",
+      "## Why it matters to me",
+      "Our first projects were about getting computers into classrooms. The Learning Hub is about what happens after that. It's the same idea behind Dilly: access is only half the job, and the other half is making sure kids learn something real with it.",
+    ],
+  },
+  {
+    slug: "tamil-nadu-foundation-digital-classrooms",
+    title: "How we partnered with the Tamil Nadu Foundation to build digital classrooms in Vellore",
+    description:
+      "How Dilan Kochhar and his father worked with the Tamil Nadu Foundation's New York chapter to bring Chromebooks, headphones and speakers to three ABC schools in Vellore district, India.",
+    date: "2026-11-16",
+    tag: "Kochhar Foundation",
+    cover: { kind: "photo", src: "/foundation/computer-labs-2024.jpg", alt: "Dilan Kochhar with students in a classroom in Tamil Nadu, India, in July 2024." },
+    body: [
+      "When my dad and I started raising money for computers, we didn't want to just drop off laptops and leave. We wanted them to end up in schools that could use them every day. That's why we worked with the Tamil Nadu Foundation.",
+      "## Who the Tamil Nadu Foundation is",
+      "The Tamil Nadu Foundation is a nonprofit that supports government schools in Tamil Nadu, India. Its ABC project adopts schools and helps them improve. As of August 2023, ABC was serving students in 95 schools across 29 districts. We worked through its New York chapter, which supports three ABC schools in Vellore district.",
+      "## What we did together",
+      "Each of those three schools received 10 Chromebooks, along with headphones and speakers, to set up a digital classroom. My dad and I raised the money, bought the equipment and set the computers up ourselves. Getting it all done took coordination between our donors, the New York chapter, the foundation's US board and its team in Chennai.",
+      "## Being featured",
+      "In August 2023, the Tamil Nadu Foundation wrote about the project in its newsletter, Eegai, under the headline \"NY brings digital learning to Vellore ABC schools.\" They called it the first project of its kind and said they hoped it would be the beginning of digital classrooms in all of their ABC schools. My dad told them the experience had \"changed us forever,\" and that's exactly how it felt.",
+      "In May 2024, I spoke at the Tamil Nadu Foundation's charity event. That same year, Hearst recognized the work my dad and I did with the foundation with a 2024 Hearst Gives Back Service Award.",
+      "## What I learned",
+      "Partnering with an organization that already knew the schools made our work go further than it could have on its own. Today the computer labs we built together reach 5,000 children. It's the biggest lesson I've taken into everything since, including Dilly: find the people who already know the problem, and build with them.",
     ],
   },
 ];
