@@ -180,7 +180,7 @@ export const education = {
   logo: "/logos/ut.png",
   degree: "B.S. in Data Science",
   minors: ["Mathematics", "Marketing"],
-  honors: "Honors College",
+  honors: "Studied in the Honors College",
   expected: "May 2028",
   location: "Tampa, FL",
 };

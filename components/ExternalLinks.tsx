@@ -29,7 +29,6 @@ export default function ExternalLinks() {
           </ul>
         </div>
       ))}
-      <p className="text-xs text-muted">Links last checked {data.checked}.</p>
     </div>
   );
 }
