@@ -1,4 +1,5 @@
 import MobileMenu, { type MenuLink } from "@/components/MobileMenu";
+import Share from "@/components/Share";
 
 const SECTIONS = [
   { hash: "services", label: "Services" },
@@ -34,7 +35,10 @@ export default function SiteHeader({ home = false, className = "" }: { home?: bo
           </a>
         ))}
       </nav>
-      <MobileMenu siteName="Dilan Kochhar" links={links} />
+      <div className="flex items-center gap-2">
+        <Share />
+        <MobileMenu siteName="Dilan Kochhar" links={links} />
+      </div>
     </header>
   );
 }

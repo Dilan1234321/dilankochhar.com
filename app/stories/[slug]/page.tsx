@@ -13,6 +13,7 @@ import ContinueReading from "@/components/ContinueReading";
 import ReferencedIn from "@/components/ReferencedIn";
 import { EntryLink } from "@/components/EntryList";
 import { anchorId, entryByHref, revisionOf } from "@/lib/graph";
+import Share from "@/components/Share";
 
 type Props = { params: { slug: string } };
 
@@ -108,6 +109,7 @@ export default function ArticlePage({ params }: Props) {
             )}
           </div>
 
+          <Share variant="bar" label="Share this story" className="mt-16 border-t border-line pt-8" />
           <ReferencedIn id={`story:${a.slug}`} className="mt-16" />
 
           <aside className="mt-16 rounded-3xl border border-line bg-[#FAFAFA] p-6 sm:p-8">

@@ -12,6 +12,7 @@ import ReferencedIn from "@/components/ReferencedIn";
 import SkillUses from "@/components/SkillUses";
 import { anchorId, imageFor, revisionOf } from "@/lib/graph";
 import Image from "next/image";
+import Share from "@/components/Share";
 
 const SITE = "https://www.dilankochhar.com";
 
@@ -197,6 +198,7 @@ export default function CaseStudyPage({ params }: Props) {
 
         </DetailLevels>
 
+        <Share variant="bar" label="Share this project" className="mt-16 border-t border-line pt-8" />
         <ReferencedIn id={`project:${c.slug}`} className="mt-16" />
 
         <section className="mt-16 rounded-3xl border border-line p-6 sm:p-10 text-center">

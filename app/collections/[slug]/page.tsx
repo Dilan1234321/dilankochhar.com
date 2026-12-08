@@ -4,6 +4,7 @@ import SiteHeader from "@/components/SiteHeader";
 import EntryList from "@/components/EntryList";
 import { collectionEntries, collections, getCollection } from "@/lib/graph";
 import { SITE } from "@/lib/profile";
+import Share from "@/components/Share";
 
 type Props = { params: { slug: string } };
 export const dynamicParams = false;
@@ -45,6 +46,7 @@ export default function CollectionPage({ params }: Props) {
         <div className="mt-10">
           <EntryList entries={items} notes={Object.fromEntries(items.map((e) => [e.id, e.summary]))} />
         </div>
+        <Share variant="bar" label="Share this collection" className="mt-16 border-t border-line pt-8" />
       </main>
     </div>
   );
