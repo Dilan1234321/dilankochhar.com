@@ -52,10 +52,12 @@ export default function SkillPage({ params }: Props) {
 
         <ul className="mt-10 divide-y divide-line border-y border-line">
           {uses.map(({ entry, how }) => (
-            <li key={entry.id} className="grid grid-cols-[96px_1fr] gap-4 py-5 sm:grid-cols-[144px_1fr] sm:gap-5">
-              <a href={entry.href} tabIndex={-1} aria-hidden="true">
-                <Thumb image={entry.image} label={TYPE_LABEL[entry.type]} sizes="144px" />
-              </a>
+            <li key={entry.id} className={`grid gap-4 py-5 ${entry.image ? "grid-cols-[96px_1fr] sm:grid-cols-[144px_1fr] sm:gap-5" : ""}`}>
+              {entry.image && (
+                <a href={entry.href} tabIndex={-1} aria-hidden="true">
+                  <Thumb image={entry.image} sizes="144px" />
+                </a>
+              )}
               <div>
               <p className="text-xs font-medium text-muted">
                 <span className="text-accent">{TYPE_LABEL[entry.type]}</span> · {entry.kind} · {entry.dateLabel}

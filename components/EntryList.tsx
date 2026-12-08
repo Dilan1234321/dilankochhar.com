@@ -20,10 +20,12 @@ export default function EntryList({ entries, notes }: { entries: Entry[]; notes?
   return (
     <ul className="divide-y divide-line border-y border-line">
       {entries.map((e) => (
-        <li key={e.id} className="grid grid-cols-[96px_1fr] gap-4 py-4 sm:grid-cols-[144px_1fr] sm:gap-5">
-          <a href={e.href} tabIndex={-1} aria-hidden="true">
-            <Thumb image={e.image} label={TYPE_LABEL[e.type]} sizes="144px" />
-          </a>
+        <li key={e.id} className={`grid gap-4 py-4 ${e.image ? "grid-cols-[96px_1fr] sm:grid-cols-[144px_1fr] sm:gap-5" : ""}`}>
+          {e.image && (
+            <a href={e.href} tabIndex={-1} aria-hidden="true">
+              <Thumb image={e.image} sizes="144px" />
+            </a>
+          )}
           <div>
           <p className="text-xs font-medium text-muted">
             <span className="text-accent">{TYPE_LABEL[e.type]}</span> · {e.dateLabel}

@@ -20,13 +20,11 @@ export default function PresentationsIndex() {
         <ul className="mt-12 space-y-5">
           {sorted.map((p) => (
             <li key={p.slug}>
-              <a href={`/presentations/${p.slug}`} className="group grid overflow-hidden rounded-3xl border border-line transition-colors hover:border-accent sm:grid-cols-[220px_1fr]">
-                {p.photo ? (
+              <a href={`/presentations/${p.slug}`} className={`group grid overflow-hidden rounded-3xl border border-line transition-colors hover:border-accent ${p.photo ? "sm:grid-cols-[220px_1fr]" : ""}`}>
+                {p.photo && (
                   <span className="relative block aspect-[16/9] sm:aspect-auto">
                     <Image src={p.photo.src} alt="" fill sizes="(min-width: 640px) 220px, 100vw" className="object-cover" />
                   </span>
-                ) : (
-                  <span className="hidden items-center justify-center bg-[#F4F4F5] text-sm font-medium text-muted sm:flex">{p.kind}</span>
                 )}
                 <span className="block p-5 sm:p-6">
                   <span className="block text-xs font-medium text-accent">

@@ -29,10 +29,12 @@ export default function ExperienceIndex() {
             <ul className="divide-y divide-line">
               {experiences
                 .filter((e) => e.kind === g)
-                .map((e) => (
+                .map((e) => {
+                  const img = imageFor(`experience:${e.slug}`);
+                  return (
                   <li key={e.slug}>
-                    <a href={`/experience/${e.slug}`} className="group grid grid-cols-[96px_1fr] gap-4 py-5 sm:grid-cols-[144px_1fr] sm:gap-5">
-                      <Thumb image={imageFor(`experience:${e.slug}`)} label={e.org} sizes="144px" />
+                    <a href={`/experience/${e.slug}`} className={`group grid gap-4 py-5 ${img ? "grid-cols-[96px_1fr] sm:grid-cols-[144px_1fr] sm:gap-5" : ""}`}>
+                      {img && <Thumb image={img} sizes="144px" />}
                       <span>
                       <span className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                         <span className="inline-flex items-center gap-2 text-lg font-semibold text-ink group-hover:text-accent">
@@ -46,7 +48,8 @@ export default function ExperienceIndex() {
                       </span>
                     </a>
                   </li>
-                ))}
+                  );
+                })}
             </ul>
           </section>
         ))}
