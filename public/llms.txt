@@ -16,7 +16,7 @@
 
 ## Experience and evidence
 
-- [Résumé](https://www.dilankochhar.com/resume): Web résumé where every line links to the work behind it. Education: University of Tampa, B.S. in Data Science, minors in Mathematics and Marketing, Honors College, expected May 2028.
+- [Résumé](https://www.dilankochhar.com/resume): Web résumé where every line links to the work behind it. Education: University of Tampa, B.S. in Data Science, minors in Mathematics and Marketing, studied in the Honors College, expected May 2028.
 - [Experience](https://www.dilankochhar.com/experience): Founder, CEO & Engineer of Dilly (March 2026 to present); Artificial Intelligence Engineering Intern at KVR Properties, Fort Lauderdale (June to August 2025), the firm's first intern and sole AI engineer, where he built a predictive engine that forecast lease signings across 10,000+ applicants at 88% accuracy; Co-Founder of the Kochhar Education Foundation (December 2022 to present); President of the University of Tampa Data Science/AI Club; Vice President of the UTampa Mathematics Club; Chairman of Technology for Alpha Kappa Psi, Phi Upsilon chapter; Founding Student Government Representative for Mu Epsilon Delta.
 - Honors: Top-6 Finalist, The Harrington Foundation Summer Entrepreneurship Program (July 2026), pitching Dilly to Kevin Harrington and investors.
 - [Projects](https://www.dilankochhar.com/projects): All projects and research, filterable by engineering, data science, product, design, leadership, education and growth.

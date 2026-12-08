@@ -39,7 +39,6 @@ export default function CandidPhoto() {
           </text>
         </svg>
       </div>
-      <figcaption className="mt-3 text-sm text-muted">Off the clock with friends.</figcaption>
     </figure>
   );
 }
