@@ -190,7 +190,7 @@ export default function Home() {
               <a href={TNF_URL} target="_blank" rel="noreferrer" className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
                 Tamil Nadu Foundation
               </a>
-              , we built three computer labs in rural India reaching 5,000 children, with $22,312 raised and matched 1:1
+              , we built six computer labs in rural India reaching 5,000 children, with $22,312 raised and matched 1:1
               by Hearst Gives Back.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
@@ -393,7 +393,7 @@ export default function Home() {
           <p>
             At 17, my dad and I co-founded the{" "}
             <span className="text-ink">Kochhar Foundation</span>. We raised over $22,000, matched 1:1 by Hearst Gives Back,
-            and used it to build three computer labs in rural India that reach 5,000 children. Hearst honored my dad for it with a 2024 Hearst Gives Back Service Award. Today I&apos;m
+            and used it to build six computer labs in rural India that reach 5,000 children. Hearst honored my dad for it with a 2024 Hearst Gives Back Service Award. Today I&apos;m
             building <DillyLogo />, which teaches kids how to be smart with AI instead of depending on it.
           </p>
           <p className="pt-2">

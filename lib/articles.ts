@@ -31,7 +31,7 @@ export const articles: Article[] = [
       "We made the roughly 6,000-mile trip to India and bought the equipment ourselves from local sellers: first 9 laptops and 9 headsets, then 21 more of each a few days later. Thirty laptops and thirty headsets in total.",
       "## Delivering them",
       "Then we took them to rural schools around Vellore, in Tamil Nadu, including Kunnathur High School. Some of these schools had stray dogs outside and bugs in every corner. In one classroom, the students were learning on the floor with the essentials: textbooks, a chalkboard and paper.",
-      "The kids didn't need much convincing. At one school they got on the computers immediately and started playing with Paint 3D and Solitaire. At another, they were navigating the laptops like they had owned them for a year. Today our laptops and three computer labs reach 5,000 children.",
+      "The kids didn't need much convincing. At one school they got on the computers immediately and started playing with Paint 3D and Solitaire. At another, they were navigating the laptops like they had owned them for a year. Today our laptops and six computer labs reach 5,000 children.",
       "## Going bigger",
       "In March 2024, Hearst named my dad a Community Champion in its 2024 Hearst Gives Back Service Awards, picked from nearly 500 nominations, for the computer labs we built [with the Tamil Nadu Foundation](/stories/tamil-nadu-foundation-digital-classrooms). Hearst's CEO announced it to the whole company, and you can read the write-up on Hearst's website.",
       "After the first trip, I [spoke at the Tamil Nadu Foundation's charity event](/presentations/tnf-charity-event-2024) in May 2024. That July we ran a second campaign, raised $6,583, and used it to set up computer labs. Hearst Gives Back, from Hearst, matched donations 1:1, which brought the total raised to $22,312.",
@@ -49,7 +49,7 @@ export const articles: Article[] = [
     tag: "Dilly",
     cover: { kind: "dilly" },
     body: [
-      "When my dad and I [started the Kochhar Foundation](/stories/kochhar-foundation-computers-rural-india), the goal was access. We raised over $22,000, bought laptops and headsets, and brought computers and computer labs to rural schools in Tamil Nadu, India. Our three computer labs now reach 5,000 kids.",
+      "When my dad and I [started the Kochhar Foundation](/stories/kochhar-foundation-computers-rural-india), the goal was access. We raised over $22,000, bought laptops and headsets, and brought computers and computer labs to rural schools in Tamil Nadu, India. Our six computer labs now reach 5,000 kids.",
       "What I learned is that access is only half the job. The other half is teaching kids how to use the technology well. A computer in a classroom changes nothing on its own. What matters is what the kids learn to do with it.",
       "## The technology every kid has now",
       "Today the technology every kid has access to is AI. It's on their parents' phones, in their schools and inside the apps they already use. And most of them are learning to depend on it instead of understanding it. They ask, it answers, and they never find out how it works or when it's wrong.",

@@ -20,7 +20,7 @@ export const ONE_LINER =
   "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur and the founder of Dilly, an app that teaches kids how to be smart with AI instead of depending on it.";
 
 export const SHORT_BIO =
-  "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur. At 17, he and his father co-founded the Kochhar Foundation, which has raised over $22,000, with donations matched 1:1 by Hearst Gives Back, to build three computer labs in rural India that reach 5,000 children. The work earned his father a 2024 Hearst Gives Back Service Award. In 2026 he founded Dilly, an app that teaches kids how to be smart with AI instead of depending on it.";
+  "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur. At 17, he and his father co-founded the Kochhar Foundation, which has raised over $22,000, with donations matched 1:1 by Hearst Gives Back, to build six computer labs in rural India that reach 5,000 children. The work earned his father a 2024 Hearst Gives Back Service Award. In 2026 he founded Dilly, an app that teaches kids how to be smart with AI instead of depending on it.";
 
 /** Timeline of the Kochhar Foundation. Add `photo` (a file in /public and its pixel size) to show a picture. */
 /** Hearst's public write-up of the 2024 Hearst Gives Back Service Awards, which honored Roopak (Tony) Kochhar for the foundation's work. */
@@ -80,7 +80,7 @@ export const quickFacts: { label: string; value: string }[] = [
   { label: "Founder of", value: "Dilly (founded March 2026)" },
   { label: "Co-founder of", value: "The Kochhar Foundation (founded December 2022, with Roopak Kochhar)" },
   { label: "Raised for charity", value: "$22,312, matched 1:1 by Hearst Gives Back" },
-  { label: "Children reached", value: "5,000, through three computer labs in rural Tamil Nadu, India" },
+  { label: "Children reached", value: "5,000, through six computer labs in rural Tamil Nadu, India" },
   { label: "Recognition", value: "2024 Hearst Gives Back Service Award (Community Champion), for the Kochhar Foundation's work" },
   { label: "Research", value: "Decoding Stress: Predicting Mental States from Wearable Sensor Data Using Machine Learning (University of Tampa, Fall 2026 Undergraduate Research Forum)" },
   { label: "Education", value: "University of Tampa; self-taught as an engineer" },
@@ -99,7 +99,7 @@ export const aboutFaqs = [
   },
   {
     q: "What is the Kochhar Foundation?",
-    a: "The Kochhar Foundation is a charity Dilan Kochhar co-founded with his father, Roopak Kochhar, in December 2022, when Dilan was 17. It has raised $22,312, with donations matched 1:1 by Hearst Gives Back, and used it, in partnership with the Tamil Nadu Foundation, to bring 30 laptops, 30 headsets and three computer labs to rural schools in Tamil Nadu, reaching 5,000 children. In 2024 Hearst honored the work with a Hearst Gives Back Service Award.",
+    a: "The Kochhar Foundation is a charity Dilan Kochhar co-founded with his father, Roopak Kochhar, in December 2022, when Dilan was 17. It has raised $22,312, with donations matched 1:1 by Hearst Gives Back, and used it, in partnership with the Tamil Nadu Foundation, to bring 30 laptops, 30 headsets and six computer labs to rural schools in Tamil Nadu, reaching 5,000 children. In 2024 Hearst honored the work with a Hearst Gives Back Service Award.",
   },
   {
     q: "Where is Dilan Kochhar based?",
@@ -182,7 +182,7 @@ export function personGraph() {
           },
         ],
         description:
-          "A charity that has raised $22,312, matched 1:1 by Hearst Gives Back, and built three computer labs in rural Tamil Nadu, India, with the Tamil Nadu Foundation, reaching 5,000 children.",
+          "A charity that has raised $22,312, matched 1:1 by Hearst Gives Back, and built six computer labs in rural Tamil Nadu, India, with the Tamil Nadu Foundation, reaching 5,000 children.",
         sameAs: [FOUNDATION_INSTAGRAM],
         subjectOf: [
           {
