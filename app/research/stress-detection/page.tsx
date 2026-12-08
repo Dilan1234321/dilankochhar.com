@@ -10,6 +10,7 @@ import SkillUses from "@/components/SkillUses";
 import { anchorId, revisionOf } from "@/lib/graph";
 import { PERSON_ID, SITE } from "@/lib/profile";
 import { STRESS_RESEARCH as R } from "@/lib/research";
+import Share from "@/components/Share";
 
 const URL = `${SITE}${R.path}`;
 const TITLE = "Decoding stress: predicting mental states from wearable sensor data | Dilan Kochhar";
@@ -288,6 +289,7 @@ export default function StressResearchPage() {
           </div>
           </DetailLevels>
 
+          <Share variant="bar" label="Share this research" className="mt-16 border-t border-line pt-8" />
           <ReferencedIn id="research:stress-detection" className="mt-16" />
 
           <aside className="mt-16 rounded-3xl border border-line bg-[#FAFAFA] p-6 sm:p-8">

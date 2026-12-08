@@ -6,6 +6,7 @@ import ReferencedIn from "@/components/ReferencedIn";
 import ContactChoice from "@/components/ContactChoice";
 import { formatMonth, presentations } from "@/lib/experience";
 import { PERSON_ID, SITE } from "@/lib/profile";
+import Share from "@/components/Share";
 
 type Props = { params: { slug: string } };
 export const dynamicParams = false;
@@ -114,6 +115,7 @@ export default function PresentationPage({ params }: Props) {
             </div>
           ))}
         </dl>
+        <Share variant="bar" label="Share this presentation" className="mt-14 border-t border-line pt-8" />
         <ReferencedIn id={`presentation:${p.slug}`} className="mt-14" />
         <div className="mt-14">
           <ContactChoice className="btn-3d btn-white" context={{ title: p.title, url: `${SITE}/presentations/${p.slug}`, intent: "speaking" }}>

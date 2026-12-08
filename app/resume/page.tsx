@@ -6,6 +6,7 @@ import { EMAIL, LINKEDIN } from "@/lib/content";
 import { RESUME_SKILLS, education, experiences, formatMonth, formatRange, honors, presentations } from "@/lib/experience";
 import { skillHref, usedSkills } from "@/lib/graph";
 import { SITE } from "@/lib/profile";
+import Share from "@/components/Share";
 
 export const metadata: Metadata = {
   title: { absolute: "Résumé | Dilan Kochhar" },
@@ -116,6 +117,7 @@ export default function ResumePage() {
             </div>
           ))}
         </dl>
+        <Share variant="bar" label="Share my résumé" className="mt-16 border-t border-line pt-8" />
       </main>
     </div>
   );

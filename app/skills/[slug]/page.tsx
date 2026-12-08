@@ -6,6 +6,7 @@ import { EntryLink } from "@/components/EntryList";
 import Thumb from "@/components/Thumb";
 import { TYPE_LABEL, usedSkills, usesOfSkill } from "@/lib/graph";
 import { SKILLS, SKILL_KIND, skillFromSlug, skillSlug } from "@/lib/skills";
+import Share from "@/components/Share";
 
 type Props = { params: { slug: string } };
 export const dynamicParams = false;
@@ -70,6 +71,7 @@ export default function SkillPage({ params }: Props) {
             </li>
           ))}
         </ul>
+        <Share variant="bar" label="Share this skill" className="mt-16 border-t border-line pt-8" />
       </main>
     </div>
   );

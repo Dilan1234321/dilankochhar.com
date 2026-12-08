@@ -9,6 +9,7 @@ import { CAPABILITIES, experiences, formatRange } from "@/lib/experience";
 import { imageFor } from "@/lib/graph";
 import Image from "next/image";
 import { PERSON_ID, SITE } from "@/lib/profile";
+import Share from "@/components/Share";
 
 type Props = { params: { slug: string } };
 export const dynamicParams = false;
@@ -124,6 +125,7 @@ export default function ExperiencePage({ params }: Props) {
           </section>
         )}
 
+        <Share variant="bar" label="Share this role" className="mt-14 border-t border-line pt-8" />
         <ReferencedIn id={`experience:${e.slug}`} className="mt-14" />
 
         <div className="mt-14 rounded-3xl border border-line bg-[#FAFAFA] p-6 sm:p-8">
