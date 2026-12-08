@@ -3,7 +3,7 @@
  * UTampa's Fall 2026 Undergraduate Research Forum (photo in public/research). An earlier
  * "research dossier" described a WESAD study; the poster supersedes it. The poster used
  * Cian's dataset; Dilan wants the page to cover the poster only and credit him as co-author.
- * Dilan asked (2026-12-07) to keep the model scores off the site, so describe findings in words.
+ * Page text describes findings in words; the poster PDF (with scores) is published on his OK (2026-12-07).
  */
 
 export const STRESS_RESEARCH = {
@@ -27,6 +27,8 @@ export const STRESS_RESEARCH = {
     width: 1600,
     height: 900,
   },
+  /** The poster as presented. Dilan approved publishing it, scores included (2026-12-07). */
+  poster: { pdf: "/research/decoding-stress-poster.pdf", image: "/research/decoding-stress-poster.jpg", width: 1600, height: 1200 },
   dataset: {
     name: "Wearable Device Dataset from Induced Stress and Structured Exercise Sessions",
     url: "https://physionet.org/content/wearable-device-dataset/1.0.1/",

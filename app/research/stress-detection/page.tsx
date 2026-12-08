@@ -143,6 +143,23 @@ export default function StressResearchPage() {
           <figcaption className="mt-3 text-sm text-muted">{R.photo.alt}</figcaption>
         </figure>
 
+        <section aria-labelledby="poster-heading" className="mx-auto mt-10 max-w-3xl rounded-3xl border border-line bg-[#FAFAFA] p-5 sm:p-6">
+          <div className="grid items-center gap-5 sm:grid-cols-[240px_1fr]">
+            <a href={R.poster.pdf} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-xl border border-line bg-white">
+              <Image src={R.poster.image} alt="The Decoding Stress research poster." width={R.poster.width} height={R.poster.height} sizes="240px" className="h-auto w-full" />
+            </a>
+            <div>
+              <h2 id="poster-heading" className="text-lg font-semibold text-ink">The poster</h2>
+              <p className="mt-1 text-[15px] leading-relaxed text-soft">
+                The full poster we presented, with the methods, charts and results.
+              </p>
+              <a href={R.poster.pdf} target="_blank" rel="noreferrer" className="btn-3d btn-white mt-4 inline-flex">
+                View the poster (PDF)
+              </a>
+            </div>
+          </div>
+        </section>
+
         <div className="mx-auto mt-12 max-w-2xl">
           <p className="text-xl sm:text-[22px] leading-relaxed text-ink text-pretty">
             In Fall 2026, Cian McLaughlin and I did undergraduate machine learning research at the University of Tampa,
