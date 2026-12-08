@@ -64,6 +64,21 @@ export default function PresentationPage({ params }: Props) {
             <figcaption className="mt-3 text-sm text-muted">{p.photo.alt}</figcaption>
           </figure>
         )}
+        {p.video && (
+          <figure className="mt-8">
+            <video
+              controls
+              playsInline
+              preload="none"
+              poster={p.video.poster}
+              className="mx-auto w-full max-w-md rounded-3xl border border-line bg-black"
+            >
+              <source src={p.video.src} type="video/mp4" />
+              Your browser can&apos;t play this video.
+            </video>
+            <figcaption className="mt-3 text-center text-sm text-muted">{p.video.caption}</figcaption>
+          </figure>
+        )}
         {p.gallery && (
           <div className="mt-6 grid gap-4 sm:grid-cols-2">
             {p.gallery.map((g) => (

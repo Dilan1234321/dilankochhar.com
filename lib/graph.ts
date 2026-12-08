@@ -54,6 +54,7 @@ const IMAGES: Record<string, EntryImage> = {
   "project:kochhar-foundation-site": { src: "/foundation/buying-laptops-2023.jpg", alt: "Buying laptops for the Kochhar Foundation's first computer delivery, 2023." },
   "research:stress-detection": { src: "/research/stress-poster-2026.jpg", alt: "Dilan Kochhar and Cian McLaughlin with their poster at UTampa's Fall 2026 Undergraduate Research Forum." },
   "experience:dilly": { src: "/photos/harrington-pitch-2026.jpg", alt: "Pitching Dilly at spARK Labs by ARK Invest during the Harrington Foundation Summer Entrepreneurship Program, July 2026." },
+  "presentation:tnf-charity-event-2024": { src: "/video/tnf-talk-2024-poster.jpg", alt: "Dilan Kochhar speaking on stage at the Tamil Nadu Foundation's charity event, May 2024." },
   "presentation:harrington-pitch-2026": { src: "/photos/harrington-pitch-2026.jpg", alt: "Dilan Kochhar pitching Dilly at spARK Labs by ARK Invest, July 2026." },
   "experience:kochhar-foundation": { src: "/foundation/kunnathur-students-2023.jpg", alt: "Students at Kunnathur High School in Tamil Nadu, India, at the computer distribution." },
   "experience:alpha-kappa-psi": { src: "/work/utampa-akpsi.jpg", alt: "The UTampa Alpha Kappa Psi chapter site Dilan built." },

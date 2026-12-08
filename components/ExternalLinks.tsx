@@ -1,6 +1,7 @@
+import LinkLogo from "@/components/LinkLogo";
 import data from "@/lib/externalLinks.json";
 
-type Link = { label: string; url: string; about: string; entity?: string };
+type Link = { label: string; url: string; about: string; entity?: string; logo?: string };
 const groups = data.groups as { title: string; links: Link[] }[];
 
 /** The full directory of outside profiles and sources, grouped. */
@@ -18,8 +19,9 @@ export default function ExternalLinks() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`${l.label} (${l.about}, opens in a new tab)`}
-                  className="inline-flex items-center gap-1 rounded-full border border-line bg-[#FAFAFA] px-3 py-1.5 text-ink transition-colors hover:border-accent"
+                  className="inline-flex items-center gap-2 rounded-full border border-line bg-[#FAFAFA] py-1.5 pl-2 pr-3 text-ink transition-colors hover:border-accent"
                 >
+                  <LinkLogo logo={l.logo} label={l.label} />
                   {l.label} <span aria-hidden className="text-muted">↗</span>
                 </a>
               </li>
