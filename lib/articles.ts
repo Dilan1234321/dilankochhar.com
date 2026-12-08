@@ -28,7 +28,7 @@ export const articles: Article[] = [
       "## The first campaign",
       "We started fundraising online and asked everyone we knew to share it. The first milestone was $1,100, and I remember posting about it like it was a dream come true. By the time we left for India, the first campaign had raised $5,113.",
       "## Buying the computers",
-      "We made the roughly 6,000-mile trip to India and bought the equipment ourselves from local sellers: first 9 laptops and 9 headsets, then 21 more of each a few days later. Thirty laptops and thirty headsets in total.",
+      "We made the roughly 6,000-mile trip to India and bought the equipment ourselves from local sellers: first 9 laptops and 9 headsets, then 21 more of each a few days later. Thirty laptops and thirty headsets on that first trip.",
       "## Delivering them",
       "Then we took them to rural schools around Vellore, in Tamil Nadu, including Kunnathur High School. Some of these schools had stray dogs outside and bugs in every corner. In one classroom, the students were learning on the floor with the essentials: textbooks, a chalkboard and paper.",
       "The kids didn't need much convincing. At one school they got on the computers immediately and started playing with Paint 3D and Solitaire. At another, they were navigating the laptops like they had owned them for a year. Today our laptops and six computer labs reach 6,000+ students.",
