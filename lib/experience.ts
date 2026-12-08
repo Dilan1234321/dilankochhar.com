@@ -287,7 +287,7 @@ export const presentations: Presentation[] = [
     gallery: [
       {
         src: "/photos/harrington-showcase-2026.jpg",
-        alt: "Dilan Kochhar at the Harrington Foundation Summer Entrepreneurship Program showcase, July 2026.",
+        alt: "Dilan Kochhar with Wendy LaTorre (left) and Kevin Harrington (right) at the Harrington Foundation Summer Entrepreneurship Program showcase, July 2026.",
         width: 1230,
         height: 820,
       },
