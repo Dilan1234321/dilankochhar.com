@@ -25,7 +25,7 @@ import CandidPhoto from "@/components/CandidPhoto";
 
 const TITLE = "About Dilan Kochhar, educational entrepreneur";
 const DESCRIPTION =
-  "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur. He co-founded the Kochhar Foundation, which built six computer labs reaching 5,000 kids in rural India, and founded Dilly, an app that teaches kids to be smart with AI.";
+  "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur. He co-founded the Kochhar Foundation, which built six computer labs reaching 6,000+ kids in rural India, and founded Dilly, an app that teaches kids to be smart with AI.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

@@ -96,7 +96,7 @@ export const experiences: Experience[] = [
     ],
     teamOutcomes: [
       "Raised $22,312, with donations matched 1:1 by Hearst Gives Back.",
-      "Built six computer labs in rural Tamil Nadu with the Tamil Nadu Foundation, reaching 5,000 children.",
+      "Built six computer labs in rural Tamil Nadu with the Tamil Nadu Foundation, reaching 6,000+ students.",
       "Recognized with a 2024 Hearst Gives Back Service Award, given to Roopak (Tony) Kochhar.",
     ],
     learningOutcomes: [
