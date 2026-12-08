@@ -7,6 +7,8 @@ import StoryCards from "@/components/StoryCards";
 import { sortedArticles } from "@/lib/articles";
 import { HEARST_AWARD, TNF_NEWSLETTER, TNF_URL } from "@/lib/profile";
 import { STRESS_RESEARCH } from "@/lib/research";
+import { imageFor } from "@/lib/graph";
+import Thumb from "@/components/Thumb";
 import ContactForm from "@/components/ContactForm";
 import EmailLink from "@/components/EmailLink";
 import Skills from "@/components/Skills";
@@ -37,8 +39,27 @@ function SectionHead({ id, title, note }: { id: string; title: string; note?: st
 function Row({ item }: { item: Item }) {
   const host = item.url?.replace(/^https?:\/\//, "");
   const study = caseStudies.find((c) => c.name === item.name);
+  const id = study
+    ? `project:${study.slug}`
+    : item.name === "Kochhar Foundation Learning Hub"
+      ? "project:learning-hub"
+      : item.name === "Kochhar Foundation"
+        ? "project:kochhar-foundation-site"
+        : "";
+  const image = imageFor(id);
+  const href = study ? `/work/${study.slug}` : item.name === "Kochhar Foundation Learning Hub" ? "/stories/kochhar-foundation-learning-hub" : item.url;
   return (
-    <li className="border-b border-line last:border-0 py-5">
+    <li className="border-b border-line last:border-0 py-5 sm:grid sm:grid-cols-[176px_1fr] sm:gap-6">
+      {image && href ? (
+        <a href={href} tabIndex={-1} aria-hidden="true" className="mb-4 block sm:mb-0">
+          <Thumb image={image} label={item.kind} sizes="(min-width: 640px) 176px, 100vw" />
+        </a>
+      ) : (
+        <span className="hidden sm:block">
+          <Thumb label={item.kind} />
+        </span>
+      )}
+      <div>
       <div className="grid sm:grid-cols-[1fr_auto] gap-x-8 gap-y-1">
         <div>
           <h3 className="font-medium text-ink">
@@ -74,6 +95,7 @@ function Row({ item }: { item: Item }) {
             How I built it →
           </Link>
         )}
+      </div>
       </div>
     </li>
   );
@@ -205,7 +227,17 @@ export default function Home() {
             </a>
           </div>
 
-          <h2 className="mt-8 text-3xl sm:text-4xl font-semibold tracking-tight text-balance">{dilly.headline}</h2>
+          <h2 className="mt-8">
+            <span className="sr-only">{dilly.headline}</span>
+            <Image
+              src="/dilly-hero-headline.png"
+              alt=""
+              width={1400}
+              height={373}
+              sizes="(min-width: 640px) 520px, 90vw"
+              className="h-auto w-full max-w-[520px]"
+            />
+          </h2>
           <p className="mt-4 text-[17px] leading-relaxed text-soft max-w-2xl">
             <DillyLogo /> {dilly.lead}
           </p>
@@ -240,6 +272,22 @@ export default function Home() {
             ))}
           </dl>
 
+          <figure className="mt-8">
+            <a href="/presentations/harrington-pitch-2026" className="group block">
+              <span className="relative block aspect-[3/2] overflow-hidden rounded-2xl border border-line">
+                <Image
+                  src="/photos/harrington-pitch-2026.jpg"
+                  alt="Dilan Kochhar pitching Dilly at spARK Labs by ARK Invest, July 2026."
+                  fill
+                  sizes="(min-width: 768px) 640px, 100vw"
+                  className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                />
+              </span>
+            </a>
+            <figcaption className="mt-2 text-sm text-muted">
+              Pitching Dilly as a top-6 finalist in the Harrington Foundation Summer Entrepreneurship Program, July 2026.
+            </figcaption>
+          </figure>
           <Skills skills={dilly.skills} className="mt-6" />
 
           <div className="mt-8 flex flex-wrap gap-4">

@@ -64,6 +64,18 @@ export default function PresentationPage({ params }: Props) {
             <figcaption className="mt-3 text-sm text-muted">{p.photo.alt}</figcaption>
           </figure>
         )}
+        {p.gallery && (
+          <div className="mt-6 grid gap-4 sm:grid-cols-2">
+            {p.gallery.map((g) => (
+              <figure key={g.src}>
+                <div className="relative aspect-[3/2] overflow-hidden rounded-2xl border border-line">
+                  <Image src={g.src} alt={g.alt} fill sizes="(min-width: 640px) 360px, 100vw" className="object-cover" />
+                </div>
+                <figcaption className="mt-2 text-sm text-muted">{g.alt}</figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
         <dl className="mt-10 divide-y divide-line border-y border-line">
           {facts.map(([k, v]) => (
             <div key={k} className="grid gap-1 py-3 sm:grid-cols-[140px_1fr] sm:gap-6">

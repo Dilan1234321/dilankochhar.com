@@ -5,6 +5,8 @@ import ReferencedIn from "@/components/ReferencedIn";
 import ContactChoice from "@/components/ContactChoice";
 import { linksFor } from "@/components/ExternalLinks";
 import { CAPABILITIES, experiences, formatRange } from "@/lib/experience";
+import { imageFor } from "@/lib/graph";
+import Image from "next/image";
 import { PERSON_ID, SITE } from "@/lib/profile";
 
 type Props = { params: { slug: string } };
@@ -77,6 +79,14 @@ export default function ExperiencePage({ params }: Props) {
           </a>
         )}
         <p className="mt-6 text-lg leading-relaxed text-soft">{e.summary}</p>
+        {imageFor(`experience:${e.slug}`) && (
+          <figure className="mt-8">
+            <div className="relative aspect-[16/9] overflow-hidden rounded-3xl border border-line">
+              <Image src={imageFor(`experience:${e.slug}`)!.src} alt={imageFor(`experience:${e.slug}`)!.alt} fill priority sizes="(min-width: 768px) 720px, 100vw" className="object-cover object-top" />
+            </div>
+            <figcaption className="mt-3 text-sm text-muted">{imageFor(`experience:${e.slug}`)!.alt}</figcaption>
+          </figure>
+        )}
         <ul className="mt-5 flex flex-wrap gap-2">
           {e.capabilities.map((c) => (
             <li key={c}>

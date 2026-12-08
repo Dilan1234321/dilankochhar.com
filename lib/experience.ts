@@ -57,7 +57,7 @@ export const experiences: Experience[] = [
     ],
     teamOutcomes: ["Earned pro bono trademark and copyright counsel from Holland & Knight through the Harrington program."],
     capabilities: ["product", "engineering", "design", "education", "leadership"],
-    related: ["project:dilly", "story:why-i-built-dilly"],
+    related: ["project:dilly", "story:why-i-built-dilly", "presentation:harrington-pitch-2026"],
   },
   {
     slug: "kvr-properties",
@@ -196,7 +196,7 @@ export const honors = [
 export type Presentation = {
   slug: string;
   title: string;
-  kind: "Poster" | "Talk" | "Workshop series";
+  kind: "Poster" | "Talk" | "Pitch" | "Workshop series";
   date: string;
   /** Free text when there's no single date. */
   when?: string;
@@ -205,10 +205,39 @@ export type Presentation = {
   role: string;
   summary: string;
   photo?: { src: string; alt: string; width: number; height: number };
+  /** More photos from the same event. */
+  gallery?: { src: string; alt: string; width: number; height: number }[];
   related: string[];
 };
 
 export const presentations: Presentation[] = [
+  {
+    slug: "harrington-pitch-2026",
+    title: "Pitching Dilly at the Harrington Foundation Summer Entrepreneurship Program",
+    kind: "Pitch",
+    date: "2026-07",
+    when: "July 2026",
+    host: "The Harrington Foundation Summer Entrepreneurship Program, at spARK Labs by ARK Invest",
+    topic: "Why kids need to understand AI, and how Dilly teaches it",
+    role: "Founder, pitching Dilly as a top-6 finalist",
+    summary:
+      "As one of six finalists, Dilan pitched Dilly to Kevin Harrington and investors, and earned pro bono trademark and copyright counsel from Holland & Knight.",
+    photo: {
+      src: "/photos/harrington-pitch-2026.jpg",
+      alt: "Dilan Kochhar pitching Dilly at spARK Labs by ARK Invest during the Harrington Foundation Summer Entrepreneurship Program, July 2026.",
+      width: 1280,
+      height: 853,
+    },
+    gallery: [
+      {
+        src: "/photos/harrington-showcase-2026.jpg",
+        alt: "Dilan Kochhar at the Harrington Foundation Summer Entrepreneurship Program showcase, July 2026.",
+        width: 1230,
+        height: 820,
+      },
+    ],
+    related: ["experience:dilly", "project:dilly"],
+  },
   {
     slug: "decoding-stress-poster",
     title: "Decoding Stress: Predicting Mental States from Wearable Sensor Data Using Machine Learning",

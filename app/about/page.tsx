@@ -21,6 +21,7 @@ import SiteHeader from "@/components/SiteHeader";
 import { STRESS_RESEARCH } from "@/lib/research";
 import ContactChoice from "@/components/ContactChoice";
 import ExternalLinks from "@/components/ExternalLinks";
+import CandidPhoto from "@/components/CandidPhoto";
 
 const TITLE = "About Dilan Kochhar, educational entrepreneur";
 const DESCRIPTION =
@@ -223,6 +224,10 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
+        </Section>
+
+        <Section title="Outside of work">
+          <CandidPhoto />
         </Section>
 
         <Section title="Explore my work">

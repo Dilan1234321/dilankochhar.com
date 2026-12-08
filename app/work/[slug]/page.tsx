@@ -10,7 +10,8 @@ import ContinueReading from "@/components/ContinueReading";
 import DetailLevels from "@/components/DetailLevels";
 import ReferencedIn from "@/components/ReferencedIn";
 import SkillUses from "@/components/SkillUses";
-import { anchorId, revisionOf } from "@/lib/graph";
+import { anchorId, imageFor, revisionOf } from "@/lib/graph";
+import Image from "next/image";
 
 const SITE = "https://www.dilankochhar.com";
 
@@ -151,6 +152,14 @@ export default function CaseStudyPage({ params }: Props) {
           </a>
         )}
         <p className="mt-6 text-lg leading-relaxed text-soft text-balance"><Rich text={c.summary} /></p>
+        {imageFor(`project:${c.slug}`) && (
+          <figure className="mt-10">
+            <div className="relative aspect-[16/10] overflow-hidden rounded-3xl border border-line shadow-[0_12px_40px_rgba(10,10,11,0.08)]">
+              <Image src={imageFor(`project:${c.slug}`)!.src} alt={imageFor(`project:${c.slug}`)!.alt} fill priority sizes="(min-width: 768px) 720px, 100vw" className="object-cover object-top" />
+            </div>
+            <figcaption className="mt-3 text-sm text-muted">{c.url ? "The live site." : imageFor(`project:${c.slug}`)!.alt}</figcaption>
+          </figure>
+        )}
 
         <DetailLevels initial="professional">
         <Section title="The challenge" level="professional">
