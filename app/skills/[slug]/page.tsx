@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import SiteHeader from "@/components/SiteHeader";
 import SkillLogo from "@/components/SkillLogo";
 import { EntryLink } from "@/components/EntryList";
+import Thumb from "@/components/Thumb";
 import { TYPE_LABEL, usedSkills, usesOfSkill } from "@/lib/graph";
 import { SKILLS, SKILL_KIND, skillFromSlug, skillSlug } from "@/lib/skills";
 
@@ -51,7 +52,11 @@ export default function SkillPage({ params }: Props) {
 
         <ul className="mt-10 divide-y divide-line border-y border-line">
           {uses.map(({ entry, how }) => (
-            <li key={entry.id} className="py-5">
+            <li key={entry.id} className="grid grid-cols-[96px_1fr] gap-4 py-5 sm:grid-cols-[144px_1fr] sm:gap-5">
+              <a href={entry.href} tabIndex={-1} aria-hidden="true">
+                <Thumb image={entry.image} label={TYPE_LABEL[entry.type]} sizes="144px" />
+              </a>
+              <div>
               <p className="text-xs font-medium text-muted">
                 <span className="text-accent">{TYPE_LABEL[entry.type]}</span> · {entry.kind} · {entry.dateLabel}
               </p>
@@ -59,6 +64,7 @@ export default function SkillPage({ params }: Props) {
                 <EntryLink entry={entry} className="text-lg font-semibold text-ink underline-offset-4 hover:text-accent hover:underline" />
               </p>
               <p className="mt-2 text-[15px] leading-relaxed text-soft">{how ?? entry.summary}</p>
+              </div>
             </li>
           ))}
         </ul>

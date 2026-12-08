@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import ProjectFilter from "@/components/ProjectFilter";
 import { EntryLink } from "@/components/EntryList";
+import Thumb from "@/components/Thumb";
 import { SkillChip } from "@/components/SkillLogo";
 import { collections, entries, TYPE_LABEL } from "@/lib/graph";
 import { CAPABILITIES } from "@/lib/experience";
@@ -32,7 +33,11 @@ export default function ProjectsPage() {
         </div>
         <ul className="mt-6 divide-y divide-line border-y border-line">
           {work.map((w) => (
-            <li key={w.id} data-capabilities={w.capabilities.join(" ")} className="py-6">
+            <li key={w.id} data-capabilities={w.capabilities.join(" ")} className="grid gap-4 py-6 sm:grid-cols-[200px_1fr] sm:gap-6">
+              <a href={w.href} tabIndex={-1} aria-hidden="true">
+                <Thumb image={w.image} label={TYPE_LABEL[w.type]} sizes="(min-width: 640px) 200px, 100vw" />
+              </a>
+              <div>
               <p className="text-xs font-medium text-muted">
                 <span className="text-accent">{TYPE_LABEL[w.type]}</span> · {w.kind} · {w.dateLabel}
               </p>
@@ -53,6 +58,7 @@ export default function ProjectsPage() {
                   </ul>
                 </details>
               )}
+              </div>
             </li>
           ))}
         </ul>

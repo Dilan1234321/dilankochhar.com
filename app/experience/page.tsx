@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import { experiences, formatRange } from "@/lib/experience";
+import { imageFor } from "@/lib/graph";
+import Thumb from "@/components/Thumb";
 
 export const metadata: Metadata = {
   title: { absolute: "Experience | Dilan Kochhar" },
@@ -28,13 +30,16 @@ export default function ExperienceIndex() {
                 .filter((e) => e.kind === g)
                 .map((e) => (
                   <li key={e.slug}>
-                    <a href={`/experience/${e.slug}`} className="group block py-5">
+                    <a href={`/experience/${e.slug}`} className="group grid grid-cols-[96px_1fr] gap-4 py-5 sm:grid-cols-[144px_1fr] sm:gap-5">
+                      <Thumb image={imageFor(`experience:${e.slug}`)} label={e.org} sizes="144px" />
+                      <span>
                       <span className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
                         <span className="text-lg font-semibold text-ink group-hover:text-accent">{e.org}</span>
                         <span className="text-sm text-muted">{formatRange(e.start, e.end)}</span>
                       </span>
                       <span className="mt-0.5 block text-[15px] text-soft">{e.title}</span>
                       <span className="mt-2 block text-[15px] leading-relaxed text-muted">{e.summary}</span>
+                      </span>
                     </a>
                   </li>
                 ))}

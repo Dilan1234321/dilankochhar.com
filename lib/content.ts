@@ -39,7 +39,7 @@ export type Item = {
 export const dilly = {
   url: "https://trydilly.com",
   appStore: "https://apps.apple.com/us/app/id6817830445",
-  headline: "AI-smart, not AI-dependent.",
+  headline: "AI-Smart, not AI-Dependent",
   lead:
     "is a learning app for kids ages 5 to 11. Each child trains their own companion, then builds things with what it learned, and finds out how AI works by making it. I founded it, designed it, and built it end to end.",
   // Companion art is self-hosted so it never depends on another site being up.

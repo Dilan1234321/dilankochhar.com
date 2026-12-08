@@ -5,6 +5,8 @@
  * one set of records instead of copied text. validateGraph() runs at build time and fails
  * the build on a broken reference.
  */
+import { existsSync } from "fs";
+import path from "path";
 import { articles, sortedArticles } from "./articles";
 import { caseStudies } from "./caseStudies";
 import { dilly, software, websites } from "./content";
@@ -31,7 +33,37 @@ export type Entry = {
   /** Outside link, when the work lives somewhere else too. */
   url?: string;
   status: "published" | "draft";
+  image?: EntryImage;
 };
+
+export type EntryImage = { src: string; alt: string };
+
+/**
+ * One image per piece of content. Client sites are screenshots of the live site's homepage.
+ * Anything without a real photo is left out rather than given a stock picture.
+ */
+const IMAGES: Record<string, EntryImage> = {
+  "project:dilly": { src: "/work/dilly.jpg", alt: "The Dilly website: AI-Smart, not AI-Dependent, with three companions." },
+  "project:n-plus-1-talent": { src: "/work/n-plus-1-talent.jpg", alt: "The N+1 Talent homepage: AI, Data & Infrastructure Talent." },
+  "project:erickson-flooring": { src: "/work/erickson-flooring.jpg", alt: "The Erickson Flooring homepage: Vinyl, Perfected For a Lifetime." },
+  "project:nomi-bar": { src: "/work/nomi-bar.jpg", alt: "The Nomi Bar homepage, with a photo of the izakaya's bar." },
+  "project:taken-time-to-design": { src: "/work/taken-time-to-design.jpg", alt: "The Taken Time to Design homepage." },
+  "project:mu-epsilon-delta": { src: "/work/mu-epsilon-delta.jpg", alt: "The Mu Epsilon Delta chapter site: Building the future of medicine." },
+  "project:utampa-akpsi": { src: "/work/utampa-akpsi.jpg", alt: "The UTampa Alpha Kappa Psi chapter site." },
+  "project:learning-hub": { src: "/foundation/learning-hub-2026.jpg", alt: "The Kochhar Foundation Learning Hub homepage." },
+  "project:kochhar-foundation-site": { src: "/foundation/buying-laptops-2023.jpg", alt: "Buying laptops for the Kochhar Foundation's first computer delivery, 2023." },
+  "research:stress-detection": { src: "/research/stress-poster-2026.jpg", alt: "Dilan Kochhar and Cian McLaughlin with their poster at UTampa's Fall 2026 Undergraduate Research Forum." },
+  "experience:dilly": { src: "/photos/harrington-pitch-2026.jpg", alt: "Pitching Dilly at spARK Labs by ARK Invest during the Harrington Foundation Summer Entrepreneurship Program, July 2026." },
+  "presentation:harrington-pitch-2026": { src: "/photos/harrington-pitch-2026.jpg", alt: "Dilan Kochhar pitching Dilly at spARK Labs by ARK Invest, July 2026." },
+  "experience:kochhar-foundation": { src: "/foundation/kunnathur-students-2023.jpg", alt: "Students at Kunnathur High School in Tamil Nadu, India, at the computer distribution." },
+  "experience:alpha-kappa-psi": { src: "/work/utampa-akpsi.jpg", alt: "The UTampa Alpha Kappa Psi chapter site Dilan built." },
+  "experience:mu-epsilon-delta": { src: "/photos/mu-epsilon-delta-event.jpg", alt: "Dilan Kochhar with Mu Epsilon Delta members at a chapter event." },
+  "presentation:decoding-stress-poster": { src: "/research/stress-poster-2026.jpg", alt: "Dilan Kochhar and Cian McLaughlin with their poster at UTampa's Fall 2026 Undergraduate Research Forum." },
+};
+
+export function imageFor(id: string): EntryImage | undefined {
+  return IMAGES[id];
+}
 
 export const TYPE_LABEL: Record<EntryType, string> = {
   project: "Project",
@@ -179,13 +211,25 @@ function buildEntries(): Entry[] {
       date: p.date,
       dateLabel: p.when ?? formatMonth(p.date),
       skills: [],
-      capabilities: p.related.some((r) => r.startsWith("research")) ? ["data-science", "education"] : ["education", "leadership"],
+      capabilities: p.related.some((r) => r.startsWith("research"))
+        ? ["data-science", "education"]
+        : p.kind === "Pitch"
+          ? ["product", "leadership"]
+          : ["education", "leadership"],
       status: "published",
     })),
   ];
 }
 
-const ALL = buildEntries();
+const ALL = buildEntries().map((e) => {
+  if (IMAGES[e.id]) return { ...e, image: IMAGES[e.id] };
+  if (e.type === "story") {
+    const a = articles.find((x) => `story:${x.slug}` === e.id);
+    if (a?.cover.kind === "photo") return { ...e, image: { src: a.cover.src, alt: a.cover.alt } };
+    if (a?.cover.kind === "dilly") return { ...e, image: IMAGES["project:dilly"] };
+  }
+  return e;
+});
 /** Published entries only. Drafts never appear in lists, backlinks or collections. */
 export const entries = ALL.filter((e) => e.status === "published");
 const byId = new Map(entries.map((e) => [e.id, e]));
@@ -285,6 +329,7 @@ export const collections: Collection[] = [
     items: [
       "project:dilly",
       "story:why-i-built-dilly",
+      "presentation:harrington-pitch-2026",
       "experience:kochhar-foundation",
       "story:kochhar-foundation-computers-rural-india",
       "project:learning-hub",
@@ -354,6 +399,7 @@ export function validateGraph() {
   }
   for (const c of collections) for (const i of c.items) if (!ids.has(i)) errors.push(`Collection ${c.slug} has missing ${i}`);
   for (const h of honors) if (!ids.has(h.related)) errors.push(`Honor "${h.title}" points to missing ${h.related}`);
+  for (const e of ALL) if (e.image && !existsSync(path.join(process.cwd(), "public", e.image.src))) errors.push(`${e.id} image missing: ${e.image.src}`);
   if (errors.length) throw new Error(`Content graph is broken:\n- ${errors.join("\n- ")}`);
   return true;
 }

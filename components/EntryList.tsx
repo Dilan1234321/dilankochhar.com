@@ -1,4 +1,5 @@
 import PreviewLink from "@/components/PreviewLink";
+import Thumb from "@/components/Thumb";
 import { TYPE_LABEL, type Entry } from "@/lib/graph";
 
 /** A link to any piece of content, with a hover preview. */
@@ -19,7 +20,11 @@ export default function EntryList({ entries, notes }: { entries: Entry[]; notes?
   return (
     <ul className="divide-y divide-line border-y border-line">
       {entries.map((e) => (
-        <li key={e.id} className="py-4">
+        <li key={e.id} className="grid grid-cols-[96px_1fr] gap-4 py-4 sm:grid-cols-[144px_1fr] sm:gap-5">
+          <a href={e.href} tabIndex={-1} aria-hidden="true">
+            <Thumb image={e.image} label={TYPE_LABEL[e.type]} sizes="144px" />
+          </a>
+          <div>
           <p className="text-xs font-medium text-muted">
             <span className="text-accent">{TYPE_LABEL[e.type]}</span> · {e.dateLabel}
           </p>
@@ -28,6 +33,7 @@ export default function EntryList({ entries, notes }: { entries: Entry[]; notes?
           </p>
           <p className="mt-0.5 text-sm text-muted">{e.kind}</p>
           {notes?.[e.id] && <p className="mt-2 text-[15px] leading-relaxed text-soft">{notes[e.id]}</p>}
+          </div>
         </li>
       ))}
     </ul>
