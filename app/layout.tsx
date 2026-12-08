@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s | Dilan Kochhar",
   },
   description:
-    "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur. He founded Dilly, an app that teaches kids to be smart with AI, and co-founded the Kochhar Foundation, which built computer labs reaching 5,000 kids in rural India. He also builds websites, apps and AI systems.",
+    "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur. He founded Dilly, an app that teaches kids to be smart with AI, and co-founded the Kochhar Foundation, which built computer labs reaching 6,000+ kids in rural India. He also builds websites, apps and AI systems.",
   keywords: [
     "web developer Tampa Bay",
     "web developer Miami",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Dilan Kochhar | Educational entrepreneur, founder of Dilly",
     description:
-      "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur. He founded Dilly and co-founded the Kochhar Foundation, which built computer labs reaching 5,000 kids in rural India.",
+      "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur. He founded Dilly and co-founded the Kochhar Foundation, which built computer labs reaching 6,000+ kids in rural India.",
     url: "https://www.dilankochhar.com",
     siteName: "Dilan Kochhar",
     type: "website",
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Dilan Kochhar | Educational entrepreneur, founder of Dilly",
     description:
-      "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur. He founded Dilly and co-founded the Kochhar Foundation, which built computer labs reaching 5,000 kids in rural India.",
+      "Dilan Kochhar is a 20-year-old, self-taught educational entrepreneur. He founded Dilly and co-founded the Kochhar Foundation, which built computer labs reaching 6,000+ kids in rural India.",
   },
   robots: { index: true, follow: true },
 };
