@@ -73,7 +73,7 @@ export default function ArticlePage({ params }: Props) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <SiteHeader className="mx-auto max-w-5xl" />
+      <SiteHeader share={false} className="mx-auto max-w-5xl" />
       <ContinueReading id={`story:${a.slug}`} revision={revisionOf(a.body.join("\n"))} />
 
       <article className="pt-8 pb-16 sm:pt-14">
@@ -81,8 +81,9 @@ export default function ArticlePage({ params }: Props) {
           <StoryTag tag={a.tag} />
           <h1 className="mt-5 text-4xl sm:text-5xl font-semibold leading-[1.08] tracking-tight text-balance">{a.title}</h1>
           <p className="mt-5 text-lg sm:text-xl leading-relaxed text-soft text-pretty">{a.description}</p>
-          <div className="mt-8 border-y border-line py-5">
+          <div className="mt-8 flex items-center justify-between gap-4 border-y border-line py-5">
             <StoryByline story={a} />
+            <Share />
           </div>
         </div>
 

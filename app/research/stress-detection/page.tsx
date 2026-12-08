@@ -111,7 +111,7 @@ export default function StressResearchPage() {
   return (
     <div className="px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
-      <SiteHeader className="mx-auto max-w-5xl" />
+      <SiteHeader share={false} className="mx-auto max-w-5xl" />
       <ContinueReading id="research:stress-detection" revision={revisionOf(JSON.stringify([R.description, FINDINGS, SIGNALS]))} />
 
       <article className="pt-8 pb-24 sm:pt-14">
@@ -132,9 +132,12 @@ export default function StressResearchPage() {
               </div>
             ))}
           </dl>
-          <p className="mt-4 text-sm text-muted">
-            {R.school.name} · Presented at the {R.event}
-          </p>
+          <div className="mt-4 flex items-center justify-between gap-4">
+            <p className="text-sm text-muted">
+              {R.school.name} · Presented at the {R.event}
+            </p>
+            <Share />
+          </div>
         </div>
 
         <figure className="mx-auto mt-10 max-w-3xl">
