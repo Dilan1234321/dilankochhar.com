@@ -30,7 +30,7 @@
 
 ## Impact
 
-- Kochhar Foundation (co-founded December 2022, originally called Shining Stars): $22,312 raised; 60 computers in total; the first 30 laptops and 30 headsets hand-delivered to rural schools around Vellore, Tamil Nadu, including Kunnathur High School (August 2023); computer labs set up with a second campaign (July 2024); donations matched 1:1 by Hearst Gives Back; Dilan spoke at the Tamil Nadu Foundation's charity event (May 2024). In 2026 Dilan built the Kochhar Foundation Learning Hub, free K-12 learning resources for a computer classroom in Delhi.
+- Kochhar Foundation (co-founded December 2022, originally called Shining Stars): $22,312 raised; 60 computers in total; the first 30 laptops and 30 headsets hand-delivered to rural schools around Vellore, Tamil Nadu, including Kunnathur High School (August 2023); 30 more computers and computer labs set up with a second campaign (July 2024); donations matched 1:1 by Hearst Gives Back; Dilan spoke at the Tamil Nadu Foundation's charity event (May 2024). In 2026 Dilan built the Kochhar Foundation Learning Hub, free K-12 learning resources for a computer classroom in Delhi.
 - Dilly (founded March 2026, https://trydilly.com): An iPhone and iPad app where kids learn how AI works by teaching their own companion. Built solo by Dilan.
 
 ## Recognition and press

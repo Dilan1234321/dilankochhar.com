@@ -61,7 +61,7 @@ export const foundationTimeline: { date: string; text: string; photo?: { src: st
   },
   {
     date: "July 2024",
-    text: "Raised $6,583 in a second campaign and set up computer labs in the schools.",
+    text: "Raised $6,583 in a second campaign, bought 30 more computers, bringing the total to 60, and set up computer labs in the schools.",
     photo: { src: "/foundation/computer-labs-2024.jpg", alt: "Dilan Kochhar with students in a classroom in Tamil Nadu, India, in July 2024.", width: 572, height: 709 },
   },
   {
