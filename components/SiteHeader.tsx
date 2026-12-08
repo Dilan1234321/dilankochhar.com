@@ -10,7 +10,7 @@ const SECTIONS = [
  * The site navbar, shared by every page. On the home page the section links scroll in
  * place (`#work`); elsewhere they go back to the home page section (`/#work`).
  */
-export default function SiteHeader({ home = false, className = "" }: { home?: boolean; className?: string }) {
+export default function SiteHeader({ home = false, share = true, className = "" }: { home?: boolean; share?: boolean; className?: string }) {
   const prefix = home ? "#" : "/#";
   const links: MenuLink[] = [
     { href: "/projects", label: "Work" },
@@ -36,7 +36,7 @@ export default function SiteHeader({ home = false, className = "" }: { home?: bo
         ))}
       </nav>
       <div className="flex items-center gap-2">
-        <Share />
+        {share && <Share />}
         <MobileMenu siteName="Dilan Kochhar" links={links} />
       </div>
     </header>
