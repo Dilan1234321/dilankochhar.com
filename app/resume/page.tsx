@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SiteHeader from "@/components/SiteHeader";
 import PrintButton from "@/components/PrintButton";
+import LinkLogo from "@/components/LinkLogo";
 import { EMAIL, LINKEDIN } from "@/lib/content";
 import { education, experiences, formatMonth, formatRange, honors, presentations } from "@/lib/experience";
 import { skillHref, usedSkills } from "@/lib/graph";
@@ -43,7 +44,10 @@ export default function ResumePage() {
 
         <H2>Education</H2>
         <div className="mt-3 flex flex-wrap justify-between gap-x-6">
-          <p className="font-semibold text-ink">{education.school}</p>
+          <p className="inline-flex items-center gap-2 font-semibold text-ink">
+            <LinkLogo logo={education.logo} label={education.school} size={16} />
+            {education.school}
+          </p>
           <p className="text-sm text-muted">Expected {education.expected}</p>
         </div>
         <p className="text-[15px] text-soft print:text-[11px]">
@@ -58,7 +62,10 @@ export default function ResumePage() {
               .map((e) => (
                 <div key={e.slug} className="mt-4 break-inside-avoid">
                   <div className="flex flex-wrap justify-between gap-x-6">
-                    <a href={`/experience/${e.slug}`} className={`font-semibold text-ink ${link}`}>{e.org}</a>
+                    <a href={`/experience/${e.slug}`} className={`inline-flex items-center gap-2 font-semibold text-ink ${link}`}>
+                      <LinkLogo logo={e.logo} label={e.org} size={16} />
+                      {e.org}
+                    </a>
                     <p className="text-sm text-muted">{formatRange(e.start, e.end)}</p>
                   </div>
                   <p className="text-[15px] italic text-soft print:text-[11px]">

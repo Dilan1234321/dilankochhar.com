@@ -4,6 +4,7 @@ import SiteHeader from "@/components/SiteHeader";
 import ReferencedIn from "@/components/ReferencedIn";
 import ContactChoice from "@/components/ContactChoice";
 import { linksFor } from "@/components/ExternalLinks";
+import LinkLogo from "@/components/LinkLogo";
 import { CAPABILITIES, experiences, formatRange } from "@/lib/experience";
 import { imageFor } from "@/lib/graph";
 import Image from "next/image";
@@ -66,7 +67,12 @@ export default function ExperiencePage({ params }: Props) {
         <p className="mt-6 text-sm text-muted">
           {formatRange(e.start, e.end)} · {e.location}
         </p>
-        <h1 className="mt-2 text-4xl sm:text-5xl font-semibold tracking-tight text-balance">{e.org}</h1>
+        <div className="mt-3 flex items-center gap-4">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-line bg-white p-1.5">
+            <LinkLogo logo={e.logo} label={e.org} size={40} />
+          </span>
+          <h1 className="text-4xl sm:text-5xl font-semibold tracking-tight text-balance">{e.org}</h1>
+        </div>
         <p className="mt-2 text-xl text-ink">{e.title}</p>
         {e.titles && (
           <ul className="mt-3 space-y-1 text-sm text-muted">
@@ -107,7 +113,8 @@ export default function ExperiencePage({ params }: Props) {
             <ul className="space-y-2 text-[15px]">
               {linksFor(`experience:${e.slug}`).map((l) => (
                 <li key={l.url}>
-                  <a href={l.url} target="_blank" rel="noreferrer" className="text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
+                  <a href={l.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-ink underline decoration-line underline-offset-4 hover:decoration-accent">
+                    <LinkLogo logo={l.logo} label={l.label} />
                     {l.label}
                   </a>{" "}
                   <span className="text-muted">· {l.about}</span>

@@ -27,6 +27,8 @@ export type Experience = {
   location: string;
   kind: "Professional" | "Campus";
   url?: string;
+  /** "/logos/x.png" or a brand key for components/LinkLogo. Leave out to show the first letter. */
+  logo?: string;
   summary: string;
   /** What Dilan did personally. */
   contributions: string[];
@@ -42,6 +44,7 @@ export type Experience = {
 export const experiences: Experience[] = [
   {
     slug: "dilly",
+    logo: "/logos/dilly.png",
     org: "Dilly",
     title: "Founder, CEO & Engineer",
     start: "2026-03",
@@ -109,6 +112,7 @@ export const experiences: Experience[] = [
   },
   {
     slug: "utampa-data-science-ai-club",
+    logo: "/logos/ut.png",
     org: "University of Tampa Data Science/AI Club",
     title: "President",
     titles: ["President (May 2026 – present)", "Secretary (May 2025 – May 2026)", "Treasurer (Feb – May 2025)"],
@@ -125,6 +129,7 @@ export const experiences: Experience[] = [
   },
   {
     slug: "utampa-mathematics-club",
+    logo: "/logos/ut.png",
     org: "University of Tampa Mathematics Club",
     title: "Vice President",
     start: "2026-02",
@@ -137,6 +142,7 @@ export const experiences: Experience[] = [
   },
   {
     slug: "alpha-kappa-psi",
+    logo: "/logos/akpsi.png",
     org: "Alpha Kappa Psi, Phi Upsilon Chapter",
     title: "Chairman of Technology / Director of Digital Infrastructure",
     start: "2025-12",
@@ -150,6 +156,7 @@ export const experiences: Experience[] = [
   },
   {
     slug: "mu-epsilon-delta",
+    logo: "/logos/med.png",
     org: "Mu Epsilon Delta",
     title: "Founding Student Government Representative",
     start: "2025-09",
@@ -170,6 +177,7 @@ export const experiences: Experience[] = [
 export const education = {
   school: "University of Tampa",
   url: "https://www.ut.edu",
+  logo: "/logos/ut.png",
   degree: "B.S. in Data Science",
   minors: ["Mathematics", "Marketing"],
   honors: "Honors College",
@@ -205,6 +213,8 @@ export type Presentation = {
   role: string;
   summary: string;
   photo?: { src: string; alt: string; width: number; height: number };
+  /** A short clip from the talk, self-hosted (public/video). */
+  video?: { src: string; poster: string; caption: string };
   /** More photos from the same event. */
   gallery?: { src: string; alt: string; width: number; height: number }[];
   related: string[];
@@ -266,6 +276,11 @@ export const presentations: Presentation[] = [
     topic: "Bringing computers to rural schools in Tamil Nadu",
     role: "Speaker",
     summary: "Dilan spoke at the Tamil Nadu Foundation's charity event after the Kochhar Foundation's first computer delivery.",
+    video: {
+      src: "/video/tnf-talk-2024.mp4",
+      poster: "/video/tnf-talk-2024-poster.jpg",
+      caption: "A clip from Dilan's talk at the Tamil Nadu Foundation's charity event, May 2024.",
+    },
     related: ["experience:kochhar-foundation", "story:tamil-nadu-foundation-digital-classrooms"],
   },
   {

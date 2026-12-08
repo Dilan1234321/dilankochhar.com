@@ -3,6 +3,7 @@ import SiteHeader from "@/components/SiteHeader";
 import { experiences, formatRange } from "@/lib/experience";
 import { imageFor } from "@/lib/graph";
 import Thumb from "@/components/Thumb";
+import LinkLogo from "@/components/LinkLogo";
 
 export const metadata: Metadata = {
   title: { absolute: "Experience | Dilan Kochhar" },
@@ -34,7 +35,10 @@ export default function ExperienceIndex() {
                       <Thumb image={imageFor(`experience:${e.slug}`)} label={e.org} sizes="144px" />
                       <span>
                       <span className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
-                        <span className="text-lg font-semibold text-ink group-hover:text-accent">{e.org}</span>
+                        <span className="inline-flex items-center gap-2 text-lg font-semibold text-ink group-hover:text-accent">
+                          <LinkLogo logo={e.logo} label={e.org} size={22} />
+                          {e.org}
+                        </span>
                         <span className="text-sm text-muted">{formatRange(e.start, e.end)}</span>
                       </span>
                       <span className="mt-0.5 block text-[15px] text-soft">{e.title}</span>
