@@ -19,7 +19,7 @@ export const articles: Article[] = [
     slug: "kochhar-foundation-computers-rural-india",
     title: "How my dad and I brought computers to 6,000+ kids in rural India when I was 17",
     description:
-      "The story of the Kochhar Foundation: $22,312 raised, matched 1:1 by Hearst Gives Back, 30 laptops, 30 headsets and computer labs for rural schools in Tamil Nadu.",
+      "The story of the Kochhar Foundation: $22,312 raised, matched 1:1 by Hearst Gives Back, 60 computers and six computer labs for rural schools in Tamil Nadu.",
     date: "2026-11-23",
     tag: "Kochhar Foundation",
     cover: { kind: "photo", src: "/foundation/kunnathur-students-2023.jpg", alt: "Students at Kunnathur High School in Tamil Nadu, India, in front of a Tamil Nadu Foundation banner for the computer distribution." },

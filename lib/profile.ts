@@ -99,7 +99,7 @@ export const aboutFaqs = [
   },
   {
     q: "What is the Kochhar Foundation?",
-    a: "The Kochhar Foundation is a charity Dilan Kochhar co-founded with his father, Roopak Kochhar, in December 2022, when Dilan was 17. It has raised $22,312, with donations matched 1:1 by Hearst Gives Back, and used it, in partnership with the Tamil Nadu Foundation, to bring 30 laptops, 30 headsets and six computer labs to rural schools in Tamil Nadu, reaching 6,000+ students. In 2024 Hearst honored the work with a Hearst Gives Back Service Award.",
+    a: "The Kochhar Foundation is a charity Dilan Kochhar co-founded with his father, Roopak Kochhar, in December 2022, when Dilan was 17. It has raised $22,312, with donations matched 1:1 by Hearst Gives Back, and used it, in partnership with the Tamil Nadu Foundation, to bring 60 computers and six computer labs to rural schools in Tamil Nadu, reaching 6,000+ students. In 2024 Hearst honored the work with a Hearst Gives Back Service Award.",
   },
   {
     q: "Where is Dilan Kochhar based?",
