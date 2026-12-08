@@ -4,6 +4,8 @@
  * 2026-12-07). Learning outcomes are only filled in where Dilan has said them himself.
  */
 
+import type { SkillKey } from "@/lib/skills";
+
 export type Capability = "engineering" | "data-science" | "product" | "design" | "leadership" | "education" | "growth";
 
 export const CAPABILITIES: { key: Capability; label: string }[] = [
@@ -116,7 +118,7 @@ export const experiences: Experience[] = [
     org: "University of Tampa Data Science/AI Club",
     title: "President",
     titles: ["President (May 2026 – present)", "Secretary (May 2025 – May 2026)", "Treasurer (Feb – May 2025)"],
-    start: "2025-02",
+    start: "2025-05",
     location: "Tampa, FL",
     kind: "Campus",
     summary: "A campus club teaching students of every major to use AI in their education and careers.",
@@ -184,6 +186,48 @@ export const education = {
   expected: "May 2028",
   location: "Tampa, FL",
 };
+
+/** The skills section of the résumé, as Dilan wrote it. Keys link to a skill page when there is one. */
+export const RESUME_SKILLS: { group: string; items: { label: string; key?: SkillKey }[] }[] = [
+  {
+    group: "Languages",
+    items: [
+      { label: "Python", key: "python" },
+      { label: "TypeScript", key: "ts" },
+      { label: "JavaScript", key: "js" },
+      { label: "SQL" },
+      { label: "Swift", key: "swift" },
+      { label: "HTML/CSS", key: "html" },
+    ],
+  },
+  {
+    group: "Web, Mobile & Cloud",
+    items: [
+      { label: "Next.js", key: "next" },
+      { label: "React", key: "react" },
+      { label: "React Native", key: "reactNative" },
+      { label: "Expo", key: "expo" },
+      { label: "Tailwind CSS", key: "tailwind" },
+      { label: "FastAPI", key: "fastapi" },
+      { label: "PostgreSQL", key: "postgres" },
+      { label: "Vercel", key: "vercel" },
+      { label: "Git" },
+    ],
+  },
+  {
+    group: "Data & AI",
+    items: [
+      { label: "Pandas", key: "pandas" },
+      { label: "NumPy", key: "numpy" },
+      { label: "Scikit-learn", key: "sklearn" },
+      { label: "XGBoost", key: "xgboost" },
+      { label: "Regression" },
+      { label: "Visualization" },
+      { label: "Claude API", key: "claude" },
+      { label: "Vercel AI SDK", key: "aiSdk" },
+    ],
+  },
+];
 
 export const honors = [
   {

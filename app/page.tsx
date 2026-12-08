@@ -49,16 +49,17 @@ function Row({ item }: { item: Item }) {
   const image = imageFor(id);
   const href = study ? `/work/${study.slug}` : item.name === "Kochhar Foundation Learning Hub" ? "/stories/kochhar-foundation-learning-hub" : item.url;
   return (
-    <li className="border-b border-line last:border-0 py-5 sm:grid sm:grid-cols-[176px_1fr] sm:gap-6">
-      {image && href ? (
-        <a href={href} tabIndex={-1} aria-hidden="true" className="mb-4 block sm:mb-0">
-          <Thumb image={image} label={item.kind} sizes="(min-width: 640px) 176px, 100vw" />
-        </a>
-      ) : (
-        <span className="hidden sm:block">
-          <Thumb label={item.kind} />
-        </span>
-      )}
+    <li className={`border-b border-line last:border-0 py-5 ${image ? "sm:grid sm:grid-cols-[176px_1fr] sm:gap-6" : ""}`}>
+      {image &&
+        (href ? (
+          <a href={href} tabIndex={-1} aria-hidden="true" className="mb-4 block sm:mb-0">
+            <Thumb image={image} sizes="(min-width: 640px) 176px, 100vw" />
+          </a>
+        ) : (
+          <span className="mb-4 block sm:mb-0">
+            <Thumb image={image} sizes="(min-width: 640px) 176px, 100vw" />
+          </span>
+        ))}
       <div>
       <div className="grid sm:grid-cols-[1fr_auto] gap-x-8 gap-y-1">
         <div>

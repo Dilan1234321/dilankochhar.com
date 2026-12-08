@@ -3,9 +3,8 @@ import SiteHeader from "@/components/SiteHeader";
 import PrintButton from "@/components/PrintButton";
 import LinkLogo from "@/components/LinkLogo";
 import { EMAIL, LINKEDIN } from "@/lib/content";
-import { education, experiences, formatMonth, formatRange, honors, presentations } from "@/lib/experience";
+import { RESUME_SKILLS, education, experiences, formatMonth, formatRange, honors, presentations } from "@/lib/experience";
 import { skillHref, usedSkills } from "@/lib/graph";
-import { SKILLS, SKILL_KIND, TOOL_CATEGORIES } from "@/lib/skills";
 import { SITE } from "@/lib/profile";
 
 export const metadata: Metadata = {
@@ -22,7 +21,7 @@ function H2({ children }: { children: React.ReactNode }) {
 }
 
 export default function ResumePage() {
-  const used = usedSkills();
+  const usedSet = new Set(usedSkills());
   return (
     <div className="mx-auto max-w-3xl px-6 print:max-w-none print:px-0">
       <div className="print:hidden">
@@ -99,26 +98,23 @@ export default function ResumePage() {
 
         <H2>Skills</H2>
         <dl className="mt-3 space-y-1.5 text-[15px] print:text-[11px]">
-          {TOOL_CATEGORIES.map((cat) => {
-            const tools = used.filter((k) => {
-              const s = SKILL_KIND[k];
-              return s.kind === "tool" && s.category === cat;
-            });
-            if (!tools.length) return null;
-            return (
-              <div key={cat} className="sm:flex sm:gap-2">
-                <dt className="font-medium text-ink">{cat}:</dt>
-                <dd className="text-soft">
-                  {tools.map((k, i) => (
-                    <span key={k}>
-                      <a href={skillHref(k)} className={link}>{SKILLS[k].label}</a>
-                      {i < tools.length - 1 ? ", " : ""}
-                    </span>
-                  ))}
-                </dd>
-              </div>
-            );
-          })}
+          {RESUME_SKILLS.map((g) => (
+            <div key={g.group} className="sm:flex sm:gap-2">
+              <dt className="font-medium text-ink">{g.group}:</dt>
+              <dd className="text-soft">
+                {g.items.map((it, i) => (
+                  <span key={it.label}>
+                    {it.key && usedSet.has(it.key) ? (
+                      <a href={skillHref(it.key)} className={link}>{it.label}</a>
+                    ) : (
+                      it.label
+                    )}
+                    {i < g.items.length - 1 ? ", " : ""}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          ))}
         </dl>
       </main>
     </div>
