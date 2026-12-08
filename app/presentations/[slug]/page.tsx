@@ -64,6 +64,21 @@ export default function PresentationPage({ params }: Props) {
             <figcaption className="mt-3 text-sm text-muted">{p.photo.alt}</figcaption>
           </figure>
         )}
+        {p.materials?.map((m) => (
+          <div key={m.href} className="mt-8 grid items-center gap-5 rounded-3xl border border-line bg-[#FAFAFA] p-5 sm:grid-cols-[240px_1fr]">
+            {m.image && (
+              <a href={m.href} target="_blank" rel="noreferrer" className="block overflow-hidden rounded-xl border border-line bg-white">
+                <Image src={m.image} alt="" width={1600} height={1200} sizes="240px" className="h-auto w-full" />
+              </a>
+            )}
+            <div>
+              <p className="text-lg font-semibold text-ink">Materials</p>
+              <a href={m.href} target="_blank" rel="noreferrer" className="btn-3d btn-white mt-3 inline-flex">
+                {m.label}
+              </a>
+            </div>
+          </div>
+        ))}
         {p.video && (
           <figure className="mt-8">
             <video

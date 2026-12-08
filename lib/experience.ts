@@ -213,6 +213,8 @@ export type Presentation = {
   role: string;
   summary: string;
   photo?: { src: string; alt: string; width: number; height: number };
+  /** Slides, posters or other files from the presentation. */
+  materials?: { label: string; href: string; image?: string }[];
   /** A short clip from the talk, self-hosted (public/video). */
   video?: { src: string; poster: string; caption: string };
   /** More photos from the same event. */
@@ -265,6 +267,7 @@ export const presentations: Presentation[] = [
       width: 1600,
       height: 900,
     },
+    materials: [{ label: "View the poster (PDF)", href: "/research/decoding-stress-poster.pdf", image: "/research/decoding-stress-poster.jpg" }],
     related: ["research:stress-detection"],
   },
   {
